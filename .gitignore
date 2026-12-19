@@ -1,0 +1,12 @@
+# Working notes and plans, never committed
+/notes/
+/.idea/
+
+# Installed or built, in containers
+/vendor/
+/node_modules/
+/var/
+/public/build/
+
+# Host-only values; the keys are in .env.dist
+.env
