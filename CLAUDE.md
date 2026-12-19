@@ -89,5 +89,8 @@ backup) is kept in the infrastructure repository, not here.
 - A photo of the day is laid over Home's own picture after the page has drawn: the family library's "on this day", or landscapes when the day has none. `photo_controller.ts` asks `/home/photo/next` and fades the photo in; the key N and the button show another
 - Today's photos are kept for an hour and a failure for a minute, and only one of today's is served through `/home/photo/<id>`. Without `IMMICH_URL` and `IMMICH_API_KEY`, as in the tests, the library is never asked
 - No photo is not an error: the page keeps its own picture
+- A tile is matched to a check of the monitoring by the check's name, kept on the tile; a tile without one shows no dot. `Model\Board` turns the last results into a state per tile: up, down, or unknown when the monitoring does not answer or does not know the check
+- Home's words and tiles are one Live Component, `Home:Components:Board`, drawn again every 30 seconds. What a script keeps going inside it (the photo's caption, the clock) carries `data-live-ignore`
+- Without `GATUS_URL`, as in the tests, the monitoring is never asked and every state is unknown
 - The language is the browser's (English, Romanian, German; anything else gets English) until a person can choose
 - The date and the time are drawn on the server and kept going by a script, both asking the same locale for the same parts, so the words do not change when the script takes over

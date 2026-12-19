@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace Lares\Home\Components;
 
 use Lares\Home\Model;
+use Lares\Home\Model\Board\State;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
 #[AsTwigComponent]
 final class Tile
 {
     public Model\Tile $tile;
+
+    // Null for a tile without a check: it shows no dot.
+    public ?State $state = null;
 
     // From 0, counted across both sections: it numbers the keys.
     public int $position = 0;

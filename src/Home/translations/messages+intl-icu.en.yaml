@@ -3,9 +3,15 @@ home:
     tiles:
         everyday: Every day
         technical: Technical
+        down: Not answering
         keys: The keys 1 to 9 and 0 open a service, with Shift in a new tab.
     photo:
         on_this_day: On this day in {year}
         from_the_family: From the family photos
         another: Show another photo
         another_key: Another photo (N)
+    status:
+        down: "{count, plural, one {{names} isn't answering.} other {{names} aren't answering.}} It's not your device."
+        unchecked_all: "Can't check the services right now"
+        unchecked: "Can't check {names} right now"
+        up: "{count, plural, one {The service is running} other {All # services are running}}"

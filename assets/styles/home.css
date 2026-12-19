@@ -84,30 +84,33 @@
 .home-photo.is-in {
   opacity: 1;
 }
-/* Around a portrait the soft copy is a frame, not a continuation, so it stays well blurred. */
-.home-photo[data-shape="portrait"] .home-shot-soft {
-  inset: -4rem;
-  width: calc(100% + 8rem);
-  height: calc(100% + 8rem);
-  filter: blur(36px) brightness(0.8) saturate(1.15);
-}
-/*
- * A portrait is shown whole over its soft copy instead of cut to a thin band, with its sides feathered into the copy too.
- * It fills the backdrop's height, so half its width is that height times its proportions, which the script puts in --aspect.
- */
-.home-photo[data-shape="portrait"] .home-shot-sharp {
-  --half: calc(100cqh * var(--aspect, 0.75) / 2);
-  object-fit: contain;
-  mask-image:
-    linear-gradient(#000 calc(100% - var(--run) - 4rem), transparent calc(100% - var(--run) + 11rem)),
-    linear-gradient(
-      to right,
-      transparent calc(50% - var(--half)),
-      #000 calc(50% - var(--half) + 5rem),
-      #000 calc(50% + var(--half) - 5rem),
-      transparent calc(50% + var(--half))
-    );
-  mask-composite: intersect;
+/* Only where the backdrop is wider than it is high: on a phone an upright photo fills it as any other does. */
+@container (min-aspect-ratio: 1/1) {
+  /* Around a portrait the soft copy is a frame, not a continuation, so it stays well blurred. */
+  .home-photo[data-shape="portrait"] .home-shot-soft {
+    inset: -4rem;
+    width: calc(100% + 8rem);
+    height: calc(100% + 8rem);
+    filter: blur(36px) brightness(0.8) saturate(1.15);
+  }
+  /*
+   * A portrait is shown whole over its soft copy instead of cut to a thin band, with its sides feathered into the copy too.
+   * It fills the backdrop's height, so half its width is that height times its proportions, which the script puts in --aspect.
+   */
+  .home-photo[data-shape="portrait"] .home-shot-sharp {
+    --half: calc(100cqh * var(--aspect, 0.75) / 2);
+    object-fit: contain;
+    mask-image:
+      linear-gradient(#000 calc(100% - var(--run) - 4rem), transparent calc(100% - var(--run) + 11rem)),
+      linear-gradient(
+        to right,
+        transparent calc(50% - var(--half)),
+        #000 calc(50% - var(--half) + 5rem),
+        #000 calc(50% + var(--half) - 5rem),
+        transparent calc(50% + var(--half))
+      );
+    mask-composite: intersect;
+  }
 }
 /* A light shade for the words that lie on the picture: along the top, and a little at the bottom left. */
 .home-backdrop::after {
@@ -125,6 +128,7 @@
   min-height: calc(var(--hero) - var(--frame-bar));
   flex-direction: column;
   justify-content: flex-end;
+  gap: 1rem;
   padding-bottom: 5.5rem;
   color: #ffffff;
   text-shadow: 0 2px 18px rgb(8 12 36 / 0.55);
@@ -176,6 +180,38 @@
   to {
     transform: rotate(360deg);
   }
+}
+/* How the services are doing, in a word under the clock. */
+.home-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+  background: rgb(10 14 36 / 0.38);
+  backdrop-filter: blur(12px);
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-shadow: none;
+}
+/* The colours are the bright ones in light and dark alike: the picture under them is dark either way. */
+.home-status i {
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: none;
+  border-radius: 50%;
+  background: #3fc983;
+  box-shadow: 0 0 10px #3fc983;
+}
+.home-status[data-state="down"] i {
+  background: #f4705f;
+  box-shadow: 0 0 12px #f4705f;
+}
+.home-status[data-state="unknown"] i {
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: none;
 }
 .home-clock {
   font-family: var(--font-heading);
@@ -316,6 +352,42 @@
 .home-tile-name > span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* A tile's dot: green when its service answers, red when it does not, hollow when nobody can tell. */
+.home-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 9px var(--good);
+}
+.home-tile[data-state="down"] .home-dot {
+  background: var(--bad);
+  box-shadow: 0 0 10px var(--bad);
+}
+.home-tile[data-state="unknown"] .home-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muted-foreground) 70%, transparent);
+}
+.home-tile[data-state="down"] .home-tile-icon img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.home-tile-down {
+  color: var(--bad);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+/* A small tile has no room for the words, which stay there for a screen reader. */
+.home-tile-small .home-tile-down {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* A key as on a keyboard. Only shown where there is one to press. */

@@ -11,6 +11,9 @@ return App::config([
         'env(IMMICH_API_KEY)' => '',
         'home.immich.url' => '%env(IMMICH_URL)%',
         'home.immich.key' => '%env(IMMICH_API_KEY)%',
+        // The monitoring. Without an address no service's state is known.
+        'env(GATUS_URL)' => '',
+        'home.gatus.url' => '%env(GATUS_URL)%',
     ],
     'services' => [
         '_defaults' => [
@@ -29,9 +32,10 @@ return App::config([
     ],
     'when@test' => [
         'parameters' => [
-            // The tests never ask a library, whatever the machine's settings say.
+            // The tests never ask a library or the monitoring, whatever the machine's settings say.
             'home.immich.url' => '',
             'home.immich.key' => '',
+            'home.gatus.url' => '',
         ],
     ],
 ]);

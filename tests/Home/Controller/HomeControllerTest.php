@@ -31,6 +31,16 @@ final class HomeControllerTest extends WebTestCase
         );
     }
 
+    public function testWithoutAMonitoringNoServicesStateIsKnown(): void
+    {
+        $page = $this->getClient()->request('GET', '/');
+
+        self::assertSame('unknown', $page->filter('.home-status')->attr('data-state'));
+        self::assertSame('Can\'t check the services right now', $page->filter('.home-status')->text());
+        self::assertCount(13, $page->filter('.home-tile[data-state="unknown"] .home-dot'));
+        self::assertSame('delay(30000)|$render', $page->filter('[data-controller~="live"]')->attr('data-poll'));
+    }
+
     public function testTheFrameShowsHomeAsWhereYouAre(): void
     {
         $page = $this->getClient()->request('GET', '/');

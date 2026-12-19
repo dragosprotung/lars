@@ -1,9 +1,15 @@
-<a {{ attributes.defaults({class: small ? 'home-tile home-tile-small' : 'home-tile', href: tile.url, style: '--c: ' ~ tile.colour ~ '; --i: ' ~ position}) }} data-tile-keys-target="tile" data-controller="glow" data-action="pointermove->glow#follow">
+<a {{ attributes.defaults({class: small ? 'home-tile home-tile-small' : 'home-tile', href: tile.url, style: '--c: ' ~ tile.colour ~ '; --i: ' ~ position, 'data-state': state is null ? false : state.value}) }} data-tile-keys-target="tile" data-controller="glow" data-action="pointermove->glow#follow">
     <span class="home-tile-icon"><img src="{{ path('home_icon', {hash: tile.icon}) }}" alt=""></span>
     <span class="home-tile-name">
         <span>{{ tile.name }}</span>
+        {% if state is not null %}
+            <i class="home-dot" aria-hidden="true"></i>
+        {% endif %}
         {% if this.key is not null %}
             <kbd class="home-key" aria-hidden="true">{{ this.key }}</kbd>
         {% endif %}
     </span>
+    {% if state is not null and state.value == 'down' %}
+        <span class="home-tile-down">{{ 'home.tiles.down'|trans }}</span>
+    {% endif %}
 </a>

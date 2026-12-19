@@ -14,6 +14,7 @@ Nothing else is installed on the machine: PHP, Composer, Node and the tests run 
 1. `just setup` builds the dev image, installs the PHP and npm packages and creates the database
 2. `just dev` starts the app with hot reload at https://lares.local
 3. For real photos on Home, put `IMMICH_URL` and `IMMICH_API_KEY` into a `.env` in this folder (git ignores it) and run `just dev` again. Without them Home shows its own picture
+4. For real status dots, add `GATUS_URL` there, if the monitoring can be reached from this machine. Without it no service's state is known
 
 The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 

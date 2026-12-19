@@ -3,9 +3,15 @@ home:
     tiles:
         everyday: Zi de zi
         technical: Tehnic
+        down: Nu răspunde
         keys: Tastele de la 1 la 9 și 0 deschid un serviciu, iar cu Shift într-o filă nouă.
     photo:
         on_this_day: În această zi, în {year}
         from_the_family: Din fotografiile familiei
         another: Arată altă fotografie
         another_key: Altă fotografie (N)
+    status:
+        down: "{count, plural, one {{names} nu răspunde.} other {{names} nu răspund.}} Nu e de la dispozitivul tău."
+        unchecked_all: "Serviciile nu pot fi verificate acum"
+        unchecked: "Nu se poate verifica acum: {names}"
+        up: "{count, plural, one {Serviciul funcționează} few {Toate cele # servicii funcționează} other {Toate cele # de servicii funcționează}}"

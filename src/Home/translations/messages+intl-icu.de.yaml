@@ -3,9 +3,15 @@ home:
     tiles:
         everyday: Jeden Tag
         technical: Technik
+        down: Antwortet nicht
         keys: Die Tasten 1 bis 9 und 0 öffnen einen Dienst, mit Umschalt in einem neuen Tab.
     photo:
         on_this_day: An diesem Tag im Jahr {year}
         from_the_family: Aus den Familienfotos
         another: Ein anderes Foto zeigen
         another_key: Anderes Foto (N)
+    status:
+        down: "{count, plural, one {{names} antwortet nicht.} other {{names} antworten nicht.}} Es liegt nicht an deinem Gerät."
+        unchecked_all: "Die Dienste lassen sich gerade nicht prüfen"
+        unchecked: "{count, plural, one {{names} lässt} other {{names} lassen}} sich gerade nicht prüfen"
+        up: "{count, plural, one {Der Dienst läuft} other {Alle # Dienste laufen}}"
