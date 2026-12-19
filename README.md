@@ -33,6 +33,8 @@ The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 | `check-php`, `check-twig`, `check-assets`, `check-compose`, `test` | The parts of `check` |
 | `fix` | What the tools can fix themselves |
 | `build` | The production image |
+| `deploy` | Ships the committed repo to the server, builds the image there and restarts the app |
+| `server <arguments>` | Docker Compose on the server: `just server ps`, `just server logs -f app` |
 | `toolkit-add <recipe>`, `toolkit-pull` | Install a shadcn recipe, or replace all with upstream's |
 | `icon-add <name>`, `icon-remove <name>` | Lucide icons in the repo, e.g. `lucide:house` |
 | `outdated` | What is behind upstream |
@@ -77,3 +79,28 @@ The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 ## Production
 
 `compose.prod.yaml` runs the `app` stage of the `Dockerfile`: php-fpm on `127.0.0.1:9001`, behind a web server that speaks FastCGI to it and serves the static files. The keys it needs are in `.env.dist`.
+
+### On the server
+
+One folder, `/srv/lares` unless `DEPLOY_DIR` says otherwise:
+
+| Path | Holds | Changed by |
+|---|---|---|
+| `code/` | The repo as it was deployed | Every deploy, which replaces it |
+| `.env` | The values of the keys in `.env.dist` | You, by hand |
+| `data/` | The SQLite file | The app |
+| `public/` | The static files, which the web server in front serves | The container, which refills it from its image on every start |
+
+### A deploy
+
+`just deploy` needs to know the server. The repo names none, so its SSH host is in `.env.deploy`, which git ignores: copy `.env.deploy.dist` and fill it in.
+
+1. It refuses to run with uncommitted or untracked files: what ships is what is committed.
+2. It copies the repo to `code/` with rsync, leaving out what git ignores.
+3. On the server it builds the image, pulling newer base images, and starts the container, which applies the migrations before php-fpm comes up.
+
+`just server logs app` shows whether it came up. There is no health check in the container: a broken start shows in the monitoring.
+
+### Going back
+
+Check out the commit that worked and run `just deploy` again. That undoes code, not data: a migration that changed the database is not reversed by it.

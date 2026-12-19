@@ -11,6 +11,9 @@
 # Production values; the keys are in .env.dist
 .env
 
+# Where `just deploy` ships to; the keys are in .env.deploy.dist
+.env.deploy
+
 # Written by Symfony on every container build in debug, for YAML config we do not have
 /config/schema.json
 

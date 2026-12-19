@@ -2,6 +2,10 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+# Where to deploy to, kept out of git (see .env.deploy.dist)
+set dotenv-filename := ".env.deploy"
+set dotenv-load := true
+
 # Containers that write into the repo run as your user
 export HOST_UID := `id -u`
 export HOST_GID := `id -g`
@@ -13,6 +17,15 @@ url := "https://lares.local"
 # Every tool keeps its config in tools/<Tool>/
 mago := "vendor/bin/mago --config tools/Mago/mago.toml"
 twig_cs := "vendor/bin/twig-cs-fixer lint --config=tools/TwigCS/twig-cs.php"
+
+# Where `just deploy` ships to: an SSH host, and the folder there that holds code/, data/, public/ and .env.
+# The host comes from .env.deploy, which git ignores: the repo names no server.
+deploy_host := env("DEPLOY_HOST", "")
+deploy_dir := env("DEPLOY_DIR", "/srv/lares")
+
+# On the server the secrets sit beside the code, so every Compose call names both files.
+server_compose := "docker compose -f compose.prod.yaml --env-file ../.env"
+rsync_flags := "-a --delete --delete-after --exclude=/.git --exclude=/.idea --exclude=/.claude --filter=':- .gitignore'"
 
 # List recipes
 [private]
@@ -73,7 +86,7 @@ sh:
 migrate:
     {{ php }} bin/console doctrine:migrations:migrate --no-interaction
 
-# Write a migration for what changed in the entities
+# Write a migration for what changed in the mapping
 [group('dev')]
 migration:
     {{ php }} bin/console doctrine:migrations:diff
@@ -153,3 +166,36 @@ icon-add name:
 icon-remove name:
     rm -f assets/icons/{{ replace(name, ":", "/") }}.svg
     {{ php }} sh -c 'bin/console cache:clear && APP_ENV=test bin/console cache:clear'
+
+# Ship the committed repo to the server, build the image there (pulling newer base images) and restart the app
+[group('deploy')]
+deploy: _host _committed _sync
+    ssh {{ deploy_host }} 'cd {{ deploy_dir }}/code && {{ server_compose }} build --pull && {{ server_compose }} up -d'
+    @echo "Deployed to {{ deploy_host }}:{{ deploy_dir }}"
+
+# Docker Compose on the server, e.g. `just server ps`, `just server logs -f app`, `just server exec app php bin/console about`
+[group('deploy')]
+server +args: _host
+    ssh -t {{ deploy_host }} 'cd {{ deploy_dir }}/code && {{ server_compose }} {{ args }}'
+
+[private]
+_host:
+    @if [ -z "{{ deploy_host }}" ]; then \
+        echo "DEPLOY_HOST is not set: copy .env.deploy.dist to .env.deploy and fill it in." >&2; \
+        exit 1; \
+    fi
+
+# Deploy ships the working tree: refuse anything that is not committed (untracked files too)
+[private]
+_committed:
+    @if [ -n "$(git status --porcelain)" ]; then \
+        echo "Uncommitted changes, commit them before deploying:" >&2; \
+        git status --short >&2; \
+        exit 1; \
+    fi
+
+# rsync and ssh run on the host: that is where the SSH keys are
+[private]
+_sync:
+    @command -v rsync >/dev/null || { echo "deploy needs rsync on the host" >&2; exit 1; }
+    rsync {{ rsync_flags }} ./ {{ deploy_host }}:{{ deploy_dir }}/code/

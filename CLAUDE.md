@@ -20,6 +20,7 @@ backup) is kept in the infrastructure repository, not here.
 - Development is `https://lares.local`: no published ports, Caddy on `10.114.0.2`, Vite reached through Caddy
 - `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
 - Deploys and everything on a host are Dragos's: give him the steps
+- `just deploy` ships what is committed to the server named in `.env.deploy` (ignored by git; its keys are in `.env.deploy.dist`), builds the image there and restarts the app; `just server <arguments>` is Docker Compose there. On the server the code is in `code/`, with `.env`, `data/` and `public/` beside it, which no deploy touches
 - Plans and working notes are kept in `notes/`, which git ignores
 
 ## Comments

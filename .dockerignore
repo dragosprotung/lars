@@ -6,4 +6,5 @@ vendor
 var
 public/build
 .env
+.env.deploy
 data
