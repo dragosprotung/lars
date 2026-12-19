@@ -1,0 +1,65 @@
+# Development.
+# No port is published: the browser reaches Caddy at 10.114.0.2 through /etc/hosts, which leaves the machine's ports to other projects.
+# Linux only: under Docker Desktop the machine has no route to this subnet.
+#
+# /etc/hosts:
+# 10.114.0.2 lares.local
+name: lares
+
+services:
+  web:
+    image: caddy:2.11-alpine
+    depends_on:
+      - php
+      - node
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./docker/caddy/cert:/etc/caddy/cert:ro
+      # The same path as in the php container, which `php_fastcgi` relies on.
+      - ./public:/app/public:ro
+    networks:
+      lares:
+        ipv4_address: 10.114.0.2
+
+  # php-fpm for the site, and the toolbox for Composer, the console, Mago and PHPUnit.
+  # Runs as your user, so the files it writes stay yours.
+  php:
+    build:
+      context: .
+      target: dev
+    image: lares/dev
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: "1"
+      APP_SECRET: only-for-development
+    volumes:
+      - ./:/app
+    networks:
+      - lares
+
+  # Vite's dev server with hot reload, reached through Caddy, and the toolbox for npm.
+  node:
+    image: node:26-trixie-slim
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /app
+    environment:
+      HOME: /tmp
+      npm_config_cache: /tmp/.npm
+      npm_config_update_notifier: "false"
+    volumes:
+      - ./:/app
+    command: ["npm", "run", "dev"]
+    networks:
+      - lares
+
+# Only Caddy has a fixed address, the one /etc/hosts points at.
+# Docker hands out the others from the upper half, so no container ever takes Caddy's.
+# It also lets `docker compose run` work while the services are up: a one-off container would ask for its service's fixed address.
+networks:
+  lares:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.114.0.0/24
+          ip_range: 10.114.0.128/25

@@ -1,0 +1,6 @@
+home:
+    placeholder:
+        intro: Nothing lives here yet. This page shows that the pieces work together.
+        server_time: Time on the server
+        device_time: Time on this device
+        ask_again: Ask again

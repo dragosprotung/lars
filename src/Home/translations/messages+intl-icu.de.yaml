@@ -1,0 +1,6 @@
+home:
+    placeholder:
+        intro: Hier wohnt noch nichts. Diese Seite zeigt, dass die Teile zusammenspielen.
+        server_time: Zeit auf dem Server
+        device_time: Zeit auf diesem Gerät
+        ask_again: Erneut fragen

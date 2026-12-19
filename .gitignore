@@ -8,5 +8,11 @@
 /var/
 /public/build/
 
-# Host-only values; the keys are in .env.dist
+# Production values; the keys are in .env.dist
 .env
+
+# Written by Symfony on every container build in debug, for YAML config we do not have
+/config/schema.json
+
+# Your own PHPUnit settings; phpunit.xml.dist is the committed one
+/phpunit.xml

@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+use Symfony\Component\DependencyInjection\Loader\Configurator\App;
+
+return App::config([
+    'twig' => [
+        'file_name_pattern' => '*.twig',
+        'strict_variables' => true,
+        'paths' => [
+            // Components, ours and the Toolkit's, are found from here: <twig:Core:Toolkit:Button />.
+            '%kernel.project_dir%/src' => 'src',
+            // One namespace per module for its pages: @Home/index.html.twig.
+            '%kernel.project_dir%/src/Core/templates' => 'Core',
+            '%kernel.project_dir%/src/Home/templates' => 'Home',
+        ],
+    ],
+    // A component's template sits next to its class.
+    'twig_component' => [
+        'anonymous_template_directory' => '@src/',
+        'defaults' => ['Lares\\' => '@src/'],
+    ],
+]);

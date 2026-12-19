@@ -1,0 +1,21 @@
+# Development only.
+#
+# The certificate is self-signed for lares.local, valid for ten years:
+# openssl req -x509 -sha256 -nodes -days 3650 -newkey rsa:2048 \
+#   -keyout docker/caddy/cert/certificate.key -out docker/caddy/cert/certificate.pem \
+#   -subj "/CN=lares.local" -addext "subjectAltName=DNS:lares.local"
+lares.local {
+	tls /etc/caddy/cert/certificate.pem /etc/caddy/cert/certificate.key
+	encode zstd gzip
+
+	# Vite's dev server, its hot-reload socket included, so the browser sees one origin.
+	handle /build/* {
+		reverse_proxy node:5173
+	}
+
+	handle {
+		root * /app/public
+		php_fastcgi php:9000
+		file_server
+	}
+}

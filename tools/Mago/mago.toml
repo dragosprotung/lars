@@ -1,0 +1,45 @@
+php-version = "8.6"
+
+[source]
+paths = ["bin", "config", "migrations", "public", "src", "tests", "tools"]
+includes = ["vendor"]
+# Written by Symfony on every container build in debug.
+excludes = ["config/reference.php"]
+
+[formatter]
+print-width = 120
+
+[linter]
+integrations = ["psl", "symfony", "doctrine", "phpunit"]
+
+[linter.rules]
+# A value object's constructor is its list of fields, so it gets more room than a function does.
+excessive-parameter-list = { constructor-threshold = 8 }
+assertion-style = { style = "self" }
+
+[analyzer]
+plugins = ["psl"]
+
+# A module is used only from inside itself: modules depend on Core, never on each other, and Core on none of them.
+# A new module adds its own block here and nothing else changes.
+[guard]
+mode = "perimeter"
+
+[[guard.perimeter.restrictions]]
+dependency = "Lares\\Home\\**"
+allow-from = ["Lares\\Home\\**", "Lares\\Tests\\Home\\**"]
+reason = "Home is used only by Home: modules depend on Core, never on each other."
+
+[twig.linter]
+version = "3.31"
+# Pulled UX Toolkit recipes, never edited here.
+excludes = ["src/Core/Toolkit/"]
+
+[twig.linter.rules]
+constant-condition = { enabled = true }
+no-autoescape-false = { enabled = true }
+no-include-ignore-missing = { enabled = true }
+no-nested-ternary = { enabled = true }
+no-raw = { enabled = true }
+prefer-include-function = { enabled = true }
+single-quotes = { enabled = true }

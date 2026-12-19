@@ -1,0 +1,3 @@
+# The SQLite file of development lives here; nothing in this folder is committed.
+*
+!.gitignore

@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+use Symfony\Component\DependencyInjection\Loader\Configurator\App;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
+use function Symfony\Component\DependencyInjection\Loader\Configurator\env;
+
+return App::config([
+    'framework' => [
+        'secret' => env('APP_SECRET'),
+        'http_method_override' => false,
+        'handle_all_throwables' => true,
+        'php_errors' => ['log' => true],
+        // A 404 is someone's typo or a phone asking for an icon, not an error worth a log line.
+        'exceptions' => [
+            NotFoundHttpException::class => ['log_level' => 'info'],
+        ],
+        'default_locale' => 'en',
+        'enabled_locales' => ['en', 'ro', 'de'],
+        'translator' => [
+            'fallbacks' => ['en'],
+            // One folder per module: each holds that module's keys under its own name.
+            'paths' => [
+                '%kernel.project_dir%/src/Home/translations',
+            ],
+        ],
+    ],
+    'when@dev' => [
+        'framework' => [
+            'profiler' => ['enabled' => true],
+        ],
+        'web_profiler' => [
+            'toolbar' => true,
+        ],
+    ],
+    'when@test' => [
+        'framework' => [
+            'test' => true,
+        ],
+    ],
+]);

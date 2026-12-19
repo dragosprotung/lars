@@ -1,0 +1,37 @@
+# Production.
+# The deploy ships the repo into /srv/lares/code and runs this file from there.
+# Beside that folder sits what a deploy never touches:
+#   /srv/lares/.env      the secrets (the keys are in .env.dist)
+#   /srv/lares/data      the SQLite file
+#   /srv/lares/public    the static files, which the web server in front mounts read-only and serves
+name: lares
+
+services:
+  app:
+    build:
+      context: .
+      target: app
+    image: lares/app
+    restart: unless-stopped
+    environment:
+      APP_SECRET: ${APP_SECRET?see .env.dist}
+    ports:
+      # php-fpm, for the web server on the same machine only.
+      - "127.0.0.1:9001:9000"
+    # A bridged container does not inherit the server's resolver.
+    dns:
+      - 10.83.1.1
+    volumes:
+      - ../data:/app/data
+      # Filled from the image on every start (docker/entrypoint.sh).
+      - ../public:/srv/public
+    networks:
+      services:
+        aliases:
+          - lares
+
+# The network of the server's other services, so Lares reaches them by name.
+networks:
+  services:
+    name: ${SERVICES_NETWORK?see .env.dist}
+    external: true

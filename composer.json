@@ -1,0 +1,67 @@
+{
+    "name": "protung/lares",
+    "description": "The house app of the Protung family.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.6.0",
+        "ext-bcmath": "*",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-pdo_sqlite": "*",
+        "doctrine/dbal": "^4.6.0",
+        "doctrine/doctrine-bundle": "^3.4.2",
+        "doctrine/doctrine-migrations-bundle": "^4.0.1",
+        "doctrine/orm": "^3.8.0",
+        "pentatrion/vite-bundle": "^8.2.4",
+        "php-standard-library/php-standard-library": "^6.4.2",
+        "symfony/console": "^8.2.2",
+        "symfony/framework-bundle": "^8.2.2",
+        "symfony/runtime": "^8.2.1",
+        "symfony/stimulus-bundle": "^3.9.0",
+        "symfony/translation": "^8.2.2",
+        "symfony/twig-bundle": "^8.2.1",
+        "symfony/ux-icons": "^3.9.1",
+        "symfony/ux-live-component": "^3.9.1",
+        "symfony/ux-turbo": "^3.9.1",
+        "symfony/ux-twig-component": "^3.9.1",
+        "symfony/yaml": "^8.2.2",
+        "tales-from-a-dev/twig-tailwind-extra": "^1.5.0",
+        "twig/extra-bundle": "^3.31.0",
+        "twig/html-extra": "^3.31.1"
+    },
+    "require-dev": {
+        "carthage-software/mago": "^1.67.0",
+        "phpunit/phpunit": "^13.5.4",
+        "symfony/browser-kit": "^8.2.2",
+        "symfony/ux-toolkit": "^3.9.1",
+        "symfony/web-profiler-bundle": "^8.2.2",
+        "vincentlanglet/twig-cs-fixer": "^4.2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lares\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lares\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "carthage-software/mago": true,
+            "symfony/runtime": true
+        },
+        "bump-after-update": true,
+        "platform": {
+            "php": "8.6.0"
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "runtime": {
+            "disable_dotenv": true
+        }
+    }
+}

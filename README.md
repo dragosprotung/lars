@@ -1,0 +1,74 @@
+# Lares
+
+The house app of the Protung family: one Symfony app made of modules, at `start.home.protung.de` (home and VPN only).
+
+## What you need
+
+- Linux with Docker and Compose, and `just`
+- One line in `/etc/hosts`: `10.114.0.2 lares.local`
+
+Nothing else is installed on the machine: PHP, Composer, Node and the tests run in containers.
+
+## First run
+
+1. `just setup` builds the dev image and installs the PHP and npm packages
+2. `just dev` starts the app with hot reload at https://lares.local
+
+The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
+
+## Recipes
+
+`just` lists them all.
+
+| Recipe | Does |
+|---|---|
+| `setup` | Builds the dev image, installs the PHP and npm packages |
+| `dev`, `down`, `logs`, `status` | The dev containers |
+| `composer`, `npm`, `console` | Each with arguments, in its container |
+| `sh` | A shell in the `php` container |
+| `check` | Everything that has to be green before a commit |
+| `check-php`, `check-twig`, `check-assets`, `check-compose`, `test` | The parts of `check` |
+| `fix` | What the tools can fix themselves |
+| `build` | The production image |
+| `toolkit-add <recipe>`, `toolkit-pull` | Install a shadcn recipe, or replace all with upstream's |
+| `icon-add <name>`, `icon-remove <name>` | Lucide icons in the repo, e.g. `lucide:house` |
+| `outdated` | What is behind upstream |
+
+## Where things live
+
+| Path | Holds |
+|---|---|
+| `src/<Module>/` | A module with all its files: `Controller/`, `Components/`, `templates/`, `translations/` |
+| `src/Core/Toolkit/` | The shadcn kit's Twig components, pulled, never edited |
+| `assets/` | The front end: `app.ts`, our Stimulus controllers, `styles/app.css` with the tokens |
+| `assets/icons/lucide/` | Every icon the app renders |
+| `assets/toolkit/controllers/` | The kit's Stimulus controllers, pulled. The folder appears with the first recipe that brings one |
+| `config/` | PHP config; `reference.php` is written by Symfony |
+| `tools/` | One folder per tool with its config: `Mago`, `TwigCS`, `Oxlint`, `Oxfmt`; and `UXToolkit` with the script behind `just toolkit-add` |
+| `docker/` | The dev Caddy and its certificate, the production `php.ini` and entrypoint |
+| `compose.yaml` | Development |
+| `compose.prod.yaml` | Production |
+| `data/` | The SQLite file of development, ignored by git |
+| `notes/` | Plans and working notes, ignored by git |
+
+## How development is wired
+
+- No port is published. The project has the network `10.114.0.0/24`; Caddy sits on `10.114.0.2` and the other containers get addresses from the upper half.
+- Caddy speaks FastCGI to php-fpm and passes `/build/*` to Vite, so the browser sees one origin, hot reload included.
+- SQLite is one file, `data/lares.sqlite`. `var/` holds only caches and can be deleted at any time.
+
+## A new UI component or icon
+
+- A kit component: `just toolkit-add dialog`, then use it as `<twig:Core:Toolkit:Dialog>`. Change its look from the caller with `class="…"`.
+- An icon: `just icon-add lucide:calendar`, then `<twig:ux:icon name="lucide:calendar" />`. A test fails on an icon that is used but not in the repo, or in the repo but not used.
+
+## The monthly upgrade
+
+1. `just outdated`
+2. `just composer update` and `just npm update`
+3. `just toolkit-pull` when `symfony/ux-toolkit` moved, then read `git diff src/Core/Toolkit assets/toolkit`
+4. `just check`, then `just build`
+
+## Production
+
+`compose.prod.yaml` runs the `app` stage of the `Dockerfile`: php-fpm on `127.0.0.1:9001`, behind a web server that speaks FastCGI to it and serves the static files. The keys it needs are in `.env.dist`.
