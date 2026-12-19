@@ -15,6 +15,8 @@ services:
     restart: unless-stopped
     environment:
       APP_SECRET: ${APP_SECRET?see .env.dist}
+      IMMICH_URL: ${IMMICH_URL:-}
+      IMMICH_API_KEY: ${IMMICH_API_KEY:-}
     ports:
       # php-fpm, for the web server on the same machine only.
       - "127.0.0.1:9001:9000"

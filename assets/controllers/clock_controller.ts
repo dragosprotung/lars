@@ -10,6 +10,7 @@ export default class extends Controller<HTMLElement> {
   declare readonly localeValue: string;
 
   private timer: number | undefined;
+  private day: string | undefined;
 
   override connect(): void {
     this.tick();
@@ -32,6 +33,13 @@ export default class extends Controller<HTMLElement> {
       minute: "2-digit",
       hourCycle: "h23",
     }).format(now);
+
+    // A page left open overnight tells whoever shows something of the day.
+    const day = now.toDateString();
+    if (this.day !== undefined && this.day !== day) {
+      this.dispatch("day");
+    }
+    this.day = day;
 
     // Again when the minute turns, not a minute from now.
     this.timer = window.setTimeout(() => this.tick(), 60_000 - (now.getTime() % 60_000));

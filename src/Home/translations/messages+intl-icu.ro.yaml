@@ -4,3 +4,8 @@ home:
         everyday: Zi de zi
         technical: Tehnic
         keys: Tastele de la 1 la 9 și 0 deschid un serviciu, iar cu Shift într-o filă nouă.
+    photo:
+        on_this_day: În această zi, în {year}
+        from_the_family: Din fotografiile familiei
+        another: Arată altă fotografie
+        another_key: Altă fotografie (N)

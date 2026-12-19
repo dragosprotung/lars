@@ -33,6 +33,9 @@ services:
       APP_ENV: dev
       APP_DEBUG: "1"
       APP_SECRET: only-for-development
+      # From a local .env, to see real photos on Home. Without them it shows its own picture.
+      IMMICH_URL: ${IMMICH_URL:-}
+      IMMICH_API_KEY: ${IMMICH_API_KEY:-}
     volumes:
       - ./:/app
     networks:

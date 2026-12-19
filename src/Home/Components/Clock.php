@@ -43,13 +43,8 @@ final readonly class Clock
         };
     }
 
-    // English is the British one: day before month, and a 24-hour clock.
     private function locale(): Locale
     {
-        return match ($this->locale->getLocale()) {
-            'ro' => Locale::RomanianRomania,
-            'de' => Locale::GermanGermany,
-            default => Locale::EnglishUnitedKingdom,
-        };
+        return House::locale($this->locale->getLocale());
     }
 }

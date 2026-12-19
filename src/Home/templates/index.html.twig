@@ -1,14 +1,21 @@
 {% extends '@Core/frame.html.twig' %}
 
 {% block content %}
-    <div class="home" data-controller="tile-keys" data-action="keydown@window->tile-keys#open">
-        <div class="home-backdrop" aria-hidden="true">
+    <div class="home" data-controller="tile-keys photo" data-photo-url-value="{{ path('home_photo_next') }}" data-action="keydown@window->tile-keys#open keydown@window->photo#key clock:day->photo#renew">
+        {# Home's own picture is always there; a photo of the day is laid over it once it has arrived. #}
+        <div class="home-backdrop" aria-hidden="true" data-photo-target="backdrop">
             <img class="home-shot home-shot-soft" src="/home-scene.svg" alt="">
             <img class="home-shot home-shot-sharp" src="/home-scene.svg" alt="">
         </div>
 
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-10 md:px-10">
             <header class="home-hero">
+                <p class="home-caption" data-photo-target="meta" hidden>
+                    <span data-photo-target="caption"></span>
+                    <button class="home-another" type="button" title="{{ 'home.photo.another_key'|trans }}" aria-label="{{ 'home.photo.another'|trans }}" data-photo-target="another" data-action="photo#another" hidden>
+                        <twig:ux:icon name="lucide:refresh-cw" />
+                    </button>
+                </p>
                 <twig:Home:Components:Clock />
             </header>
 

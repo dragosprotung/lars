@@ -4,3 +4,8 @@ home:
         everyday: Every day
         technical: Technical
         keys: The keys 1 to 9 and 0 open a service, with Shift in a new tab.
+    photo:
+        on_this_day: On this day in {year}
+        from_the_family: From the family photos
+        another: Show another photo
+        another_key: Another photo (N)

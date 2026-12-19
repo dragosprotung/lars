@@ -6,6 +6,7 @@ backup) is kept in the infrastructure repository, not here.
 
 ## Stack
 - PHP 8.6, Symfony 8.2 without Flex: config is PHP in `config/` (`App::config([...])`), and whatever can be an attribute is one
+- What differs by environment is a `when@<env>` block in the same file, never a condition on the environment
 - Doctrine ORM on SQLite, one file in `data/` (`var/` holds only caches and can be deleted); WAL, foreign keys and the busy timeout are set on every connect (`Core\Infrastructure\Doctrine\SqlitePragmas`)
 - Twig components, Turbo, Stimulus and Live Components, built by Vite with TypeScript through `pentatrion/vite-bundle`
 - Tailwind 4 with the shadcn kit of Symfony UX Toolkit, Lucide icons
@@ -85,5 +86,8 @@ backup) is kept in the infrastructure repository, not here.
 - The tiles are rows of `home_tile`, in two sections with a position each; the first ten across both get the keys 1 to 9 and 0
 - A tile's icon is in `home_icon`, kept under the hash of its content and served from `/home/icon/<hash>`, which a browser may keep for good
 - Until there is a settings screen, a tile is added or changed by a migration; `migrations/tiles/` holds the icons the first one filled in
+- A photo of the day is laid over Home's own picture after the page has drawn: the family library's "on this day", or landscapes when the day has none. `photo_controller.ts` asks `/home/photo/next` and fades the photo in; the key N and the button show another
+- Today's photos are kept for an hour and a failure for a minute, and only one of today's is served through `/home/photo/<id>`. Without `IMMICH_URL` and `IMMICH_API_KEY`, as in the tests, the library is never asked
+- No photo is not an error: the page keeps its own picture
 - The language is the browser's (English, Romanian, German; anything else gets English) until a person can choose
 - The date and the time are drawn on the server and kept going by a script, both asking the same locale for the same parts, so the words do not change when the script takes over

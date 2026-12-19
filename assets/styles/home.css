@@ -52,6 +52,7 @@
   left: 0;
   height: calc(var(--hero) + var(--run));
   overflow: hidden;
+  container-type: size;
   background: linear-gradient(#101845, #3a3478 40%, #a8557c 68%, #ee8a52);
   mask-image: linear-gradient(#000 calc(100% - var(--run)), rgb(0 0 0 / 0.75) calc(100% - var(--run) / 2), transparent);
 }
@@ -60,6 +61,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* The soft copy is wider than the backdrop, which the reset's cap on images would undo. */
+  max-width: none;
   object-fit: cover;
 }
 .home-shot-soft {
@@ -70,6 +73,41 @@
 }
 .home-shot-sharp {
   mask-image: linear-gradient(#000 calc(100% - var(--run) - 4rem), transparent calc(100% - var(--run) + 11rem));
+}
+/* A photo of the day is its own layer over Home's picture, faded in over the one before, which is then dropped. */
+.home-photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.home-photo.is-in {
+  opacity: 1;
+}
+/* Around a portrait the soft copy is a frame, not a continuation, so it stays well blurred. */
+.home-photo[data-shape="portrait"] .home-shot-soft {
+  inset: -4rem;
+  width: calc(100% + 8rem);
+  height: calc(100% + 8rem);
+  filter: blur(36px) brightness(0.8) saturate(1.15);
+}
+/*
+ * A portrait is shown whole over its soft copy instead of cut to a thin band, with its sides feathered into the copy too.
+ * It fills the backdrop's height, so half its width is that height times its proportions, which the script puts in --aspect.
+ */
+.home-photo[data-shape="portrait"] .home-shot-sharp {
+  --half: calc(100cqh * var(--aspect, 0.75) / 2);
+  object-fit: contain;
+  mask-image:
+    linear-gradient(#000 calc(100% - var(--run) - 4rem), transparent calc(100% - var(--run) + 11rem)),
+    linear-gradient(
+      to right,
+      transparent calc(50% - var(--half)),
+      #000 calc(50% - var(--half) + 5rem),
+      #000 calc(50% + var(--half) - 5rem),
+      transparent calc(50% + var(--half))
+    );
+  mask-composite: intersect;
 }
 /* A light shade for the words that lie on the picture: along the top, and a little at the bottom left. */
 .home-backdrop::after {
@@ -82,6 +120,7 @@
 }
 
 .home-hero {
+  position: relative;
   display: flex;
   min-height: calc(var(--hero) - var(--frame-bar));
   flex-direction: column;
@@ -89,6 +128,54 @@
   padding-bottom: 5.5rem;
   color: #ffffff;
   text-shadow: 0 2px 18px rgb(8 12 36 / 0.55);
+}
+/* What the photo is, at the top right of the picture, with the button for another one. */
+.home-caption {
+  position: absolute;
+  top: 1.1rem;
+  right: 0;
+  display: flex;
+  max-width: 70%;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgb(255 255 255 / 0.82);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: right;
+}
+.home-caption[hidden],
+.home-another[hidden] {
+  display: none;
+}
+.home-another {
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  background: rgb(10 14 36 / 0.38);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  transition: background-color 0.15s;
+}
+.home-another:hover {
+  background: rgb(10 14 36 / 0.62);
+}
+.home-another svg {
+  width: 1rem;
+  height: 1rem;
+}
+.home-another.is-busy svg {
+  animation: home-spin 0.9s linear infinite;
+}
+@keyframes home-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .home-clock {
   font-family: var(--font-heading);
@@ -300,6 +387,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .home-photo,
+  .home-another.is-busy svg,
   .home-tile,
   .home-tile::after,
   .home-tile-icon {
