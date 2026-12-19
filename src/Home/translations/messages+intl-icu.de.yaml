@@ -4,6 +4,8 @@ home:
         everyday: Jeden Tag
         technical: Technik
         down: Antwortet nicht
+        new_tab: In neuem Tab öffnen
+        new_tab_named: "{name} in neuem Tab öffnen"
         keys: Die Tasten 1 bis 9 und 0 öffnen einen Dienst, mit Umschalt in einem neuen Tab.
     photo:
         on_this_day: An diesem Tag im Jahr {year}

@@ -31,6 +31,19 @@ final class HomeControllerTest extends WebTestCase
         );
     }
 
+    public function testEveryTileCanBeOpenedInANewTab(): void
+    {
+        $page = $this->getClient()->request('GET', '/');
+        $first = $page->filter('.home-tile')->first();
+
+        self::assertCount(13, $page->filter('.home-tile-new[target="_blank"][rel="noopener"]'));
+        self::assertSame(
+            $first->filter('.home-tile-open')->attr('href'),
+            $first->filter('.home-tile-new')->attr('href'),
+        );
+        self::assertSame('Open DSM in a new tab', $first->filter('.home-tile-new')->attr('aria-label'));
+    }
+
     public function testWithoutAMonitoringNoServicesStateIsKnown(): void
     {
         $page = $this->getClient()->request('GET', '/');

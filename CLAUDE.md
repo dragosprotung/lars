@@ -84,6 +84,7 @@ backup) is kept in the infrastructure repository, not here.
 - Home is the one screen that is drawn like today's start page: big glass tiles on the picture, each glowing in its service's own colour, with a band of light passing over them. Its effects are in `assets/styles/home.css`
 - On Home the picture runs on under the frame, which is glass there: the rail clear where the picture is, the phone's bar clear until the page scrolls
 - The tiles are rows of `home_tile`, in two sections with a position each; the first ten across both get the keys 1 to 9 and 0
+- A tile is a box with two links, since one link can not hold another: its main link reaches over the whole tile, and the new-tab link lies on top in the corner, beside the dot and the key
 - A tile's icon is in `home_icon`, kept under the hash of its content and served from `/home/icon/<hash>`, which a browser may keep for good
 - Until there is a settings screen, a tile is added or changed by a migration; `migrations/tiles/` holds the icons the first one filled in
 - A photo of the day is laid over Home's own picture after the page has drawn: the family library's "on this day", or landscapes when the day has none. `photo_controller.ts` asks `/home/photo/next` and fades the photo in; the key N and the button show another

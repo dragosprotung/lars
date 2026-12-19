@@ -4,6 +4,8 @@ home:
         everyday: Zi de zi
         technical: Tehnic
         down: Nu răspunde
+        new_tab: Deschide într-o filă nouă
+        new_tab_named: "Deschide {name} într-o filă nouă"
         keys: Tastele de la 1 la 9 și 0 deschid un serviciu, iar cu Shift într-o filă nouă.
     photo:
         on_this_day: În această zi, în {year}

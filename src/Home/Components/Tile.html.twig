@@ -1,15 +1,21 @@
-<a {{ attributes.defaults({class: small ? 'home-tile home-tile-small' : 'home-tile', href: tile.url, style: '--c: ' ~ tile.colour ~ '; --i: ' ~ position, 'data-state': state is null ? false : state.value}) }} data-tile-keys-target="tile" data-controller="glow" data-action="pointermove->glow#follow">
-    <span class="home-tile-icon"><img src="{{ path('home_icon', {hash: tile.icon}) }}" alt=""></span>
-    <span class="home-tile-name">
-        <span>{{ tile.name }}</span>
+{# Two links can not sit one inside the other, so the tile is a box: its main link reaches over all of it, and the new-tab link lies on top. #}
+<div {{ attributes.defaults({class: small ? 'home-tile home-tile-small' : 'home-tile', style: '--c: ' ~ tile.colour ~ '; --i: ' ~ position, 'data-state': state is null ? false : state.value}) }} data-controller="glow" data-action="pointermove->glow#follow">
+    <a class="home-tile-open" href="{{ tile.url }}" data-tile-keys-target="tile">
+        <span class="home-tile-icon"><img src="{{ path('home_icon', {hash: tile.icon}) }}" alt=""></span>
+        <span class="home-tile-name">{{ tile.name }}</span>
+        {% if state is not null and state.value == 'down' %}
+            <span class="home-tile-down">{{ 'home.tiles.down'|trans }}</span>
+        {% endif %}
+    </a>
+    <span class="home-tile-marks">
         {% if state is not null %}
             <i class="home-dot" aria-hidden="true"></i>
         {% endif %}
         {% if this.key is not null %}
             <kbd class="home-key" aria-hidden="true">{{ this.key }}</kbd>
         {% endif %}
+        <a class="home-tile-new" href="{{ tile.url }}" target="_blank" rel="noopener" title="{{ 'home.tiles.new_tab'|trans }}" aria-label="{{ 'home.tiles.new_tab_named'|trans({name: tile.name}) }}">
+            <twig:ux:icon name="lucide:external-link" />
+        </a>
     </span>
-    {% if state is not null and state.value == 'down' %}
-        <span class="home-tile-down">{{ 'home.tiles.down'|trans }}</span>
-    {% endif %}
-</a>
+</div>

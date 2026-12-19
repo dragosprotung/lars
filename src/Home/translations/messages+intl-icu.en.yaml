@@ -4,6 +4,8 @@ home:
         everyday: Every day
         technical: Technical
         down: Not answering
+        new_tab: Open in a new tab
+        new_tab_named: "Open {name} in a new tab"
         keys: The keys 1 to 9 and 0 open a service, with Shift in a new tab.
     photo:
         on_this_day: On this day in {year}
