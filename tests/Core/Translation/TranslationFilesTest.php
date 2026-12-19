@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Core\Translation;
 
+use IntlException;
+use MessageFormatter;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psl\Filesystem;
 use Psl\Iter;
 use Psl\Str;
+use Psl\Type;
 use Psl\Vec;
 use Symfony\Component\Translation\Loader\YamlFileLoader;
 
@@ -84,5 +87,41 @@ final class TranslationFilesTest extends TestCase
                 Str\format('The "%s" file of %s does not have the same keys as the English one.', $locale, $module),
             );
         }
+    }
+
+    /**
+     * A text with a brace too many is only found out when its page is drawn, and then only in that one language.
+     *
+     * @param non-empty-string $module
+     * @param non-empty-string $directory
+     */
+    #[DataProvider('modules')]
+    public function testEveryTextIsAMessageItsLanguageCanRead(string $module, string $directory): void
+    {
+        foreach (self::LOCALES as $locale) {
+            $file = $directory . '/' . self::DOMAIN . '.' . $locale . '.yaml';
+
+            $texts = Type\dict(Type\string(), Type\string())->coerce(new YamlFileLoader()->load(
+                $file,
+                $locale,
+                self::DOMAIN,
+            )->all(self::DOMAIN));
+
+            foreach ($texts as $key => $text) {
+                try {
+                    new MessageFormatter($locale, $text);
+                } catch (IntlException $exception) {
+                    self::fail(Str\format(
+                        '"%s" in the "%s" file of %s can not be read: %s',
+                        $key,
+                        $locale,
+                        $module,
+                        $exception->getMessage(),
+                    ));
+                }
+            }
+        }
+
+        $this->addToAssertionCount(1);
     }
 }

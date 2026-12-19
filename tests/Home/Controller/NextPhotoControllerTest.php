@@ -37,7 +37,7 @@ final class NextPhotoControllerTest extends KernelTestCase
         yield 'a memory, in Romanian' => [$memory, null, 'ro', 'În această zi, în 2019'];
         yield 'a memory, in German' => [$memory, null, 'de', 'An diesem Tag im Jahr 2019'];
         yield 'a landscape says its day, in English' => [$landscape, null, 'en', '5 August 2021'];
-        yield 'a landscape says its day, in German' => [$landscape, 'Italien', 'de', '5 August 2021 · Italien'];
+        yield 'a landscape says its day, in German' => [$landscape, 'Italien', 'de', '5. August 2021 · Italien'];
         yield 'a landscape says its day, in Romanian' => [$landscape, null, 'ro', '5 august 2021'];
         yield 'a photo without a date' => [$undated, null, 'en', 'From the family photos'];
     }

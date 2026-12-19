@@ -213,6 +213,10 @@
   background: rgb(255 255 255 / 0.5);
   box-shadow: none;
 }
+/* A language that writes its days small still starts a line with a capital. */
+.home-hero [data-clock-target="date"]::first-letter {
+  text-transform: uppercase;
+}
 .home-clock {
   font-family: var(--font-heading);
   font-size: clamp(4.5rem, 13vw, 8rem);

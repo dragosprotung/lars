@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Home\Controller;
 
+use IntlDatePatternGenerator;
 use Lares\Core\Model\House;
 use Lares\Home\Model\Photo;
 use Lares\Home\Model\Photo\Source;
@@ -57,13 +58,22 @@ final readonly class NextPhotoController
             $photo->source === Source::OnThisDay => $this->translator->trans('home.photo.on_this_day', [
                 'year' => Str\Byte\slice($photo->taken, offset: 0, length: 4),
             ]),
-            default => DateTime::parse($photo->taken, pattern: 'yyyy-MM-dd', timezone: House::TIMEZONE)->format(
-                'd MMMM y',
-                locale: House::locale($this->locale->getLocale()),
-            ),
+            default => $this->day($photo->taken),
         };
         $place = $this->photos->place($photo);
 
         return $place === null ? $when : $when . ' · ' . $place;
+    }
+
+    // The day as the language writes it: "5 August 2021" in English, "5. August 2021" in German.
+    private function day(string $taken): string
+    {
+        $locale = House::locale($this->locale->getLocale());
+        $pattern = new IntlDatePatternGenerator($locale->value)->getBestPattern('dMMMMy');
+
+        return DateTime::parse($taken, pattern: 'yyyy-MM-dd', timezone: House::TIMEZONE)->format(
+            $pattern === false ? 'd MMMM y' : $pattern,
+            locale: $locale,
+        );
     }
 }

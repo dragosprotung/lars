@@ -28,7 +28,7 @@ The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 | `dev`, `down`, `logs`, `status` | The dev containers |
 | `composer`, `npm`, `console` | Each with arguments, in its container |
 | `sh` | A shell in the `php` container |
-| `migrate`, `migration` | Apply the migrations; write one for what changed in the entities |
+| `migrate`, `migration` | Apply the migrations; write one for what changed in the mapping |
 | `check` | Everything that has to be green before a commit |
 | `check-php`, `check-twig`, `check-assets`, `check-compose`, `test` | The parts of `check` |
 | `fix` | What the tools can fix themselves |
