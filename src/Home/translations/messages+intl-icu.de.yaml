@@ -1,4 +1,5 @@
 home:
+    navigation: Start
     tiles:
         everyday: Jeden Tag
         technical: Technik

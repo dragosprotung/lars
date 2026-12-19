@@ -1,0 +1,4 @@
+core:
+    frame:
+        modules: Module
+        close: Închide

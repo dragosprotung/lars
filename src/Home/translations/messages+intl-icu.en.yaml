@@ -1,4 +1,5 @@
 home:
+    navigation: Home
     tiles:
         everyday: Every day
         technical: Technical

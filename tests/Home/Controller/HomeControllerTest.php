@@ -31,6 +31,14 @@ final class HomeControllerTest extends WebTestCase
         );
     }
 
+    public function testTheFrameShowsHomeAsWhereYouAre(): void
+    {
+        $page = $this->getClient()->request('GET', '/');
+
+        self::assertSame('Home', $page->filter('.frame-rail [aria-current="page"]')->text());
+        self::assertSame('Home', $page->filter('.frame-menu [aria-current="page"]')->text());
+    }
+
     /**
      * @return iterable<string, array{string, string, string, string}>
      */
@@ -55,7 +63,7 @@ final class HomeControllerTest extends WebTestCase
         $page = $client->request('GET', '/');
 
         self::assertSame($lang, $page->filter('html')->attr('lang'));
-        self::assertSame($label, $page->filter('nav')->first()->attr('aria-label'));
+        self::assertSame($label, $page->filter('nav.home-tiles')->attr('aria-label'));
         self::assertMatchesRegularExpression('/' . $date . '/u', $page->filter('[data-clock-target="date"]')->text());
     }
 }

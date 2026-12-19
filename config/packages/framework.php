@@ -26,6 +26,7 @@ return App::config([
             'fallbacks' => ['en'],
             // One folder per module: each holds that module's keys under its own name.
             'paths' => [
+                '%kernel.project_dir%/src/Core/translations',
                 '%kernel.project_dir%/src/Home/translations',
             ],
         ],

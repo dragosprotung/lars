@@ -1,0 +1,8 @@
+<nav {{ attributes.defaults({class: 'frame-nav', 'aria-label': 'core.frame.modules'|trans}) }}>
+    {% for entry in this.entries %}
+        <a class="frame-item" href="{{ path(entry.route) }}"{% if this.isCurrent(entry) %} aria-current="page"{% endif %}>
+            <twig:ux:icon :name="entry.icon" />
+            <span>{{ entry.label|trans }}</span>
+        </a>
+    {% endfor %}
+</nav>

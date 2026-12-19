@@ -1,0 +1,195 @@
+/*
+ * The frame around every screen: a black rail that floats at the left on a computer,
+ * and on the phone a bar with the modules' menu behind its button.
+ * A screen reads the two sizes to reach under the frame or to keep clear of it.
+ */
+.frame {
+  --frame-rail: 0rem;
+  --frame-bar: 3.5rem;
+  --frame-ink: #0a0a0a;
+  --frame-line: transparent;
+}
+.dark .frame {
+  --frame-ink: #000000;
+  --frame-line: rgb(255 255 255 / 0.14);
+}
+@media (min-width: 48rem) {
+  .frame {
+    --frame-rail: 5.75rem;
+    --frame-bar: 0rem;
+  }
+}
+.frame-main {
+  padding-left: var(--frame-rail);
+}
+
+.frame-rail {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: none;
+  width: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 1.4rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--frame-ink);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.6);
+  color: #fafafa;
+}
+@media (min-width: 48rem) {
+  .frame-rail {
+    display: flex;
+  }
+  .frame-bar {
+    display: none;
+  }
+}
+.frame-nav {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.frame-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.25rem;
+  color: rgb(250 250 250 / 0.6);
+  font-size: 0.68rem;
+  font-weight: 500;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.frame-item svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.frame-item:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #ffffff;
+}
+.frame-item[aria-current] {
+  background: rgb(255 255 255 / 0.1);
+  color: #ffffff;
+}
+/* Where you are: the one orange thing in the frame. */
+.frame-item[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: -0.5rem;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brand);
+}
+
+.frame-bar {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  height: var(--frame-bar);
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.5rem;
+  background: var(--glass-ink);
+  backdrop-filter: blur(18px) saturate(1.6);
+  color: #ffffff;
+  transition: background-color 0.2s;
+}
+@media (max-width: 47.99rem) {
+  .frame-bar {
+    display: flex;
+  }
+}
+.frame-button {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+}
+.frame-button svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.frame-title {
+  flex: 1;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* The menu is a dialog, so the browser keeps the focus in it and closes it on Escape. It comes in from the left. */
+.frame-menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 16.5rem;
+  max-width: 85vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: var(--glass-ink);
+  backdrop-filter: blur(18px) saturate(1.6);
+  color: #fafafa;
+  transform: translateX(-100%);
+  transition:
+    transform 0.22s ease-out,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+.frame-menu[open] {
+  transform: none;
+}
+@starting-style {
+  .frame-menu[open] {
+    transform: translateX(-100%);
+  }
+}
+.frame-menu::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+.frame-menu-sheet {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 1rem;
+}
+.frame-menu-head {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding-left: 0.6rem;
+}
+.frame-menu .frame-item {
+  flex-direction: row;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+.frame-menu .frame-item[aria-current]::before {
+  left: -0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-menu,
+  .frame-bar,
+  .frame-item {
+    transition: none;
+  }
+}

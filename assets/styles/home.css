@@ -16,6 +16,22 @@
   position: relative;
   isolation: isolate;
   min-height: 100dvh;
+  /* The picture reaches under the frame, the rail on a computer and the bar on the phone; what lies on it keeps clear. */
+  margin-top: calc(-1 * var(--frame-bar));
+  margin-left: calc(-1 * var(--frame-rail));
+  padding-top: var(--frame-bar);
+  padding-left: var(--frame-rail);
+}
+/* On the picture the frame is glass: clear where the picture is, black where it has ended. */
+.frame:has(.home) .frame-rail {
+  border-color: rgb(255 255 255 / 0.14);
+  background: linear-gradient(rgb(10 10 10 / 0.42), rgb(10 10 10 / 0.9) 72%);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+.frame:has(.home):not([data-scrolled]) .frame-bar {
+  background: transparent;
+  backdrop-filter: none;
+  text-shadow: 0 2px 18px rgb(8 12 36 / 0.55);
 }
 .dark .home {
   --pane: rgb(18 20 26 / 0.56);
@@ -67,9 +83,9 @@
 
 .home-hero {
   display: flex;
-  min-height: var(--hero);
+  min-height: calc(var(--hero) - var(--frame-bar));
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding-bottom: 5.5rem;
   color: #ffffff;
   text-shadow: 0 2px 18px rgb(8 12 36 / 0.55);

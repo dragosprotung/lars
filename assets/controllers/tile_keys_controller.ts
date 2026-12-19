@@ -16,6 +16,11 @@ export default class extends Controller<HTMLElement> {
       return;
     }
 
+    // Nor is a key pressed while a menu or a sheet lies over the tiles.
+    if (document.querySelector("dialog[open]") !== null) {
+      return;
+    }
+
     const digit = /^(?:Digit|Numpad)([0-9])$/.exec(event.code)?.[1];
     if (digit === undefined) {
       return;

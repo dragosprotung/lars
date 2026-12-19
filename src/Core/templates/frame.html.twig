@@ -1,0 +1,32 @@
+{% extends '@Core/base.html.twig' %}
+
+{% block body %}
+    <div class="frame" data-controller="frame" data-action="scroll@window->frame#scrolled">
+        <aside class="frame-rail">
+            <twig:Core:Components:Navigation />
+        </aside>
+
+        <header class="frame-bar">
+            <button class="frame-button" type="button" aria-label="{{ 'core.frame.modules'|trans }}" data-action="frame#open">
+                <twig:ux:icon name="lucide:menu" />
+            </button>
+            <span class="frame-title">Lares</span>
+        </header>
+
+        <dialog class="frame-menu" data-frame-target="menu" data-action="click->frame#dismiss">
+            <div class="frame-menu-sheet">
+                <p class="frame-menu-head">
+                    <span class="frame-title">Lares</span>
+                    <button class="frame-button" type="button" aria-label="{{ 'core.frame.close'|trans }}" data-action="frame#close">
+                        <twig:ux:icon name="lucide:x" />
+                    </button>
+                </p>
+                <twig:Core:Components:Navigation />
+            </div>
+        </dialog>
+
+        <main class="frame-main">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

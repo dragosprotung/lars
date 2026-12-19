@@ -1,6 +1,6 @@
-{% extends '@Core/base.html.twig' %}
+{% extends '@Core/frame.html.twig' %}
 
-{% block body %}
+{% block content %}
     <div class="home" data-controller="tile-keys" data-action="keydown@window->tile-keys#open">
         <div class="home-backdrop" aria-hidden="true">
             <img class="home-shot home-shot-soft" src="/home-scene.svg" alt="">
@@ -9,10 +9,6 @@
 
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-10 md:px-10">
             <header class="home-hero">
-                <p class="flex items-center gap-2 pt-5">
-                    <twig:ux:icon name="lucide:house" class="size-5" />
-                    <span class="font-heading text-lg font-semibold">Lares</span>
-                </p>
                 <twig:Home:Components:Clock />
             </header>
 

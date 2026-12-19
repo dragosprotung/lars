@@ -51,6 +51,7 @@ backup) is kept in the infrastructure repository, not here.
 - A model that its content already names keeps that as its key: an icon is kept under its hash
 - `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL and models
 - A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`. Routes need nothing: every service with a `#[Route]` is found
+- A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
 
 ## Tests
@@ -70,11 +71,17 @@ backup) is kept in the infrastructure repository, not here.
 - Tailwind reads only `src/` and the controllers under `assets/`: a class exists once a file there uses it
 - Icons are Lucide SVG files in `assets/icons/`, with Iconify off: `just icon-add lucide:<name>`, `just icon-remove lucide:<name>`. `VendoredIconsTest` fails on an icon that is used but missing, or present but unused
 - Nothing is loaded from a CDN, fonts included
-- Every text goes through the translator by key, in English, Romanian and German: one `messages+intl-icu.<locale>.yaml` per module and language, every key starting with the module's name (`home.placeholder.intro`). `TranslationFilesTest` holds both
+- Every text goes through the translator by key, in English, Romanian and German: one `messages+intl-icu.<locale>.yaml` per module and language, every key starting with the module's name (`home.tiles.everyday`). `TranslationFilesTest` holds both
 - Dates are `DD.MM.YYYY` with 24-hour times, and weeks start on Monday
+
+## The frame
+- Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button
+- Its look is in `assets/styles/frame.css`. It sets two sizes, `--frame-rail` and `--frame-bar`, of which one is always zero: a screen reads them to reach under the frame, as Home does with its picture
+- Where you are is the one orange thing in it
 
 ## Home
 - Home is the one screen that is drawn like today's start page: big glass tiles on the picture, each glowing in its service's own colour, with a band of light passing over them. Its effects are in `assets/styles/home.css`
+- On Home the picture runs on under the frame, which is glass there: the rail clear where the picture is, the phone's bar clear until the page scrolls
 - The tiles are rows of `home_tile`, in two sections with a position each; the first ten across both get the keys 1 to 9 and 0
 - A tile's icon is in `home_icon`, kept under the hash of its content and served from `/home/icon/<hash>`, which a browser may keep for good
 - Until there is a settings screen, a tile is added or changed by a migration; `migrations/tiles/` holds the icons the first one filled in

@@ -1,4 +1,5 @@
 home:
+    navigation: Acasă
     tiles:
         everyday: Zi de zi
         technical: Tehnic
