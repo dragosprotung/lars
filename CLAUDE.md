@@ -39,6 +39,11 @@ backup) is kept in the infrastructure repository, not here.
 - The Toolkit's components are in `src/Core/Toolkit/`, pulled and never edited: `just toolkit-add <recipe>`, and `just toolkit-pull` after each `symfony/ux-toolkit` update. Use them as `<twig:Core:Toolkit:Button />` and adjust them from the caller with `class="…"`
 - Our own components sit next to their class: `<twig:Home:Components:ServerClock />`
 - The look is the tokens in `assets/styles/app.css` (`:root` and `.dark`), never a change to a component
+- The look is orange, black and white. `primary` is black and does the work: buttons, rules, the frame around the app. `brand` is the orange and only a signal: the one main action of a screen, a tick, where you are. Text on `brand` is white and large; its contrast is too low for small text
+- `good`, `bad` and `warn` (green, red, amber) only ever mean up, down or overdue, and soon. No colour comes from the daily photo
+- Geist is the text face, Bricolage Grotesque the one for headings (`font-heading`), Geist Mono the one for dates and counts (`font-mono tabular-nums`); all three are bundled from their packages
+- Glass (`glass`, `glass-ink`) is for what floats over the content and lets it show through: a bar, a sheet, a menu, a message. Nothing that sits in the page itself is glass
+- Dark follows the device
 - Tailwind reads only `src/` and the controllers under `assets/`: a class exists once a file there uses it
 - Icons are Lucide SVG files in `assets/icons/`, with Iconify off: `just icon-add lucide:<name>`, `just icon-remove lucide:<name>`. `VendoredIconsTest` fails on an icon that is used but missing, or present but unused
 - Nothing is loaded from a CDN, fonts included

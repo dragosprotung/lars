@@ -3,8 +3,18 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
         <title>{% block title %}Lares{% endblock %}</title>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+        {# Dark follows the device, and is set before the first paint so the page never flashes light. #}
+        <script>
+            (() => {
+                const dark = window.matchMedia('(prefers-color-scheme: dark)');
+                const apply = () => document.documentElement.classList.toggle('dark', dark.matches);
+                apply();
+                dark.addEventListener('change', apply);
+            })();
+        </script>
         {% block stylesheets %}
             {{ vite_entry_link_tags('styles') }}
             {{ vite_entry_link_tags('app') }}

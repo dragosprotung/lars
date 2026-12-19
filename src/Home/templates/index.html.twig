@@ -3,14 +3,14 @@
 {% block body %}
     <main class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
         <header class="flex items-center gap-3">
-            <twig:ux:icon name="lucide:house" class="size-8" />
-            <h1 class="text-3xl font-semibold">Lares</h1>
+            <twig:ux:icon name="lucide:house" class="size-8 text-brand" />
+            <h1 class="font-heading text-3xl font-semibold">Lares</h1>
         </header>
         <p class="text-muted-foreground">{{ 'home.placeholder.intro'|trans }}</p>
         <twig:Home:Components:ServerClock />
         <dl>
             <dt class="text-sm text-muted-foreground">{{ 'home.placeholder.device_time'|trans }}</dt>
-            <dd class="min-h-lh font-mono text-lg" data-controller="device-time"></dd>
+            <dd class="min-h-lh font-mono text-lg tabular-nums" data-controller="device-time"></dd>
         </dl>
     </main>
 {% endblock %}

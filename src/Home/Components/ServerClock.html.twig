@@ -1,7 +1,7 @@
 <div {{ attributes.defaults({class: 'flex items-center justify-between gap-4'}) }} data-poll="delay(30000)|$render">
     <dl>
         <dt class="text-sm text-muted-foreground">{{ 'home.placeholder.server_time'|trans }}</dt>
-        <dd class="font-mono text-lg">{{ this.now }}</dd>
+        <dd class="font-mono text-lg tabular-nums">{{ this.now }}</dd>
     </dl>
     <twig:Core:Toolkit:Button variant="outline" data-action="live#$render">
         <twig:ux:icon name="lucide:refresh-cw" />
