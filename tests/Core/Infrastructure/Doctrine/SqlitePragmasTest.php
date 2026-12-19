@@ -2,14 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Lares\Tests\Core\Doctrine;
+namespace Lares\Tests\Core\Infrastructure\Doctrine;
 
 use Doctrine\DBAL\Connection;
-use Lares\Core\Doctrine\SqlitePragmas;
+use Lares\Core\Infrastructure\Doctrine\SqlitePragmas;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Psl\Type;
-use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Speicher210\FunctionalTestBundle\Test\KernelTestCase;
 
 #[CoversClass(SqlitePragmas::class)]
 final class SqlitePragmasTest extends KernelTestCase
@@ -28,7 +27,7 @@ final class SqlitePragmasTest extends KernelTestCase
     #[DataProvider('pragmas')]
     public function testEveryConnectionGetsTheSetting(string $pragma, string $expected): void
     {
-        $connection = Type\instance_of(Connection::class)->coerce(self::getContainer()->get(Connection::class));
+        $connection = $this->getContainerService(Connection::class);
 
         self::assertSame($expected, (string) $connection->fetchOne('PRAGMA ' . $pragma));
     }

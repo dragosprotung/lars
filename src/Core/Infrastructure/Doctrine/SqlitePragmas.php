@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Lares\Core\Doctrine;
+namespace Lares\Core\Infrastructure\Doctrine;
 
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsMiddleware;
 use Doctrine\DBAL\Driver;
@@ -13,7 +13,9 @@ use Override;
 use SensitiveParameter;
 
 // SQLite takes its settings per connection, so they are given on every connect.
-#[AsMiddleware]
+// The priority puts this next to the driver itself.
+// Some settings cannot change inside a transaction, and in the tests another middleware keeps one open around every test.
+#[AsMiddleware(priority: 200)]
 final readonly class SqlitePragmas implements Middleware
 {
     #[Override]

@@ -11,7 +11,7 @@ Nothing else is installed on the machine: PHP, Composer, Node and the tests run 
 
 ## First run
 
-1. `just setup` builds the dev image and installs the PHP and npm packages
+1. `just setup` builds the dev image, installs the PHP and npm packages and creates the database
 2. `just dev` starts the app with hot reload at https://lares.local
 
 The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
@@ -22,10 +22,11 @@ The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 
 | Recipe | Does |
 |---|---|
-| `setup` | Builds the dev image, installs the PHP and npm packages |
+| `setup` | Builds the dev image, installs the PHP and npm packages, creates the database |
 | `dev`, `down`, `logs`, `status` | The dev containers |
 | `composer`, `npm`, `console` | Each with arguments, in its container |
 | `sh` | A shell in the `php` container |
+| `migrate`, `migration` | Apply the migrations; write one for what changed in the entities |
 | `check` | Everything that has to be green before a commit |
 | `check-php`, `check-twig`, `check-assets`, `check-compose`, `test` | The parts of `check` |
 | `fix` | What the tools can fix themselves |
@@ -38,7 +39,9 @@ The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 
 | Path | Holds |
 |---|---|
-| `src/<Module>/` | A module with all its files: `Controller/`, `Components/`, `templates/`, `translations/` |
+| `src/<Module>/` | A module: its model, commands and projections (`Model/`, `Command/`, `Projection/`, with `Infrastructure/` for what is concrete) and its screens (`Controller/`, `Components/`, `templates/`, `translations/`) |
+| `config/mapping/orm/` | How each model is stored, in XML, per module |
+| `migrations/` | The database's history; `tiles/` holds the icons the first migration filled in |
 | `src/Core/Toolkit/` | The shadcn kit's Twig components, pulled, never edited |
 | `assets/` | The front end: `app.ts`, our Stimulus controllers, `styles/app.css` with the tokens |
 | `assets/icons/lucide/` | Every icon the app renders |

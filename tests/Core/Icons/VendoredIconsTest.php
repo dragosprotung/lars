@@ -15,7 +15,7 @@ use Psl\Type;
 use Psl\Vec;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
-use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Speicher210\FunctionalTestBundle\Test\KernelTestCase;
 use Symfony\UX\Icons\Exception\IconNotFoundException;
 use Symfony\UX\Icons\IconRendererInterface;
 

@@ -1,0 +1,4 @@
+<div {{ attributes.defaults({class: 'flex flex-col gap-2'}) }} data-controller="clock" data-clock-locale-value="{{ this.tag }}">
+    <p class="text-base font-medium opacity-90 md:text-lg" data-clock-target="date">{{ this.date }}</p>
+    <p class="home-clock" data-clock-target="time">{{ this.time }}</p>
+</div>

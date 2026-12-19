@@ -20,15 +20,39 @@ assertion-style = { style = "self" }
 [analyzer]
 plugins = ["psl"]
 
-# A module is used only from inside itself: modules depend on Core, never on each other, and Core on none of them.
-# A new module adds its own block here and nothing else changes.
+# The guard holds three rules, and a broken one fails the check.
 [guard]
 mode = "perimeter"
 
+# 1. A module is used only from inside itself: modules depend on Core, never on each other, and Core on none of them.
+#    A new module adds its own block.
 [[guard.perimeter.restrictions]]
 dependency = "Lares\\Home\\**"
 allow-from = ["Lares\\Home\\**", "Lares\\Tests\\Home\\**"]
 reason = "Home is used only by Home: modules depend on Core, never on each other."
+
+# 2. Doctrine is used only by what is concrete: a module's Infrastructure, the migrations and the tests.
+#    `@global` is the config, which has no namespace and lists Doctrine's bundles.
+[[guard.perimeter.restrictions]]
+dependency = "Doctrine\\**"
+allow-from = ["Lares\\*\\Infrastructure\\**", "Lares\\Migrations\\**", "Lares\\Tests\\**", "@global"]
+reason = "Doctrine is used only under Infrastructure: a model, a command or a projection names an interface, not the database."
+
+# 3. A model knows PHP, PSL and other models, and nothing else: no framework, no database.
+#    A new module adds its own block.
+[[guard.perimeter.rules]]
+namespace = "Lares\\Home\\Model\\"
+permit = ["@native", "Psl\\**", "Lares\\Home\\Model\\**", "Lares\\Core\\Model\\**"]
+reason = "A model knows PHP, PSL and other models only."
+
+# With a rule above, every namespace needs one: everything else may use what it likes, within rules 1 and 2.
+[[guard.perimeter.rules]]
+namespace = "Lares\\"
+permit = ["@all"]
+
+[[guard.perimeter.rules]]
+namespace = "@global"
+permit = ["@all"]
 
 [twig.linter]
 version = "3.31"

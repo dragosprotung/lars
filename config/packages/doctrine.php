@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Lares\Core\Infrastructure\Doctrine\UlidType;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 return App::config([
@@ -10,10 +11,23 @@ return App::config([
             'driver' => 'pdo_sqlite',
             // One file for all modules, outside var/ so that folder can be deleted at any time.
             'path' => '%kernel.project_dir%/data/lares.sqlite',
+            'types' => [
+                UlidType::NAME => UlidType::class,
+            ],
         ],
         'orm' => [
             'naming_strategy' => 'doctrine.orm.naming_strategy.underscore_number_aware',
             'controller_resolver' => ['auto_mapping' => false],
+            // One entry per module that has a model.
+            // The mapping is XML, so a model carries nothing of Doctrine; its tables carry the module's name as a prefix.
+            'mappings' => [
+                'Home' => [
+                    'type' => 'xml',
+                    'is_bundle' => false,
+                    'dir' => '%kernel.project_dir%/config/mapping/orm/Home',
+                    'prefix' => 'Lares\Home\Model',
+                ],
+            ],
         ],
     ],
     'doctrine_migrations' => [

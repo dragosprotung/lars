@@ -3,6 +3,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* What a module draws that classes in a template cannot say: animations, layers, effects. */
+@import "./home.css";
+
 @source "../../src";
 @source "../controllers";
 @source "../toolkit/controllers";

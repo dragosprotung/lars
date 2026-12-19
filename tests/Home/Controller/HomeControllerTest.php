@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lares\Tests\Home\Controller;
+
+use Lares\Home\Controller\HomeController;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Speicher210\FunctionalTestBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
+
+#[CoversClass(HomeController::class)]
+final class HomeControllerTest extends WebTestCase
+{
+    public function testItShowsEveryTileWithItsKey(): void
+    {
+        $client = $this->getClient();
+
+        $page = $client->request('GET', '/');
+
+        self::assertResponseStatusCode($client->getResponse(), 200);
+        self::assertCount(13, $page->filter('[data-tile-keys-target="tile"]'));
+        self::assertSame(
+            'https://nas.home.protung.de/',
+            $page->filter('[data-tile-keys-target="tile"]')->first()->attr('href'),
+        );
+        self::assertSame(
+            ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
+            $page->filter('kbd')->each(static fn(Crawler $key): string => $key->text()),
+        );
+    }
+
+    /**
+     * @return iterable<string, array{string, string, string, string}>
+     */
+    public static function languages(): iterable
+    {
+        yield 'English' => ['en', 'en', 'Every day', '(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day \d{1,2} [A-Z][a-z]+'];
+        yield 'Romanian' => [
+            'ro',
+            'ro',
+            'Zi de zi',
+            '(luni|marți|miercuri|joi|vineri|sâmbătă|duminică), \d{1,2} [a-z]+',
+        ];
+        yield 'German' => ['de-DE,de;q=0.9', 'de', 'Jeden Tag', '(Mon|Diens|Donners|Frei|Sams|Sonn)tag|Mittwoch'];
+        yield 'a language Lares does not speak falls back to English' => ['fr', 'en', 'Every day', 'day \d{1,2} [A-Z]'];
+    }
+
+    #[DataProvider('languages')]
+    public function testItSpeaksTheBrowsersLanguage(string $accepts, string $lang, string $label, string $date): void
+    {
+        $client = self::createClient(['HTTP_ACCEPT_LANGUAGE' => $accepts]);
+
+        $page = $client->request('GET', '/');
+
+        self::assertSame($lang, $page->filter('html')->attr('lang'));
+        self::assertSame($label, $page->filter('nav')->first()->attr('aria-label'));
+        self::assertMatchesRegularExpression('/' . $date . '/u', $page->filter('[data-clock-target="date"]')->text());
+    }
+}

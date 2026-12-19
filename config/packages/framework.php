@@ -19,6 +19,9 @@ return App::config([
         ],
         'default_locale' => 'en',
         'enabled_locales' => ['en', 'ro', 'de'],
+        // Until a person can choose, the language is the browser's.
+        'set_locale_from_accept_language' => true,
+        'set_content_language_from_locale' => true,
         'translator' => [
             'fallbacks' => ['en'],
             // One folder per module: each holds that module's keys under its own name.

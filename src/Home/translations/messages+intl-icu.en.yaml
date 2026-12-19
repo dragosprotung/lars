@@ -1,6 +1,5 @@
 home:
-    placeholder:
-        intro: Nothing lives here yet. This page shows that the pieces work together.
-        server_time: Time on the server
-        device_time: Time on this device
-        ask_again: Ask again
+    tiles:
+        everyday: Every day
+        technical: Technical
+        keys: The keys 1 to 9 and 0 open a service, with Shift in a new tab.

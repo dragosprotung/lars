@@ -6,7 +6,7 @@ backup) is kept in the infrastructure repository, not here.
 
 ## Stack
 - PHP 8.6, Symfony 8.2 without Flex: config is PHP in `config/` (`App::config([...])`), and whatever can be an attribute is one
-- Doctrine ORM on SQLite, one file in `data/` (`var/` holds only caches and can be deleted); WAL, foreign keys and the busy timeout are set on every connect (`Core\Doctrine\SqlitePragmas`)
+- Doctrine ORM on SQLite, one file in `data/` (`var/` holds only caches and can be deleted); WAL, foreign keys and the busy timeout are set on every connect (`Core\Infrastructure\Doctrine\SqlitePragmas`)
 - Twig components, Turbo, Stimulus and Live Components, built by Vite with TypeScript through `pentatrion/vite-bundle`
 - Tailwind 4 with the shadcn kit of Symfony UX Toolkit, Lucide icons
 - PSL. Mago formats, lints, analyzes and guards the PHP; Oxlint and Oxfmt the TypeScript; Twig-CS-Fixer and Mago the Twig; PHPUnit tests
@@ -28,16 +28,39 @@ backup) is kept in the infrastructure repository, not here.
 - Code, config and comments never name a server or another project, since those change and the text goes stale: say "production", "the server", "the web server in front"
 - `config/bundles.php` lists the bundles by full class name, without imports
 
+## Classes
+- A class that sets nothing after it is built is `readonly`
+- A class that does change is changed through setters, public or private
+- Never `private(set)`: a class is one of the two above
+
 ## Modules
-- One namespace per module under `Lares\`: `Core`, `Home`
-- A module holds all its files: `src/<Module>/{Controller,Components,Entity,templates,translations}`
-- A module depends on `Core`, never on another module, and `Core` on none: `mago guard` fails otherwise
-- A new module adds its block to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php` and its translations folder in `config/packages/framework.php`. Routes need nothing: every service with a `#[Route]` is found
-- What the app does lives in actions that the controllers call; controllers hold no logic of their own
+- One namespace per module under `Lares\`: `Core`, `Home`. A module depends on `Core`, never on another module, and `Core` on none
+- A module is laid out by DDD and CQRS, with its screens beside that:
+  - `Model/`: aggregates, value objects and domain events. A model knows PHP, PSL and other models, and nothing else
+  - `Repository/`: the interfaces that load and store aggregates
+  - `Command/<Name>/`: a command and its handler, one folder each. A command is what the app does; a controller only sends one
+  - `Projection/`: the read side, as interfaces. A projection returns the models themselves when one model has what the screen needs, read with DQL
+  - A read model of its own (a `final readonly` value in a folder of the projection's name) only when the data comes from several models or has no model's shape. Never one that repeats a model, or nearly does
+  - `Infrastructure/`: everything concrete, mirroring the folders above: Doctrine repositories, the projections' queries, HTTP clients
+  - `Controller/`, `Components/`, `templates/`, `translations/`: the screens
+- Interfaces sit at the top of a module and their implementations under `Infrastructure/`, under the same short name (`Projection\Tiles` and `Infrastructure\Projection\Tiles`)
+- Writes go through a command bus, reads ask a projection; there is no query bus. The bus arrives with the first command and is not built yet
+- A model is mapped in XML, in `config/mapping/orm/<Module>/`, so it carries nothing of Doctrine: the one exception to "whatever can be an attribute is one". A module's tables carry its name: `home_tile`
+- A model's id is a ULID, never an auto-incremented number: its own `final readonly` class `Model\<Name>\Id`, which implements `Core\Model\Identity\UlidIdentity` with the `Ulid` trait
+- The id is made with `Id::generate()` before the model is built and is passed to its constructor. The model keeps it as text and gives it back from `id()`; it is mapped with the `ulid` type and no generator
+- A model that its content already names keeps that as its key: an icon is kept under its hash
+- `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL and models
+- A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`. Routes need nothing: every service with a `#[Route]` is found
+- `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
+
+## Tests
+- The helpers are `speicher210/functional-test-bundle`'s: its `KernelTestCase` and `WebTestCase` as base classes, `getContainerService()` for a service, its attributes for fixtures once a test needs data of its own
+- Every test runs in a transaction that is rolled back (`dama/doctrine-test-bundle`), on a database the migrations built, so a test sees what a fresh install has
+- The tests run without debug, which is why `just test` clears their cache first
 
 ## UI
 - The Toolkit's components are in `src/Core/Toolkit/`, pulled and never edited: `just toolkit-add <recipe>`, and `just toolkit-pull` after each `symfony/ux-toolkit` update. Use them as `<twig:Core:Toolkit:Button />` and adjust them from the caller with `class="…"`
-- Our own components sit next to their class: `<twig:Home:Components:ServerClock />`
+- Our own components sit next to their class: `<twig:Home:Components:Tile />`
 - The look is the tokens in `assets/styles/app.css` (`:root` and `.dark`), never a change to a component
 - The look is orange, black and white. `primary` is black and does the work: buttons, rules, the frame around the app. `brand` is the orange and only a signal: the one main action of a screen, a tick, where you are. Text on `brand` is white and large; its contrast is too low for small text
 - `good`, `bad` and `warn` (green, red, amber) only ever mean up, down or overdue, and soon. No colour comes from the daily photo
@@ -49,4 +72,11 @@ backup) is kept in the infrastructure repository, not here.
 - Nothing is loaded from a CDN, fonts included
 - Every text goes through the translator by key, in English, Romanian and German: one `messages+intl-icu.<locale>.yaml` per module and language, every key starting with the module's name (`home.placeholder.intro`). `TranslationFilesTest` holds both
 - Dates are `DD.MM.YYYY` with 24-hour times, and weeks start on Monday
-- `Home\Components\ServerClock` and `device_time_controller.ts` are a placeholder that proves Live Components and Stimulus; they go when Home has its real page
+
+## Home
+- Home is the one screen that is drawn like today's start page: big glass tiles on the picture, each glowing in its service's own colour, with a band of light passing over them. Its effects are in `assets/styles/home.css`
+- The tiles are rows of `home_tile`, in two sections with a position each; the first ten across both get the keys 1 to 9 and 0
+- A tile's icon is in `home_icon`, kept under the hash of its content and served from `/home/icon/<hash>`, which a browser may keep for good
+- Until there is a settings screen, a tile is added or changed by a migration; `migrations/tiles/` holds the icons the first one filled in
+- The language is the browser's (English, Romanian, German; anything else gets English) until a person can choose
+- The date and the time are drawn on the server and kept going by a script, both asking the same locale for the same parts, so the words do not change when the script takes over

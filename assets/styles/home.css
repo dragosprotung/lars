@@ -1,0 +1,293 @@
+/*
+ * Home: glass tiles on the day's picture.
+ * The picture runs on behind the first tiles, sharp across the top and melting into a soft copy of itself below.
+ * A tile glows in its service's own colour (--c), lifts when the pointer is on it, and a band of light passes over each in turn.
+ */
+.home {
+  --hero: clamp(21rem, 52vh, 40rem);
+  --run: 24rem;
+  --pane: rgb(255 255 255 / 0.62);
+  --pane-hover: rgb(255 255 255 / 0.8);
+  --pane-line: rgb(255 255 255 / 0.85);
+  --pane-edge: rgb(22 26 44 / 0.09);
+  --pane-shadow: 0 1px 2px rgb(22 26 44 / 0.05), 0 18px 40px -22px rgb(22 26 44 / 0.4);
+  --pane-sweep: rgb(255 255 255 / 0.7);
+  --plate: #ffffff;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+}
+.dark .home {
+  --pane: rgb(18 20 26 / 0.56);
+  --pane-hover: rgb(30 33 42 / 0.72);
+  --pane-line: rgb(255 255 255 / 0.13);
+  --pane-edge: rgb(0 0 0 / 0.4);
+  --pane-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 22px 46px -22px rgb(0 0 0 / 0.85);
+  --pane-sweep: rgb(255 255 255 / 0.13);
+  --plate: #1c1f27;
+}
+
+/* The picture. Both copies are drawn in the same box, so their colours meet where one melts into the other. */
+.home-backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(var(--hero) + var(--run));
+  overflow: hidden;
+  background: linear-gradient(#101845, #3a3478 40%, #a8557c 68%, #ee8a52);
+  mask-image: linear-gradient(#000 calc(100% - var(--run)), rgb(0 0 0 / 0.75) calc(100% - var(--run) / 2), transparent);
+}
+.home-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-shot-soft {
+  inset: -2.5rem;
+  width: calc(100% + 5rem);
+  height: calc(100% + 5rem);
+  filter: blur(14px) brightness(0.92) saturate(1.1);
+}
+.home-shot-sharp {
+  mask-image: linear-gradient(#000 calc(100% - var(--run) - 4rem), transparent calc(100% - var(--run) + 11rem));
+}
+/* A light shade for the words that lie on the picture: along the top, and a little at the bottom left. */
+.home-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(200deg, transparent 40%, rgb(8 12 36 / 0.3) 66%, rgb(8 12 36 / 0.14)),
+    linear-gradient(180deg, rgb(8 12 36 / 0.4), transparent 20%);
+}
+
+.home-hero {
+  display: flex;
+  min-height: var(--hero);
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 5.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgb(8 12 36 / 0.55);
+}
+.home-clock {
+  font-family: var(--font-heading);
+  font-size: clamp(4.5rem, 13vw, 8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The tiles reach up onto the picture. */
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: -3.75rem;
+}
+@media (min-width: 48rem) {
+  .home-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+@media (min-width: 64rem) {
+  .home-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.home-tile {
+  --c: #7a86d8;
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.95rem;
+  overflow: hidden;
+  padding: 1.1rem;
+  border: 1px solid var(--pane-line);
+  border-radius: 1.35rem;
+  background: var(--pane);
+  box-shadow:
+    var(--pane-shadow),
+    0 0 0 1px var(--pane-edge);
+  backdrop-filter: blur(22px) saturate(1.5);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  animation: home-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+/* The glow that follows the pointer, in the service's colour. */
+.home-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    22rem circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--c) 30%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+/* The band of light, one tile after the other. */
+.home-tile::after {
+  content: "";
+  position: absolute;
+  inset: -30% -80%;
+  background: linear-gradient(105deg, transparent 44%, var(--pane-sweep) 50%, transparent 56%);
+  transform: translateX(-60%);
+  animation: home-sweep 9s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  animation-delay: calc(var(--i, 0) * 0.22s);
+  pointer-events: none;
+}
+.home-tile:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .home-tile:hover {
+    z-index: 1;
+    transform: scale(1.04);
+    background: var(--pane-hover);
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.05),
+      0 26px 50px -22px var(--c),
+      0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+  .home-tile:hover::before {
+    opacity: 1;
+  }
+  .home-tile:hover .home-tile-icon {
+    transform: rotate(-7deg) scale(1.07);
+    box-shadow:
+      0 12px 24px -12px var(--c),
+      inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+}
+.home-tile:active {
+  transform: scale(0.985);
+}
+.home-tile-icon {
+  position: relative;
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  border-radius: 1.05rem;
+  background: color-mix(in srgb, var(--c) 16%, var(--plate));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+}
+.home-tile-icon img {
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: contain;
+}
+.home-tile-name {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.home-tile-name > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A key as on a keyboard. Only shown where there is one to press. */
+.home-key {
+  display: none;
+  min-width: 1.4rem;
+  margin-left: auto;
+  padding: 0.15rem 0.35rem 0.1rem;
+  border: 1px solid var(--pane-line);
+  border-bottom-width: 2px;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--pane) 70%, transparent);
+  color: var(--muted-foreground);
+  font: 500 0.68rem/1.2 var(--font-mono);
+  text-align: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-key {
+    display: inline-block;
+  }
+}
+
+/* The technical ones: smaller, in a row of their own. */
+.home-tiles-small {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+@media (min-width: 48rem) {
+  .home-tiles-small {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.home-tile-small {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem 0.65rem 0.65rem;
+  border-radius: 1rem;
+}
+.home-tile-small .home-tile-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  border-radius: 0.75rem;
+}
+.home-tile-small .home-tile-icon img {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.home-tile-small .home-tile-name {
+  flex: 1;
+  font-size: 0.98rem;
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes home-sweep {
+  0% {
+    transform: translateX(-60%);
+  }
+  16%,
+  100% {
+    transform: translateX(60%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-tile,
+  .home-tile::after,
+  .home-tile-icon {
+    animation: none;
+    transition: none;
+  }
+}

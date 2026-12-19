@@ -1,16 +1,37 @@
 {% extends '@Core/base.html.twig' %}
 
 {% block body %}
-    <main class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 p-6">
-        <header class="flex items-center gap-3">
-            <twig:ux:icon name="lucide:house" class="size-8 text-brand" />
-            <h1 class="font-heading text-3xl font-semibold">Lares</h1>
-        </header>
-        <p class="text-muted-foreground">{{ 'home.placeholder.intro'|trans }}</p>
-        <twig:Home:Components:ServerClock />
-        <dl>
-            <dt class="text-sm text-muted-foreground">{{ 'home.placeholder.device_time'|trans }}</dt>
-            <dd class="min-h-lh font-mono text-lg tabular-nums" data-controller="device-time"></dd>
-        </dl>
-    </main>
+    <div class="home" data-controller="tile-keys" data-action="keydown@window->tile-keys#open">
+        <div class="home-backdrop" aria-hidden="true">
+            <img class="home-shot home-shot-soft" src="/home-scene.svg" alt="">
+            <img class="home-shot home-shot-sharp" src="/home-scene.svg" alt="">
+        </div>
+
+        <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-10 md:px-10">
+            <header class="home-hero">
+                <p class="flex items-center gap-2 pt-5">
+                    <twig:ux:icon name="lucide:house" class="size-5" />
+                    <span class="font-heading text-lg font-semibold">Lares</span>
+                </p>
+                <twig:Home:Components:Clock />
+            </header>
+
+            <nav class="home-tiles" aria-label="{{ 'home.tiles.everyday'|trans }}">
+                {% for tile in everyday %}
+                    <twig:Home:Components:Tile :tile="tile" :position="loop.index0" />
+                {% endfor %}
+            </nav>
+
+            <section class="flex flex-col gap-3">
+                <h2 class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{{ 'home.tiles.technical'|trans }}</h2>
+                <nav class="home-tiles-small" aria-label="{{ 'home.tiles.technical'|trans }}">
+                    {% for tile in technical %}
+                        <twig:Home:Components:Tile :tile="tile" :position="everyday|length + loop.index0" small />
+                    {% endfor %}
+                </nav>
+            </section>
+
+            <p class="hidden text-xs text-muted-foreground md:block">{{ 'home.tiles.keys'|trans }}</p>
+        </div>
+    </div>
 {% endblock %}

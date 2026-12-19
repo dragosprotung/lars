@@ -13,6 +13,8 @@ return static function (ContainerConfigurator $container): void {
         ->load('Lares\\', resource: '../src/')
         ->exclude([
             '../src/Kernel.php',
-            '../src/*/Entity/',
+            // Models and read models are values, made with `new`, never services.
+            '../src/*/Model/',
+            '../src/*/Projection/*/*',
         ]);
 };

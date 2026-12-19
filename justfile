@@ -19,12 +19,13 @@ twig_cs := "vendor/bin/twig-cs-fixer lint --config=tools/TwigCS/twig-cs.php"
 default:
     @just --list --unsorted
 
-# First-time setup: build the dev image, install the PHP and npm packages
+# First-time setup: build the dev image, install the PHP and npm packages, create the database
 [group('dev')]
 setup:
     docker compose build php
     {{ php }} composer install
     {{ node }} npm install
+    just migrate
 
 # Start the app with hot reload (needs `10.114.0.2 lares.local` in /etc/hosts)
 [group('dev')]
@@ -67,6 +68,16 @@ console *args:
 sh:
     {{ php }} sh
 
+# Bring the database up to date with the migrations
+[group('dev')]
+migrate:
+    {{ php }} bin/console doctrine:migrations:migrate --no-interaction
+
+# Write a migration for what changed in the entities
+[group('dev')]
+migration:
+    {{ php }} bin/console doctrine:migrations:diff
+
 # What is behind upstream, for the monthly upgrade
 [group('dev')]
 outdated:
@@ -98,15 +109,17 @@ check-compose:
     docker compose config -q
     docker compose -f compose.prod.yaml --env-file .env.dist config -q
 
+# The tests run without debug, so their container is not rebuilt when a class is added: it is cleared first.
+
 # Run PHPUnit, e.g. `just test --filter Health`
 [group('check')]
 test *args:
-    {{ php }} vendor/bin/phpunit {{ args }}
+    {{ php }} sh -c 'APP_ENV=test APP_DEBUG=0 bin/console cache:clear --no-warmup --quiet && vendor/bin/phpunit {{ args }}'
 
 # Apply what the tools can fix themselves: Mago, the Twig fixer, Oxlint and Oxfmt
 [group('check')]
 fix:
-    {{ php }} sh -c '{{ mago }} format && {{ mago }} lint --fix && {{ twig_cs }} --fix'
+    {{ php }} sh -c '{{ mago }} lint --fix && {{ mago }} format && {{ twig_cs }} --fix'
     {{ node }} sh -c 'npm run lint:fix && npm run format'
 
 # Build the production image, to prove the Dockerfile

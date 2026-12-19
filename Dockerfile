@@ -5,7 +5,8 @@ FROM php:8.6-fpm-alpine AS base
 # PSL needs bcmath and intl, and Symfony and PHPUnit want mbstring; the official image ships none of them.
 # The compilers go again once they are built.
 # The ICU and Oniguruma libraries stay, because intl and mbstring link against them.
-RUN apk add --no-cache icu-libs oniguruma \
+# Alpine ships ICU with English only; the full data adds Romanian and German dates.
+RUN apk add --no-cache icu-libs icu-data-full oniguruma \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS icu-dev oniguruma-dev \
     && docker-php-ext-install -j"$(nproc)" bcmath intl mbstring \
     && apk del .build-deps

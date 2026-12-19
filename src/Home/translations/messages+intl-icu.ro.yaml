@@ -1,6 +1,5 @@
 home:
-    placeholder:
-        intro: Aici nu locuiește încă nimic. Pagina arată că piesele funcționează împreună.
-        server_time: Ora de pe server
-        device_time: Ora de pe acest dispozitiv
-        ask_again: Întreabă din nou
+    tiles:
+        everyday: Zi de zi
+        technical: Tehnic
+        keys: Tastele de la 1 la 9 și 0 deschid un serviciu, iar cu Shift într-o filă nouă.

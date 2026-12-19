@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="home_tile" name="Lares\Home\Model\Tile">
+        <indexes>
+            <index name="home_tile_order" columns="section,position"/>
+        </indexes>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="name" column="name" type="string" length="80" nullable="false"/>
+        <field name="url" column="url" type="string" length="500" nullable="false"/>
+        <field name="section" column="section" type="string" length="20" enum-type="Lares\Home\Model\Tile\Section" nullable="false"/>
+        <field name="position" column="position" type="integer" nullable="false"/>
+        <field name="icon" column="icon" type="string" length="64" nullable="false"/>
+        <field name="colour" column="colour" type="string" length="7" nullable="false"/>
+        <field name="check" column="monitor_check" type="string" length="120" nullable="true"/>
+    </entity>
+</doctrine-mapping>

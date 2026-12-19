@@ -1,6 +1,5 @@
 home:
-    placeholder:
-        intro: Hier wohnt noch nichts. Diese Seite zeigt, dass die Teile zusammenspielen.
-        server_time: Zeit auf dem Server
-        device_time: Zeit auf diesem Gerät
-        ask_again: Erneut fragen
+    tiles:
+        everyday: Jeden Tag
+        technical: Technik
+        keys: Die Tasten 1 bis 9 und 0 öffnen einen Dienst, mit Umschalt in einem neuen Tab.
