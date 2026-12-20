@@ -213,6 +213,12 @@ final class Task
         $this->reminders = $reminders;
     }
 
+    // The tag is gone, from this task too.
+    public function untag(Tag\Id $tag): void
+    {
+        $this->tags = Vec\filter($this->tags, static fn(string $one): bool => $one !== $tag->asString());
+    }
+
     /**
      * Another date for the open round. A repeating task goes on from there: its rule counts from the new date.
      *

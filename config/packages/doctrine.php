@@ -2,7 +2,11 @@
 
 declare(strict_types=1);
 
+use Lares\Core\Infrastructure\Doctrine\ClockTimeType;
+use Lares\Core\Infrastructure\Doctrine\DayType;
 use Lares\Core\Infrastructure\Doctrine\UlidType;
+use Lares\Tasks\Infrastructure\Doctrine\RemindersType;
+use Lares\Tasks\Infrastructure\Doctrine\RepeatType;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 return App::config([
@@ -13,6 +17,10 @@ return App::config([
             'path' => '%kernel.project_dir%/data/lares.sqlite',
             'types' => [
                 UlidType::NAME => UlidType::class,
+                DayType::NAME => DayType::class,
+                ClockTimeType::NAME => ClockTimeType::class,
+                RepeatType::NAME => RepeatType::class,
+                RemindersType::NAME => RemindersType::class,
             ],
         ],
         'orm' => [
@@ -32,6 +40,12 @@ return App::config([
                     'is_bundle' => false,
                     'dir' => '%kernel.project_dir%/config/mapping/orm/Home',
                     'prefix' => 'Lares\Home\Model',
+                ],
+                'Tasks' => [
+                    'type' => 'xml',
+                    'is_bundle' => false,
+                    'dir' => '%kernel.project_dir%/config/mapping/orm/Tasks',
+                    'prefix' => 'Lares\Tasks\Model',
                 ],
             ],
         ],

@@ -33,9 +33,10 @@ dependency = "Lares\\Home\\**"
 allow-from = ["Lares\\Home\\**", "Lares\\Tests\\Home\\**"]
 reason = "Home is used only by Home: modules depend on Core, never on each other."
 
+# `@global` is the config, which registers the module's database types.
 [[guard.perimeter.restrictions]]
 dependency = "Lares\\Tasks\\**"
-allow-from = ["Lares\\Tasks\\**", "Lares\\Tests\\Tasks\\**"]
+allow-from = ["Lares\\Tasks\\**", "Lares\\Tests\\Tasks\\**", "@global"]
 reason = "Tasks is used only by Tasks: modules depend on Core, never on each other."
 
 # 2. Doctrine is used only by what is concrete: a module's Infrastructure, the migrations and the tests.

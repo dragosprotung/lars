@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="tasks_task" name="Lares\Tasks\Model\Task">
+        <indexes>
+            <index name="tasks_task_latest_round" columns="latest_round"/>
+        </indexes>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="title" column="title" type="string" length="200" nullable="false"/>
+        <field name="notes" column="notes" type="text" nullable="false"/>
+        <field name="priority" column="priority" type="string" length="10" enum-type="Lares\Tasks\Model\Task\Priority" nullable="false"/>
+        <field name="sharing" column="sharing" type="string" length="10" enum-type="Lares\Tasks\Model\Task\Sharing" nullable="false"/>
+        <field name="people" column="people" type="json" nullable="false"/>
+        <field name="tags" column="tags" type="json" nullable="false"/>
+        <field name="repeat" column="repeat_rule" type="tasks_repeat" nullable="true"/>
+        <field name="takesDays" column="takes_days" type="integer" nullable="true"/>
+        <field name="reminders" column="reminders" type="tasks_reminders" nullable="false"/>
+        <field name="createdAt" column="created_at" type="integer" nullable="false"/>
+
+        <!-- The latest round. A task and its first round name each other, so one of the two is written without the other first: this one. -->
+        <many-to-one field="round" target-entity="Lares\Tasks\Model\Round">
+            <cascade>
+                <cascade-persist/>
+            </cascade>
+            <join-column name="latest_round" referenced-column-name="id" nullable="true" on-delete="SET NULL"/>
+        </many-to-one>
+
+        <one-to-many field="rounds" target-entity="Lares\Tasks\Model\Round" mapped-by="task" orphan-removal="true">
+            <cascade>
+                <cascade-persist/>
+                <cascade-remove/>
+            </cascade>
+            <order-by>
+                <order-by-field name="id" direction="ASC"/>
+            </order-by>
+        </one-to-many>
+
+        <one-to-many field="log" target-entity="Lares\Tasks\Model\Task\Entry" mapped-by="task" orphan-removal="true">
+            <cascade>
+                <cascade-persist/>
+                <cascade-remove/>
+            </cascade>
+            <order-by>
+                <order-by-field name="id" direction="ASC"/>
+            </order-by>
+        </one-to-many>
+    </entity>
+</doctrine-mapping>

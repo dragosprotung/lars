@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="tasks_log" name="Lares\Tasks\Model\Task\Entry">
+        <indexes>
+            <index name="tasks_log_task" columns="task"/>
+        </indexes>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <!-- The round by its id only: a line outlives nothing, but it needs no more of its round than which one it was. -->
+        <field name="round" column="round" type="ulid" nullable="true"/>
+        <field name="by" column="person" type="ulid" nullable="false"/>
+        <field name="at" column="happened_at" type="integer" nullable="false"/>
+        <field name="action" column="kind" type="string" length="20" enum-type="Lares\Tasks\Model\Task\Action" nullable="false"/>
+        <field name="details" column="details" type="json" nullable="false"/>
+
+        <many-to-one field="task" target-entity="Lares\Tasks\Model\Task" inversed-by="log">
+            <join-column name="task" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
+        </many-to-one>
+    </entity>
+</doctrine-mapping>

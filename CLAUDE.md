@@ -41,7 +41,7 @@ backup) is kept in the infrastructure repository, not here.
 - Never `private(set)`: a class is one of the two above
 
 ## Modules
-- One namespace per module under `Lares\`: `Core`, `Home`. A module depends on `Core`, never on another module, and `Core` on none
+- One namespace per module under `Lares\`: `Core`, `Home`, `Tasks`. A module depends on `Core`, never on another module, and `Core` on none
 - A module is laid out by DDD and CQRS, with its screens beside that:
   - `Model/`: aggregates, value objects and domain events. A model knows PHP, PSL and other models, and nothing else. The one exception is a list of an aggregate's parts, which is a `Doctrine\Common\Collections\Collection`: the one kind of list Doctrine can fill. Nothing else of Doctrine is used in a model
   - `Repository/`: the interfaces that load and store aggregates
@@ -58,7 +58,11 @@ backup) is kept in the infrastructure repository, not here.
 - A model's id is a ULID, never an auto-incremented number: its own `final readonly` class `Model\<Name>\Id`, which implements `Core\Model\Identity\UlidIdentity` with the `Ulid` trait
 - The id is made with `Id::generate()` before the model is built and is passed to its constructor. The model keeps it as text and gives it back from `id()`; it is mapped with the `ulid` type and no generator
 - A model that its content already names keeps that as its key: an icon is kept under its hash
+- A day without a time is `Core\Model\Calendar\Day` and a time on no day in particular is `ClockTime`; PSL has neither. They are kept as text (`2026-12-20`, `18:00`) through the types `day` and `clock_time`, which sorts and compares as they do. "Today" is always the house's day: `Day::containing()` of the clock's time
+- A value that is one of several shapes, or a handful of settings read and written together, is one JSON column with a type of its own under `Infrastructure/Doctrine/` (`RepeatType`, `RemindersType`), registered in `config/packages/doctrine.php`. A list of ids of other aggregates is a plain `json` column
+- A column is never named by a word of SQL: `ticked_by` and `done_on` for a model's `by` and `on`
 - `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL, models and Doctrine's collections
+- The config is the one place outside a module that names its classes, to register its database types
 - A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`. Routes need nothing: every service with a `#[Route]` is found
 - A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
@@ -109,6 +113,19 @@ backup) is kept in the infrastructure repository, not here.
 - A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
 - `/sign-in/seen` exists in development only and shows what the provider sent, without the tokens. Only there can a sign-in ask for more (`scope`, `prompt`, `max_age`), to try what a provider does with them
+
+## Tasks
+- A task (`Model\Task`) is what is to be done; a round (`Model\Round`) is one time it has to be done. One round is open at a time and none is made ahead: ending a round of a repeating task makes the next. A task knows its latest round, so nothing reads through its history to find it
+- `Task` is the one aggregate. Its rounds, their steps (`Step`) and ticks (`Round\Tick`) and its log (`Task\Entry`) are parts of it, and everything is asked of the task: it decides what is allowed, answers `Task\Refused` when something is not, and writes the log line in the same method. There is one repository, `Repository\Tasks`, and one command per action
+- What a task is apart from its date is a `Task\Definition`, which the editor saves in one go. The date and the time are the round's; the next round takes the time of the one before
+- A round is open, in progress or waiting, which move freely, or it has ended: done, skipped (a repeating task only) or closed (which also ends a series). There is no undo. A task that has ended can be reopened, which takes away the tick that ended it
+- `Model\Repeat` is our own rule with five kinds, each answering one question: its first day after a given day. `Every` remembers the day it counts from, so a series from the 31st comes back to the 31st after February
+- The next round: on a schedule, the rule's first day after the later of the round's own date and today, so what was missed is left out. Counted from completion (`Every` only), the day it was done plus the interval. Changing a round's date makes the rule count from the new date; an edit that leaves the rule the same leaves that day alone
+- People and tags are on a task as ordered lists of ids. Nobody means anyone. Shared as any, one tick ends the round; shared as all, each person's does, and the last one ends it. A delegated round is one person's alone, whoever the task's people are
+- A tick keeps who did it and who ticked it, the moment of the tick and the day it was done, which differ when one ticks for another or afterwards
+- A round's steps are the task's list: the next round starts with copies of them, all open. A step's day is kept as days before the round's date on a repeating task, and as the day that was picked on a one-off
+- When a task reminds (`Task\Reminders`) is only kept: nothing sends a reminder yet
+- Tasks has no screen yet: no entry in the frame, no route, no translations
 
 ## The frame
 - Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button
