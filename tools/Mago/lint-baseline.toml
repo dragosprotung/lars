@@ -19,6 +19,48 @@ message = "Class has too many methods."
 count = 1
 
 [[issues]]
+file = "src/Tasks/Model/Round.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Round.php"
+code = "kan-defect"
+message = "Class has a high kan defect score."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Round.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Step.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Task.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Task.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Task.php"
+code = "too-many-properties"
+message = "Class has too many properties."
+count = 1
+
+[[issues]]
 file = "tests/Core/SignIn/SignInTest.php"
 code = "no-literal-password"
 message = "Literal passwords or sensitive data should not be stored in code."

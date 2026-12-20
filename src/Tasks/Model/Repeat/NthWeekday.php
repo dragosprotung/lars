@@ -43,6 +43,12 @@ final readonly class NthWeekday implements Repeat
         return false;
     }
 
+    #[Override]
+    public function isSameRuleAs(Repeat $other): bool
+    {
+        return $other instanceof self && $other->nth === $this->nth && $other->weekday === $this->weekday;
+    }
+
     private function in(int $year, int $month): Day
     {
         if ($this->nth === Nth::Last) {

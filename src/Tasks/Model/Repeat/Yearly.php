@@ -44,4 +44,10 @@ final readonly class Yearly implements Repeat
     {
         return false;
     }
+
+    #[Override]
+    public function isSameRuleAs(Repeat $other): bool
+    {
+        return $other instanceof self && $other->month === $this->month && $other->day === $this->day;
+    }
 }

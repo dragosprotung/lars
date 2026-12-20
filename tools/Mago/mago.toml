@@ -39,28 +39,30 @@ allow-from = ["Lares\\Tasks\\**", "Lares\\Tests\\Tasks\\**"]
 reason = "Tasks is used only by Tasks: modules depend on Core, never on each other."
 
 # 2. Doctrine is used only by what is concrete: a module's Infrastructure, the migrations and the tests.
+#    A model is let through here only for Doctrine's collections: rule 3 lets it use nothing else of Doctrine.
 #    `@global` is the config, which has no namespace and lists Doctrine's bundles.
 [[guard.perimeter.restrictions]]
 dependency = "Doctrine\\**"
-allow-from = ["Lares\\*\\Infrastructure\\**", "Lares\\Migrations\\**", "Lares\\Tests\\**", "@global"]
+allow-from = ["Lares\\*\\Infrastructure\\**", "Lares\\*\\Model\\**", "Lares\\Migrations\\**", "Lares\\Tests\\**", "@global"]
 reason = "Doctrine is used only under Infrastructure: a model, a command or a projection names an interface, not the database."
 
 # 3. A model knows PHP, PSL and other models, and nothing else: no framework, no database.
+#    A list of its parts is one of Doctrine's collections, the one kind of list Doctrine can fill.
 #    A new module adds its own block.
 [[guard.perimeter.rules]]
 namespace = "Lares\\Core\\Model\\"
 # The one thing of a framework a model reaches is the ULID, through the identity classes here.
-permit = ["@native", "Psl\\**", "Lares\\Core\\Model\\**", "Symfony\\Component\\Uid\\**"]
+permit = ["@native", "Psl\\**", "Lares\\Core\\Model\\**", "Symfony\\Component\\Uid\\**", "Doctrine\\Common\\Collections\\**"]
 reason = "A model knows PHP, PSL and other models only."
 
 [[guard.perimeter.rules]]
 namespace = "Lares\\Home\\Model\\"
-permit = ["@native", "Psl\\**", "Lares\\Home\\Model\\**", "Lares\\Core\\Model\\**"]
+permit = ["@native", "Psl\\**", "Lares\\Home\\Model\\**", "Lares\\Core\\Model\\**", "Doctrine\\Common\\Collections\\**"]
 reason = "A model knows PHP, PSL and other models only."
 
 [[guard.perimeter.rules]]
 namespace = "Lares\\Tasks\\Model\\"
-permit = ["@native", "Psl\\**", "Lares\\Tasks\\Model\\**", "Lares\\Core\\Model\\**"]
+permit = ["@native", "Psl\\**", "Lares\\Tasks\\Model\\**", "Lares\\Core\\Model\\**", "Doctrine\\Common\\Collections\\**"]
 reason = "A model knows PHP, PSL and other models only."
 
 # With a rule above, every namespace needs one: everything else may use what it likes, within rules 1 and 2.

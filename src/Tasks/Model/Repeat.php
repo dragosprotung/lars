@@ -17,4 +17,7 @@ interface Repeat
 
     // Whether the next round counts from the day this one was done, and not from the day it was due.
     public function countsFromCompletion(): bool;
+
+    // Whether the other is this rule, whatever day either counts from.
+    public function isSameRuleAs(self $other): bool;
 }

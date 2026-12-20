@@ -43,7 +43,7 @@ backup) is kept in the infrastructure repository, not here.
 ## Modules
 - One namespace per module under `Lares\`: `Core`, `Home`. A module depends on `Core`, never on another module, and `Core` on none
 - A module is laid out by DDD and CQRS, with its screens beside that:
-  - `Model/`: aggregates, value objects and domain events. A model knows PHP, PSL and other models, and nothing else
+  - `Model/`: aggregates, value objects and domain events. A model knows PHP, PSL and other models, and nothing else. The one exception is a list of an aggregate's parts, which is a `Doctrine\Common\Collections\Collection`: the one kind of list Doctrine can fill. Nothing else of Doctrine is used in a model
   - `Repository/`: the interfaces that load and store aggregates
   - `Command/<Name>/`: a command and its handler, one folder each. A command is what the app does; a controller only sends one
   - `Projection/`: the read side, as interfaces. A projection returns the models themselves when one model has what the screen needs, read with DQL
@@ -58,7 +58,7 @@ backup) is kept in the infrastructure repository, not here.
 - A model's id is a ULID, never an auto-incremented number: its own `final readonly` class `Model\<Name>\Id`, which implements `Core\Model\Identity\UlidIdentity` with the `Ulid` trait
 - The id is made with `Id::generate()` before the model is built and is passed to its constructor. The model keeps it as text and gives it back from `id()`; it is mapped with the `ulid` type and no generator
 - A model that its content already names keeps that as its key: an icon is kept under its hash
-- `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL and models
+- `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL, models and Doctrine's collections
 - A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`. Routes need nothing: every service with a `#[Route]` is found
 - A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them

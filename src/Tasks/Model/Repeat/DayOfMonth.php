@@ -43,4 +43,10 @@ final readonly class DayOfMonth implements Repeat
     {
         return false;
     }
+
+    #[Override]
+    public function isSameRuleAs(Repeat $other): bool
+    {
+        return $other instanceof self && $other->day === $this->day;
+    }
 }

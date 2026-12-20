@@ -53,6 +53,17 @@ final readonly class Every implements Repeat
         return $this->fromCompletion;
     }
 
+    #[Override]
+    public function isSameRuleAs(Repeat $other): bool
+    {
+        return (
+            $other instanceof self
+            && $other->count === $this->count
+            && $other->unit === $this->unit
+            && $other->fromCompletion === $this->fromCompletion
+        );
+    }
+
     private function afterInDays(Day $day, int $step): Day
     {
         return $this->start->plusDays((Math\div($this->start->daysUntil($day), $step) + 1) * $step);

@@ -54,4 +54,10 @@ final readonly class Weekdays implements Repeat
     {
         return false;
     }
+
+    #[Override]
+    public function isSameRuleAs(Repeat $other): bool
+    {
+        return $other instanceof self && $other->weekdays === $this->weekdays;
+    }
 }
