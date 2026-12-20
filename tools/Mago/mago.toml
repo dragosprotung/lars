@@ -33,6 +33,11 @@ dependency = "Lares\\Home\\**"
 allow-from = ["Lares\\Home\\**", "Lares\\Tests\\Home\\**"]
 reason = "Home is used only by Home: modules depend on Core, never on each other."
 
+[[guard.perimeter.restrictions]]
+dependency = "Lares\\Tasks\\**"
+allow-from = ["Lares\\Tasks\\**", "Lares\\Tests\\Tasks\\**"]
+reason = "Tasks is used only by Tasks: modules depend on Core, never on each other."
+
 # 2. Doctrine is used only by what is concrete: a module's Infrastructure, the migrations and the tests.
 #    `@global` is the config, which has no namespace and lists Doctrine's bundles.
 [[guard.perimeter.restrictions]]
@@ -51,6 +56,11 @@ reason = "A model knows PHP, PSL and other models only."
 [[guard.perimeter.rules]]
 namespace = "Lares\\Home\\Model\\"
 permit = ["@native", "Psl\\**", "Lares\\Home\\Model\\**", "Lares\\Core\\Model\\**"]
+reason = "A model knows PHP, PSL and other models only."
+
+[[guard.perimeter.rules]]
+namespace = "Lares\\Tasks\\Model\\"
+permit = ["@native", "Psl\\**", "Lares\\Tasks\\Model\\**", "Lares\\Core\\Model\\**"]
 reason = "A model knows PHP, PSL and other models only."
 
 # With a rule above, every namespace needs one: everything else may use what it likes, within rules 1 and 2.
