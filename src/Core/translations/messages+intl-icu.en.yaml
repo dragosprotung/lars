@@ -31,3 +31,9 @@ core:
             last_used: "Last used {when}"
             sign_out: Sign it out
             sign_out_elsewhere: Sign out everywhere else
+    error:
+        not_found: This page does not exist.
+        not_allowed: This is not for you.
+        not_allowed_hint: Ask an admin if you need it.
+        failed: Something went wrong.
+        failed_hint: It is not your device. Try again in a moment.

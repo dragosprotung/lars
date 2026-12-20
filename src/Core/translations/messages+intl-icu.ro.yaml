@@ -31,3 +31,9 @@ core:
             last_used: "Folosit ultima dată: {when}"
             sign_out: Deconectează-l
             sign_out_elsewhere: Deconectează peste tot în rest
+    error:
+        not_found: Această pagină nu există.
+        not_allowed: Asta nu e pentru tine.
+        not_allowed_hint: Roagă un administrator, dacă ai nevoie.
+        failed: Ceva nu a mers.
+        failed_hint: Nu e de la dispozitivul tău. Încearcă din nou peste puțin.

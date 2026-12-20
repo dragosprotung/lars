@@ -31,3 +31,9 @@ core:
             last_used: "Zuletzt benutzt: {when}"
             sign_out: Dort abmelden
             sign_out_elsewhere: Überall sonst abmelden
+    error:
+        not_found: Diese Seite gibt es nicht.
+        not_allowed: Das ist nicht für dich.
+        not_allowed_hint: Frag einen Admin, wenn du es brauchst.
+        failed: Etwas ist schiefgegangen.
+        failed_hint: Es liegt nicht an deinem Gerät. Versuch es gleich noch einmal.

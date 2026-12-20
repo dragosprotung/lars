@@ -1,0 +1,23 @@
+{#
+ # What Symfony draws in place of its own page when an address does not exist, is refused, or fails.
+ # In development it still shows its own, with the trace; `/_error/404` shows this one there.
+ # Should drawing this page fail too, Symfony falls back to its plain one.
+ #}
+{% extends '@Core/frame.html.twig' %}
+
+{% set kind = {404: 'not_found', 403: 'not_allowed'}[status_code] ?? 'failed' %}
+
+{% block title %}{{ ('core.error.' ~ kind)|trans }}{% endblock %}
+
+{% block content %}
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6 py-16">
+        <p class="font-mono text-sm text-muted-foreground tabular-nums">{{ status_code }}</p>
+        <p class="font-heading text-2xl font-semibold">{{ ('core.error.' ~ kind)|trans }}</p>
+        {% if kind != 'not_found' %}
+            <p class="text-muted-foreground">{{ ('core.error.' ~ kind ~ '_hint')|trans }}</p>
+        {% endif %}
+        <p>
+            <twig:Core:Toolkit:Button as="a" href="/">{{ 'core.sign_in.home'|trans }}</twig:Core:Toolkit:Button>
+        </p>
+    </div>
+{% endblock %}

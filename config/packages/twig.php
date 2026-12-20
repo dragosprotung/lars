@@ -15,6 +15,8 @@ return App::config([
             '%kernel.project_dir%/src' => 'src',
             // One namespace per module for its pages: @Home/index.html.twig.
             '%kernel.project_dir%/src/Core/templates' => 'Core',
+            // Symfony looks for its error pages under this name, and finds ours first.
+            '%kernel.project_dir%/src/Core/templates/error' => 'Twig',
             '%kernel.project_dir%/src/Home/templates' => 'Home',
         ],
     ],

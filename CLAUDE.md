@@ -114,6 +114,7 @@ backup) is kept in the infrastructure repository, not here.
 - Its look is in `assets/styles/frame.css`. It sets two sizes, `--frame-rail` and `--frame-bar`, of which one is always zero: a screen reads them to reach under the frame, as Home does with its picture
 - Where you are is the one orange thing in it
 - At the foot of the rail and of the phone's menu is the person's corner (`Core:Components:Account`): the way in for someone not signed in, the name and the way out for someone who is. Without a provider it shows nothing
+- An address that does not exist, a refusal and a failure are Lares's own pages, inside the frame and in the reader's language: one template, `src/Core/templates/error/Exception/error.html.twig`, which Symfony finds because that folder is also registered under Twig's own name. In development an error still shows Symfony's page with the trace; `/_error/404`, `/_error/403` and `/_error/500` show ours there
 
 ## Home
 - Home is the one screen that is drawn like today's start page: big glass tiles on the picture, each glowing in its service's own colour, with a band of light passing over them. Its effects are in `assets/styles/home.css`

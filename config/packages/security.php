@@ -15,7 +15,7 @@ return App::config([
         ],
         'firewalls' => [
             'dev' => [
-                'pattern' => '^/(_profiler|_wdt|build)/',
+                'pattern' => '^/(_profiler|_wdt|build|_error)/',
                 'security' => false,
             ],
             'main' => [
