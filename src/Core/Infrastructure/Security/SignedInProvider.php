@@ -54,11 +54,13 @@ final readonly class SignedInProvider implements UserProviderInterface, OidcUser
     {
         $person = $this->people->withAccount($identifier);
 
-        if ($person === null || $person->account === null) {
+        $account = $person?->account();
+
+        if ($person === null || $account === null) {
             throw new UserNotFoundException('Lares knows nobody under that account.');
         }
 
-        return SignedIn::as($person, $person->account);
+        return SignedIn::as($person, $account);
     }
 
     // Asked on every request of someone signed in, so a person who was removed or changed is so at once.

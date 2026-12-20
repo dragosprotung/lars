@@ -32,7 +32,7 @@ final class PeopleTest extends KernelTestCase
     {
         $person = $this->getContainerService(People::class)->withAccount($account);
 
-        self::assertSame($name, $person?->name);
-        self::assertSame($name === null ? null : Role::Admin, $person?->role);
+        self::assertSame($name, $person?->name());
+        self::assertSame($name === null ? null : Role::Admin, $person?->role());
     }
 }

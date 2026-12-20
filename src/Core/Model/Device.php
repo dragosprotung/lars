@@ -22,6 +22,8 @@ final class Device
     // However much it is used, after this long it signs in at the provider once more.
     private const int DAYS_AT_MOST = 365;
 
+    public const int NAME_MAX_LENGTH = 80;
+
     // For this long after a renewal the token from before still counts.
     private const int SECONDS_OF_GRACE = 60;
 
@@ -62,6 +64,14 @@ final class Device
     public function name(): string
     {
         return $this->name;
+    }
+
+    /**
+     * @param non-empty-string $name
+     */
+    public function rename(string $name): void
+    {
+        $this->name = $name;
     }
 
     public function usedAt(): Timestamp

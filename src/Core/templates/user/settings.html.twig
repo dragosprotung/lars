@@ -1,0 +1,45 @@
+{% extends '@Core/frame.html.twig' %}
+
+{% block content %}
+    <div class="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-10 md:px-10">
+        <h1 class="font-heading text-3xl font-semibold">{{ 'core.user.settings.title'|trans }}</h1>
+
+        {% for message in app.flashes('notice') %}
+            <p class="rounded-lg border border-good/40 bg-good/10 px-3 py-2 text-sm font-medium" role="status">{{ message|trans }}</p>
+        {% endfor %}
+
+        <twig:Core:Toolkit:Card>
+            <twig:Core:Toolkit:Card:Header>
+                <twig:Core:Toolkit:Card:Title>{{ 'core.user.profile.title'|trans }}</twig:Core:Toolkit:Card:Title>
+            </twig:Core:Toolkit:Card:Header>
+            <twig:Core:Toolkit:Card:Content>
+                <twig:Core:Components:User:ProfileForm />
+            </twig:Core:Toolkit:Card:Content>
+        </twig:Core:Toolkit:Card>
+
+        <twig:Core:Toolkit:Card>
+            <twig:Core:Toolkit:Card:Header>
+                <twig:Core:Toolkit:Card:Title>{{ 'core.user.devices.title'|trans }}</twig:Core:Toolkit:Card:Title>
+                <twig:Core:Toolkit:Card:Description>{{ 'core.user.devices.intro'|trans }}</twig:Core:Toolkit:Card:Description>
+            </twig:Core:Toolkit:Card:Header>
+            <twig:Core:Toolkit:Card:Content class="flex flex-col gap-5">
+                {% if devices is empty %}
+                    <p class="text-muted-foreground">{{ 'core.user.devices.none'|trans }}</p>
+                {% else %}
+                    <ul class="divide-y divide-border">
+                        {% for device in devices %}
+                            <twig:Core:Components:User:RememberedDevice :device="device.id.asString" key="{{ device.id.asString }}" />
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if devices|length > 1 %}
+                    <form method="post" action="{{ path('core_user_sign_out_elsewhere') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('core_user_devices') }}">
+                        <twig:Core:Toolkit:Button type="submit" variant="outline">{{ 'core.user.devices.sign_out_elsewhere'|trans }}</twig:Core:Toolkit:Button>
+                    </form>
+                {% endif %}
+            </twig:Core:Toolkit:Card:Content>
+        </twig:Core:Toolkit:Card>
+    </div>
+{% endblock %}

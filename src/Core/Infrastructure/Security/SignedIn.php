@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lares\Core\Infrastructure\Security;
 
 use Lares\Core\Model\Person;
+use Lares\Core\Model\Person\Language;
 use Lares\Core\Model\Person\Role;
 use Override;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -13,13 +14,16 @@ use Symfony\Component\Security\Core\User\UserInterface;
 final readonly class SignedIn implements UserInterface
 {
     /**
+     * @param non-empty-string $person The person's id.
      * @param non-empty-string $account
      * @param non-empty-string $name
      */
     private function __construct(
+        private string $person,
         private string $account,
         public string $name,
         public Role $role,
+        public ?Language $language,
     ) {}
 
     /**
@@ -27,7 +31,12 @@ final readonly class SignedIn implements UserInterface
      */
     public static function as(Person $person, string $account): self
     {
-        return new self($account, $person->name, $person->role);
+        return new self($person->id()->asString(), $account, $person->name(), $person->role(), $person->language());
+    }
+
+    public function person(): Person\Id
+    {
+        return Person\Id::fromString($this->person);
     }
 
     #[Override]

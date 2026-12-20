@@ -78,7 +78,9 @@ final class DeviceAuthenticator extends AbstractAuthenticator
 
         $person = $this->people->find($device->person());
 
-        if ($person === null || $person->account === null) {
+        $account = $person?->account();
+
+        if ($person === null || $account === null) {
             $this->commands->dispatch(new EndDevice($id));
 
             throw new AuthenticationException('The person is no longer one of the house.');
@@ -90,9 +92,9 @@ final class DeviceAuthenticator extends AbstractAuthenticator
             DeviceCookie::give($request, $id, $next);
         }
 
-        return new SelfValidatingPassport(new UserBadge($person->account, static fn(): SignedIn => SignedIn::as(
+        return new SelfValidatingPassport(new UserBadge($account, static fn(): SignedIn => SignedIn::as(
             $person,
-            $person->account,
+            $account,
         )));
     }
 

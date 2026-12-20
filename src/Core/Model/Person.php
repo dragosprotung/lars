@@ -4,16 +4,21 @@ declare(strict_types=1);
 
 namespace Lares\Core\Model;
 
+use Lares\Core\Model\Person\Language;
 use Lares\Core\Model\Person\Role;
 use Psl\Str;
 
 // Someone of the house. With an account at the sign-in provider they can sign in; without one they are known but can not.
-final readonly class Person
+final class Person
 {
+    public const int NAME_MAX_LENGTH = 80;
+
     private string $id;
 
     /** @var null|non-empty-string */
-    public ?string $account;
+    private ?string $account;
+
+    private ?Language $language = null;
 
     /**
      * @param non-empty-string $name As Lares shows it.
@@ -21,8 +26,8 @@ final readonly class Person
      */
     public function __construct(
         Person\Id $id,
-        public string $name,
-        public Role $role,
+        private string $name,
+        private Role $role,
         ?string $account = null,
     ) {
         $this->id = $id->asString();
@@ -32,6 +37,46 @@ final readonly class Person
     public function id(): Person\Id
     {
         return Person\Id::fromString($this->id);
+    }
+
+    /**
+     * @return non-empty-string
+     */
+    public function name(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * @param non-empty-string $name
+     */
+    public function rename(string $name): void
+    {
+        $this->name = $name;
+    }
+
+    public function role(): Role
+    {
+        return $this->role;
+    }
+
+    /**
+     * @return null|non-empty-string
+     */
+    public function account(): ?string
+    {
+        return $this->account;
+    }
+
+    // Null: whatever their browser asks for.
+    public function language(): ?Language
+    {
+        return $this->language;
+    }
+
+    public function speak(?Language $language): void
+    {
+        $this->language = $language;
     }
 
     /**

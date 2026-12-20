@@ -1,0 +1,13 @@
+<div {{ attributes }}>
+    {{ form_start(form) }}
+        <twig:Core:Toolkit:Field:Group>
+            {{ form_row(form.name) }}
+            {{ form_row(form.language) }}
+            <div>
+                <twig:Core:Toolkit:Button type="submit" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+                    {{ 'core.user.profile.save'|trans }}
+                </twig:Core:Toolkit:Button>
+            </div>
+        </twig:Core:Toolkit:Field:Group>
+    {{ form_end(form) }}
+</div>

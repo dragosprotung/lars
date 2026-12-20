@@ -11,3 +11,23 @@ core:
         failed: Signing in did not work.
         again: Try again
         home: Back to Home
+    user:
+        settings:
+            title: Settings
+            saved: Saved.
+        profile:
+            title: You
+            name: Your name
+            language: Language
+            language_of_the_browser: As the browser says
+            save: Save
+        devices:
+            title: Your devices
+            intro: The browsers Lares remembers you on.
+            none: Lares remembers you on no browser yet.
+            name: Name
+            rename: Rename
+            this_one: This device
+            last_used: "Last used {when}"
+            sign_out: Sign it out
+            sign_out_elsewhere: Sign out everywhere else

@@ -90,9 +90,7 @@
   gap: 0.25rem;
   margin-top: auto;
 }
-.frame-person,
-.frame-person:hover {
-  background: none;
+.frame-person {
   color: #ffffff;
 }
 .frame-avatar {

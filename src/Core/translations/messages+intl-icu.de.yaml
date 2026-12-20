@@ -11,3 +11,23 @@ core:
         failed: Die Anmeldung hat nicht geklappt.
         again: Noch einmal versuchen
         home: Zurück zum Start
+    user:
+        settings:
+            title: Einstellungen
+            saved: Gespeichert.
+        profile:
+            title: Du
+            name: Dein Name
+            language: Sprache
+            language_of_the_browser: Wie der Browser sagt
+            save: Speichern
+        devices:
+            title: Deine Geräte
+            intro: Die Browser, auf denen Lares dich wiedererkennt.
+            none: Lares erkennt dich noch auf keinem Browser wieder.
+            name: Name
+            rename: Umbenennen
+            this_one: Dieses Gerät
+            last_used: "Zuletzt benutzt: {when}"
+            sign_out: Dort abmelden
+            sign_out_elsewhere: Überall sonst abmelden

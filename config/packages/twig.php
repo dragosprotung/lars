@@ -8,6 +8,8 @@ return App::config([
     'twig' => [
         'file_name_pattern' => '*.twig',
         'strict_variables' => true,
+        // Every form is drawn with the Toolkit's parts.
+        'form_themes' => ['@Core/form/theme.html.twig'],
         'paths' => [
             // Components, ours and the Toolkit's, are found from here: <twig:Core:Toolkit:Button />.
             '%kernel.project_dir%/src' => 'src',

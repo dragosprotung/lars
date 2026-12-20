@@ -46,7 +46,7 @@ backup) is kept in the infrastructure repository, not here.
   - `Projection/`: the read side, as interfaces. A projection returns the models themselves when one model has what the screen needs, read with DQL
   - A read model of its own (a `final readonly` value in a folder of the projection's name) only when the data comes from several models or has no model's shape. Never one that repeats a model, or nearly does
   - `Infrastructure/`: everything concrete, mirroring the folders above: Doctrine repositories, the projections' queries, HTTP clients
-  - `Controller/`, `Components/`, `templates/`, `translations/`: the screens
+  - `Controller/`, `Components/`, `Form/`, `templates/`, `translations/`: the screens
 - Interfaces sit at the top of a module and their implementations under `Infrastructure/`, under the same short name (`Projection\Tiles` and `Infrastructure\Projection\Tiles`)
 - Writes go through the command bus, reads ask a projection; there is no query bus
 - The bus is `Core\Command\CommandBus`, over Symfony Messenger: a command is done at once and in one database transaction, and what its handler throws comes out as it was thrown
@@ -60,10 +60,17 @@ backup) is kept in the infrastructure repository, not here.
 - A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
 
+## Forms
+- A form is Symfony's Form component on a DTO, checked by Symfony's validator. The DTO is a `final class` with public fields and their constraints; it is filled from the model (`from()`) and makes the command (`changeProfile()`). The form type sits beside it: `Core\Form\User\Profile` and `ProfileType`
+- A form is submitted by a Live Component with `ComponentWithFormTrait`: its action calls `submitForm()`, which answers 422 with the messages when a rule fails, and then sends the DTO's command
+- Every form is drawn by `@Core/form/theme.html.twig`, with the Toolkit's field, input and select
+- `instantiateForm()` stays protected in a final component, with a note for the linter: the trait declares it so, and `just fix` would otherwise make it private and break the class
+
 ## Tests
 - The helpers are `speicher210/functional-test-bundle`'s: its `KernelTestCase` and `WebTestCase` as base classes, `getContainerService()` for a service, its attributes for fixtures once a test needs data of its own
 - Every test runs in a transaction that is rolled back (`dama/doctrine-test-bundle`), on a database the migrations built, so a test sees what a fresh install has
 - The tests run without debug, which is why `just test` clears their cache first
+- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed (`SettingsTestCase::press()`). The library's own test helper builds a component outside any request, where a form has no session for its token
 
 ## UI
 - The Toolkit's components are in `src/Core/Toolkit/`, pulled and never edited: `just toolkit-add <recipe>`, and `just toolkit-pull` after each `symfony/ux-toolkit` update. Use them as `<twig:Core:Toolkit:Button />` and adjust them from the caller with `class="…"`
@@ -95,6 +102,8 @@ backup) is kept in the infrastructure repository, not here.
 - `DeviceAuthenticator::supports()` answers true and never null, although the firewall is lazy. A lazy sign-in can happen after the response has left: the database would have the new token and the browser the old one, and the next visit would end the device as a copy
 - Without a provider `/sign-in` says so, and the rest of the app must still run: the firewall builds the sign-in client on every request, so the client gets an address that leads nowhere. `NotSetUpTest` holds that
 - The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
+- `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
+- A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
 - `/sign-in/seen` exists in development only and shows what the provider sent, without the tokens. Only there can a sign-in ask for more (`scope`, `prompt`, `max_age`), to try what a provider does with them
 
@@ -118,5 +127,5 @@ backup) is kept in the infrastructure repository, not here.
 - A tile is matched to a check of the monitoring by the check's name, kept on the tile; a tile without one shows no dot. `Model\Board` turns the last results into a state per tile: up, down, or unknown when the monitoring does not answer or does not know the check
 - Home's words and tiles are one Live Component, `Home:Components:Board`, drawn again every 30 seconds. What a script keeps going inside it (the photo's caption, the clock) carries `data-live-ignore`
 - Without `GATUS_URL`, as in the tests, the monitoring is never asked and every state is unknown
-- The language is the browser's (English, Romanian, German; anything else gets English) until a person can choose
+- The language is the browser's (English, Romanian, German; anything else gets English), unless someone signed in has chosen one
 - The date and the time are drawn on the server and kept going by a script, both asking the same locale for the same parts, so the words do not change when the script takes over

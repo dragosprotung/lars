@@ -11,3 +11,23 @@ core:
         failed: Autentificarea nu a reușit.
         again: Încearcă din nou
         home: Înapoi acasă
+    user:
+        settings:
+            title: Setări
+            saved: Salvat.
+        profile:
+            title: Tu
+            name: Numele tău
+            language: Limba
+            language_of_the_browser: Cum spune browserul
+            save: Salvează
+        devices:
+            title: Dispozitivele tale
+            intro: Browserele pe care Lares te ține minte.
+            none: Lares nu te ține minte încă pe niciun browser.
+            name: Nume
+            rename: Redenumește
+            this_one: Acest dispozitiv
+            last_used: "Folosit ultima dată: {when}"
+            sign_out: Deconectează-l
+            sign_out_elsewhere: Deconectează peste tot în rest

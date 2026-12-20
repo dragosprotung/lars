@@ -15,5 +15,6 @@
         <field name="name" column="name" type="string" length="80" nullable="false"/>
         <field name="role" column="role" type="string" length="20" enum-type="Lares\Core\Model\Person\Role" nullable="false"/>
         <field name="account" column="account" type="string" length="120" nullable="true"/>
+        <field name="language" column="language" type="string" length="5" enum-type="Lares\Core\Model\Person\Language" nullable="true"/>
     </entity>
 </doctrine-mapping>
