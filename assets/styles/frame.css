@@ -82,6 +82,37 @@
   background: rgb(255 255 255 / 0.1);
   color: #ffffff;
 }
+/* The person's corner, at the foot of the rail and of the menu. */
+.frame-account {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+}
+.frame-person,
+.frame-person:hover {
+  background: none;
+  color: #ffffff;
+}
+.frame-avatar {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.frame-person > span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 /* Where you are: the one orange thing in the frame. */
 .frame-item[aria-current]::before {
   content: "";

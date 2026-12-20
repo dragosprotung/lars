@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Home\Controller;
 
+use Lares\Core\Infrastructure\Security\SignedIn;
+use Lares\Core\Model\Person;
+use Lares\Core\Model\Person\Id;
+use Lares\Core\Model\Person\Role;
 use Lares\Home\Controller\HomeController;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -52,6 +56,29 @@ final class HomeControllerTest extends WebTestCase
         self::assertSame('Can\'t check the services right now', $page->filter('.home-status')->text());
         self::assertCount(13, $page->filter('.home-tile[data-state="unknown"] .home-dot'));
         self::assertSame('delay(30000)|$render', $page->filter('[data-controller~="live"]')->attr('data-poll'));
+    }
+
+    public function testSomeoneNotSignedInIsOfferedTheWayInAndGetsNoPhoto(): void
+    {
+        $page = $this->getClient()->request('GET', '/');
+
+        self::assertSame('Sign in', $page->filter('.frame-rail .frame-account a')->text());
+        self::assertSame('/sign-in', $page->filter('.frame-menu .frame-account a')->attr('href'));
+        self::assertSame('tile-keys', $page->filter('.home')->attr('data-controller'));
+        self::assertNull($page->filter('.home')->attr('data-photo-url-value'));
+    }
+
+    public function testSomeoneSignedInSeesTheirNameTheWayOutAndGetsThePhoto(): void
+    {
+        $client = $this->getClient();
+        $client->loginUser(SignedIn::as(new Person(Id::generate(), 'Oana', Role::Admin, 'oana'), 'oana'));
+
+        $page = $client->request('GET', '/');
+
+        self::assertSame('O Oana', $page->filter('.frame-rail .frame-person')->text());
+        self::assertSame('/sign-out', $page->filter('.frame-rail .frame-account a')->attr('href'));
+        self::assertSame('tile-keys photo', $page->filter('.home')->attr('data-controller'));
+        self::assertSame('/home/photo/next', $page->filter('.home')->attr('data-photo-url-value'));
     }
 
     public function testTheFrameShowsHomeAsWhereYouAre(): void

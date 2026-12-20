@@ -9,6 +9,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 use Override;
 use Psl\File;
+use Psl\Hash;
 use Psl\Str;
 use Symfony\Component\Uid\Ulid;
 
@@ -67,7 +68,7 @@ final class Version20261219143043 extends AbstractMigration
 
         foreach (self::TILES as [$name, $url, $section, $file, $colour]) {
             $content = File\read(__DIR__ . '/tiles/' . $file);
-            $hash = hash('sha256', $content);
+            $hash = Hash\hash($content, Hash\Algorithm::Sha256);
 
             // Two tiles may share an icon, which is then kept once.
             $this->addSql(

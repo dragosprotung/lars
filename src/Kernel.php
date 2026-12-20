@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Lares;
 
 use Override;
+use Psl\Filesystem;
 use Psl\Iter;
+use Psl\Type;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 
@@ -18,7 +20,7 @@ final class Kernel extends BaseKernel
      */
     public static function fromContext(array $context): self
     {
-        $environment = is_string($context['APP_ENV'] ?? null) ? $context['APP_ENV'] : 'prod';
+        $environment = Type\string()->matches($context['APP_ENV'] ?? null) ? $context['APP_ENV'] : 'prod';
         $debug = Iter\contains([true, 1, '1', 'true'], $context['APP_DEBUG'] ?? false);
 
         return new self($environment, $debug);
@@ -28,6 +30,6 @@ final class Kernel extends BaseKernel
     #[Override]
     public function getProjectDir(): string
     {
-        return dirname(__DIR__);
+        return Filesystem\get_directory(__DIR__);
     }
 }

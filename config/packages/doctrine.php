@@ -21,6 +21,12 @@ return App::config([
             // One entry per module that has a model.
             // The mapping is XML, so a model carries nothing of Doctrine; its tables carry the module's name as a prefix.
             'mappings' => [
+                'Core' => [
+                    'type' => 'xml',
+                    'is_bundle' => false,
+                    'dir' => '%kernel.project_dir%/config/mapping/orm/Core',
+                    'prefix' => 'Lares\Core\Model',
+                ],
                 'Home' => [
                     'type' => 'xml',
                     'is_bundle' => false,

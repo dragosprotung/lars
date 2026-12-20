@@ -18,6 +18,9 @@ services:
       IMMICH_URL: ${IMMICH_URL:-}
       IMMICH_API_KEY: ${IMMICH_API_KEY:-}
       GATUS_URL: ${GATUS_URL:-}
+      OIDC_WELL_KNOWN_URL: ${OIDC_WELL_KNOWN_URL:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
     ports:
       # php-fpm, for the web server on the same machine only.
       - "127.0.0.1:9001:9000"

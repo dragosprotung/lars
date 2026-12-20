@@ -11,6 +11,8 @@ print-width = 120
 
 [linter]
 integrations = ["psl", "symfony", "doctrine", "phpunit"]
+# Findings on correct code, kept as they are: `just check` still fails on anything not listed there.
+baseline = "tools/Mago/lint-baseline.toml"
 
 [linter.rules]
 # A value object's constructor is its list of fields, so it gets more room than a function does.
@@ -40,6 +42,12 @@ reason = "Doctrine is used only under Infrastructure: a model, a command or a pr
 
 # 3. A model knows PHP, PSL and other models, and nothing else: no framework, no database.
 #    A new module adds its own block.
+[[guard.perimeter.rules]]
+namespace = "Lares\\Core\\Model\\"
+# The one thing of a framework a model reaches is the ULID, through the identity classes here.
+permit = ["@native", "Psl\\**", "Lares\\Core\\Model\\**", "Symfony\\Component\\Uid\\**"]
+reason = "A model knows PHP, PSL and other models only."
+
 [[guard.perimeter.rules]]
 namespace = "Lares\\Home\\Model\\"
 permit = ["@native", "Psl\\**", "Lares\\Home\\Model\\**", "Lares\\Core\\Model\\**"]

@@ -9,6 +9,7 @@ use Doctrine\DBAL\Types\Exception\InvalidFormat;
 use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\DBAL\Types\Type;
 use Override;
+use Psl\Type as PslType;
 use Stringable;
 use Symfony\Component\Uid\Ulid;
 use Throwable;
@@ -25,7 +26,7 @@ final class UlidType extends Type
             return null;
         }
 
-        if (!is_string($value) && !$value instanceof Stringable) {
+        if (!PslType\string()->matches($value) && !$value instanceof Stringable) {
             throw InvalidType::new($value, self::class, ['null', 'string', Stringable::class]);
         }
 
@@ -43,7 +44,7 @@ final class UlidType extends Type
             return null;
         }
 
-        if (!is_string($value)) {
+        if (!PslType\string()->matches($value)) {
             throw InvalidType::new($value, self::class, ['null', 'string']);
         }
 

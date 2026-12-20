@@ -2,3 +2,11 @@ core:
     frame:
         modules: Module
         close: Închide
+        sign_in: Autentificare
+        sign_out: Deconectare
+    sign_in:
+        not_set_up: Autentificarea nu este configurată aici.
+        unknown: "NAS-ul te cunoaște ca {account}, dar Lares nu. Roagă un administrator să te adauge."
+        failed: Autentificarea nu a reușit.
+        again: Încearcă din nou
+        home: Înapoi acasă

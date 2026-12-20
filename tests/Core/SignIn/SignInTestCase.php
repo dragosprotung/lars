@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Lares\Tests\Core\SignIn;
+
+use Override;
+use Psl\Type;
+use Psl\URL;
+use Speicher210\FunctionalTestBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\HttpFoundation\HeaderUtils;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+
+abstract class SignInTestCase extends WebTestCase
+{
+    #[Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        StandInProvider::reset();
+    }
+
+    /**
+     * @return array<string, string> What the app put into the address it sent the browser to.
+     */
+    protected function askedOfTheProvider(KernelBrowser $client, string $path): array
+    {
+        $client->request('GET', $path);
+        $location = (string) $client->getResponse()->headers->get('Location');
+
+        self::assertStringStartsWith(StandInProvider::AUTHORIZE . '?', $location);
+
+        return Type\dict(Type\string(), Type\string())->coerce(HeaderUtils::parseQuery(
+            URL\parse($location)->query ?? '',
+        ));
+    }
+
+    // Asked on a page of its own, since the firewall only says who is signed in while it handles a request.
+    protected function signedIn(KernelBrowser $client): ?string
+    {
+        $client->request('GET', '/health');
+
+        return Type\instance_of(TokenStorageInterface::class)
+            ->coerce($client->getContainer()->get(TokenStorageInterface::class))
+            ->getToken()
+            ?->getUserIdentifier();
+    }
+}

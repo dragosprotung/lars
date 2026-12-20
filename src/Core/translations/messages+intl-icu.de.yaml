@@ -2,3 +2,11 @@ core:
     frame:
         modules: Module
         close: Schließen
+        sign_in: Anmelden
+        sign_out: Abmelden
+    sign_in:
+        not_set_up: Die Anmeldung ist hier nicht eingerichtet.
+        unknown: "Das NAS kennt dich als {account}, Lares aber nicht. Bitte einen Admin, dich hinzuzufügen."
+        failed: Die Anmeldung hat nicht geklappt.
+        again: Noch einmal versuchen
+        home: Zurück zum Start

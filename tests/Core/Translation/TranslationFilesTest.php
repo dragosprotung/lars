@@ -33,7 +33,7 @@ final class TranslationFilesTest extends TestCase
      */
     public static function modules(): iterable
     {
-        $src = dirname(__DIR__, levels: 3) . '/src';
+        $src = Filesystem\get_directory(__DIR__, levels: 3) . '/src';
 
         foreach (Filesystem\read_directory($src) as $moduleDir) {
             if (!Filesystem\is_directory($moduleDir . '/translations')) {

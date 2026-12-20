@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="core_person" name="Lares\Core\Model\Person">
+        <unique-constraints>
+            <unique-constraint name="core_person_account" columns="account"/>
+        </unique-constraints>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="name" column="name" type="string" length="80" nullable="false"/>
+        <field name="role" column="role" type="string" length="20" enum-type="Lares\Core\Model\Person\Role" nullable="false"/>
+        <field name="account" column="account" type="string" length="120" nullable="true"/>
+    </entity>
+</doctrine-mapping>

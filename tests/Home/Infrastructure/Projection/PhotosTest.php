@@ -13,6 +13,7 @@ use PHPUnit\Framework\TestCase;
 use Psl\Json;
 use Psl\Str;
 use Psl\Type;
+use Psl\URL;
 use Psl\Vec;
 use Psr\Log\NullLogger;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
@@ -133,7 +134,7 @@ final class PhotosTest extends TestCase
             $found,
             $asset,
         ): MockResponse {
-            $path = (string) parse_url($url, PHP_URL_PATH);
+            $path = URL\parse($url)->path;
             $this->asked[] = $method . ' ' . $path;
 
             self::assertContains('x-api-key: a-key', Type\vec(Type\string())->coerce($options['headers'] ?? []));

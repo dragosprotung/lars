@@ -10,12 +10,14 @@ backup) is kept in the infrastructure repository, not here.
 - Doctrine ORM on SQLite, one file in `data/` (`var/` holds only caches and can be deleted); WAL, foreign keys and the busy timeout are set on every connect (`Core\Infrastructure\Doctrine\SqlitePragmas`)
 - Twig components, Turbo, Stimulus and Live Components, built by Vite with TypeScript through `pentatrion/vite-bundle`
 - Tailwind 4 with the shadcn kit of Symfony UX Toolkit, Lucide icons
-- PSL. Mago formats, lints, analyzes and guards the PHP; Oxlint and Oxfmt the TypeScript; Twig-CS-Fixer and Mago the Twig; PHPUnit tests
+- PSL, wherever it has what is needed, in place of PHP's built-in functions and classes: strings, lists, dates, files, hashing, encoding, addresses, JSON. A built-in stays only where PSL has no counterpart or a library asks for PHP's own type, and then the PSL value is converted at the last moment (`->toStdlib()`)
+- Mago formats, lints, analyzes and guards the PHP; Oxlint and Oxfmt the TypeScript; Twig-CS-Fixer and Mago the Twig; PHPUnit tests
 
 ## Working here
 - Nothing runs on the host: PHP, Composer, Node and the tests run in containers, through `just` recipes (`just` lists them)
 - Add a recipe for anything that is run more than once
 - `just check` is green before a commit: any finding of any tool fails it. `just fix` applies what the tools can fix
+- A lint finding on correct code is listed in `tools/Mago/lint-baseline.toml` and the code stays as it is; anything not listed there still fails the check
 - Every tool keeps its config in `tools/<Tool>/` (`Mago`, `TwigCS`, `Oxlint`, `Oxfmt`), and the recipes pass it; only `phpunit.xml.dist` and `tsconfig.json` sit in the root
 - Development is `https://lares.local`: no published ports, Caddy on `10.114.0.2`, Vite reached through Caddy
 - `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
@@ -76,10 +78,24 @@ backup) is kept in the infrastructure repository, not here.
 - Every text goes through the translator by key, in English, Romanian and German: one `messages+intl-icu.<locale>.yaml` per module and language, every key starting with the module's name (`home.tiles.everyday`). `TranslationFilesTest` holds both
 - Dates are `DD.MM.YYYY` with 24-hour times, and weeks start on Monday
 
+## Signing in
+- Sign-in is OpenID Connect against a provider named in `.env` (`OIDC_WELL_KNOWN_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`), done by `drenso/symfony-oidc-bundle`: the code flow with PKCE, state and nonce, the person named by the ID token's `sub`
+- `/sign-in` sends the browser to the provider, `/sign-in/back` is where it returns, `/sign-out` ends the session. Nothing is protected yet
+- Only the people Lares knows get in: rows of `core_person` (`Core\Model\Person`), each with a name, a role (admin or member) and the account at the provider, which is empty for someone without a login. An account the provider lets through but Lares does not know is told so on a plain page
+- Until there is a settings screen for people, a person is added by a migration, as the first two were
+- The provider in use never asks for a password again while it knows the browser, stamps `auth_time` with the current time, and has no sign-out address. So Lares can not ask for a fresh sign-in, and does not pretend to: a sensitive change needs an admin on a signed-in device, nothing more
+- The provider's `sub` is the account's name. A person's account is kept in lower case and compared that way, since the provider takes the name in any case
+- Someone signed in is looked up again on every request that asks who they are, so a person who was removed or changed is so at once
+- Without a provider `/sign-in` says so, and the rest of the app must still run: the firewall builds the sign-in client on every request, so the client gets an address that leads nowhere. `NotSetUpTest` holds that
+- The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
+- A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
+- `/sign-in/seen` exists in development only and shows what the provider sent, without the tokens. Only there can a sign-in ask for more (`scope`, `prompt`, `max_age`), to try what a provider does with them
+
 ## The frame
 - Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button
 - Its look is in `assets/styles/frame.css`. It sets two sizes, `--frame-rail` and `--frame-bar`, of which one is always zero: a screen reads them to reach under the frame, as Home does with its picture
 - Where you are is the one orange thing in it
+- At the foot of the rail and of the phone's menu is the person's corner (`Core:Components:Account`): the way in for someone not signed in, the name and the way out for someone who is. Without a provider it shows nothing
 
 ## Home
 - Home is the one screen that is drawn like today's start page: big glass tiles on the picture, each glowing in its service's own colour, with a band of light passing over them. Its effects are in `assets/styles/home.css`
@@ -90,6 +106,7 @@ backup) is kept in the infrastructure repository, not here.
 - Until there is a settings screen, a tile is added or changed by a migration; `migrations/tiles/` holds the icons the first one filled in
 - A photo of the day is laid over Home's own picture after the page has drawn: the family library's "on this day", or landscapes when the day has none. `photo_controller.ts` asks `/home/photo/next` and fades the photo in; the key N and the button show another
 - Today's photos are kept for an hour and a failure for a minute, and only one of today's is served through `/home/photo/<id>`. Without `IMMICH_URL` and `IMMICH_API_KEY`, as in the tests, the library is never asked
+- The photos are the family's: only someone signed in gets one. For everyone else the page does not ask, and the two photo addresses answer as if there were none
 - No photo is not an error: the page keeps its own picture
 - A tile is matched to a check of the monitoring by the check's name, kept on the tile; a tile without one shows no dot. `Model\Board` turns the last results into a state per tile: up, down, or unknown when the monitoring does not answer or does not know the check
 - Home's words and tiles are one Live Component, `Home:Components:Board`, drawn again every 30 seconds. What a script keeps going inside it (the photo's caption, the clock) carries `data-live-ignore`

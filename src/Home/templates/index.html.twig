@@ -1,7 +1,9 @@
 {% extends '@Core/frame.html.twig' %}
 
 {% block content %}
-    <div class="home" data-controller="tile-keys photo" data-photo-url-value="{{ path('home_photo_next') }}" data-action="keydown@window->tile-keys#open keydown@window->photo#key clock:day->photo#renew">
+    {# The photos are the family's: only someone signed in gets one, everyone else Home's own picture. #}
+    {% set photos = is_granted('ROLE_MEMBER') %}
+    <div class="home" data-controller="tile-keys{{ photos ? ' photo' }}" {% if photos %}data-photo-url-value="{{ path('home_photo_next') }}"{% endif %} data-action="keydown@window->tile-keys#open{{ photos ? ' keydown@window->photo#key clock:day->photo#renew' }}">
         {# Home's own picture is always there; a photo of the day is laid over it once it has arrived. #}
         <div class="home-backdrop" aria-hidden="true" data-photo-target="backdrop">
             <img class="home-shot home-shot-soft" src="/home-scene.svg" alt="">

@@ -14,6 +14,19 @@ return App::config([
         // The monitoring. Without an address no service's state is known.
         'env(GATUS_URL)' => '',
         'home.gatus.url' => '%env(GATUS_URL)%',
+        // Signing in, through an OpenID Connect provider. Without its address Lares has no sign-in.
+        'env(OIDC_WELL_KNOWN_URL)' => '',
+        'env(OIDC_CLIENT_ID)' => '',
+        'env(OIDC_CLIENT_SECRET)' => '',
+        'core.sign_in.well_known_url' => '%env(OIDC_WELL_KNOWN_URL)%',
+        // The sign-in client refuses to exist without an address, and the firewall builds it on every request.
+        // So without a provider it gets one that leads nowhere, and `/sign-in` says that there is none before using it.
+        'core.sign_in.no_provider' => 'https://no-provider.invalid/.well-known/openid-configuration',
+        'core.sign_in.provider_url' => '%env(default:core.sign_in.no_provider:OIDC_WELL_KNOWN_URL)%',
+        'core.sign_in.client_id' => '%env(OIDC_CLIENT_ID)%',
+        'core.sign_in.client_secret' => '%env(OIDC_CLIENT_SECRET)%',
+        // Where a person lands after signing in.
+        'core.sign_in.landing' => '/',
     ],
     'services' => [
         '_defaults' => [
@@ -30,12 +43,28 @@ return App::config([
             ],
         ],
     ],
+    'when@dev' => [
+        'parameters' => [
+            // In development: the page that shows what the provider sent.
+            'core.sign_in.landing' => '/sign-in/seen',
+        ],
+    ],
     'when@test' => [
         'parameters' => [
             // The tests never ask a library or the monitoring, whatever the machine's settings say.
             'home.immich.url' => '',
             'home.immich.key' => '',
             'home.gatus.url' => '',
+            // The tests sign in against a stand-in provider, which answers from memory.
+            'core.sign_in.well_known_url' => 'https://sso.test/.well-known/openid-configuration',
+            'core.sign_in.provider_url' => 'https://sso.test/.well-known/openid-configuration',
+            'core.sign_in.client_id' => 'lares-test',
+            'core.sign_in.client_secret' => 'a-secret',
+        ],
+        'services' => [
+            'drenso.oidc.url_fetcher.default' => [
+                'class' => 'Lares\\Tests\\Core\\SignIn\\StandInProvider',
+            ],
         ],
     ],
 ]);

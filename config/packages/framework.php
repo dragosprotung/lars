@@ -17,6 +17,14 @@ return App::config([
         'exceptions' => [
             NotFoundHttpException::class => ['log_level' => 'info'],
         ],
+        // A session exists only once someone signs in: Home is drawn without one.
+        // Where its file lives is PHP's choice for now, which a new container forgets.
+        'session' => [
+            'handler_id' => null,
+            'cookie_secure' => 'auto',
+            'cookie_httponly' => true,
+            'cookie_samesite' => 'lax',
+        ],
         'default_locale' => 'en',
         'enabled_locales' => ['en', 'ro', 'de'],
         // Until a person can choose, the language is the browser's.
@@ -42,6 +50,7 @@ return App::config([
     'when@test' => [
         'framework' => [
             'test' => true,
+            'session' => ['storage_factory_id' => 'session.storage.factory.mock_file'],
         ],
     ],
 ]);

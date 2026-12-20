@@ -1,0 +1,20 @@
+{% set person = this.person %}
+
+{# Signing in and out leave for the provider or end the session: a full page load, not one of Turbo's. #}
+<div {{ attributes.defaults({class: 'frame-account'}) }}>
+    {% if person is not null %}
+        <span class="frame-item frame-person">
+            <span class="frame-avatar" aria-hidden="true">{{ this.initials(person.name) }}</span>
+            <span>{{ person.name }}</span>
+        </span>
+        <a class="frame-item" href="{{ path('core_sign_out') }}" data-turbo="false">
+            <twig:ux:icon name="lucide:log-out" />
+            <span>{{ 'core.frame.sign_out'|trans }}</span>
+        </a>
+    {% elseif this.canSignIn %}
+        <a class="frame-item" href="{{ path('core_sign_in') }}" data-turbo="false">
+            <twig:ux:icon name="lucide:log-in" />
+            <span>{{ 'core.frame.sign_in'|trans }}</span>
+        </a>
+    {% endif %}
+</div>
