@@ -16,6 +16,8 @@
         "drenso/symfony-oidc-bundle": "^4.6",
         "pentatrion/vite-bundle": "^8.2.4",
         "php-standard-library/php-standard-library": "^6.4.2",
+        "psr/clock": "^1.0",
+        "symfony/clock": "^8.2",
         "symfony/console": "^8.2.2",
         "symfony/form": "^8.2",
         "symfony/framework-bundle": "^8.2.2",

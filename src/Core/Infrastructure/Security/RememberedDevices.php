@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lares\Core\Infrastructure\Security;
 
 use Drenso\OidcBundle\Security\OidcAuthenticator;
+use Lares\Core\Clock;
 use Lares\Core\Command\CommandBus;
 use Lares\Core\Command\EndDevice\EndDevice;
 use Lares\Core\Command\RememberDevice\RememberDevice;
@@ -20,6 +21,7 @@ final readonly class RememberedDevices
     public function __construct(
         private People $people,
         private CommandBus $commands,
+        private Clock $clock,
     ) {}
 
     #[AsEventListener]
@@ -54,7 +56,7 @@ final readonly class RememberedDevices
                 $token,
             ),
         );
-        DeviceCookie::give($request, $id, $token);
+        DeviceCookie::give($request, $id, $token, $this->clock->now());
     }
 
     #[AsEventListener]

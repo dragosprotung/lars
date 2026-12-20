@@ -6,6 +6,7 @@ namespace Lares\Core\Infrastructure\Doctrine;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
+use Lares\Core\Clock;
 use Lares\Core\Model\House;
 use Psl\DateTime\DateTime;
 use Psl\Filesystem;
@@ -27,6 +28,7 @@ final readonly class DatabaseCopy
 
     public function __construct(
         private Connection $connection,
+        private Clock $clock,
     ) {}
 
     /**
@@ -67,7 +69,12 @@ final readonly class DatabaseCopy
      */
     public function dated(string $folder, int $keep): string
     {
-        $file = $folder . '/' . self::PREFIX . DateTime::now(House::TIMEZONE)->format('yyyyMMdd-HHmmss') . self::SUFFIX;
+        $file =
+            $folder
+            . '/'
+            . self::PREFIX
+            . DateTime::fromTimestamp($this->clock->now(), House::TIMEZONE)->format('yyyyMMdd-HHmmss')
+            . self::SUFFIX;
 
         $this->to($file);
 

@@ -11,6 +11,7 @@ backup) is kept in the infrastructure repository, not here.
 - Twig components, Turbo, Stimulus and Live Components, built by Vite with TypeScript through `pentatrion/vite-bundle`
 - Tailwind 4 with the shadcn kit of Symfony UX Toolkit, Lucide icons
 - PSL, wherever it has what is needed, in place of PHP's built-in functions and classes: strings, lists, dates, files, hashing, encoding, addresses, JSON. A built-in stays only where PSL has no counterpart or a library asks for PHP's own type, and then the PSL value is converted at the last moment (`->toStdlib()`)
+- The time is asked from `Core\Clock`, never from the system (`Timestamp::now()`, `DateTime::now()`), so a test can set it with Symfony's `ClockSensitiveTrait`. A model does not ask at all: whoever calls it passes the time in
 - Mago formats, lints, analyzes and guards the PHP; Oxlint and Oxfmt the TypeScript; Twig-CS-Fixer and Mago the Twig; PHPUnit tests
 
 ## Working here

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Home\Infrastructure\Projection;
 
+use Lares\Core\Infrastructure\Clock;
 use Lares\Home\Infrastructure\Immich\Immich;
 use Lares\Home\Infrastructure\Projection\Photos;
 use Lares\Home\Model\Photo;
@@ -17,6 +18,7 @@ use Psl\URL;
 use Psl\Vec;
 use Psr\Log\NullLogger;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
@@ -153,6 +155,11 @@ final class PhotosTest extends TestCase
             };
         });
 
-        return new Photos(new Immich($client, $url, 'a-key'), new ArrayAdapter(), new NullLogger());
+        return new Photos(
+            new Immich($client, $url, 'a-key'),
+            new ArrayAdapter(),
+            new NullLogger(),
+            new Clock(new MockClock()),
+        );
     }
 }

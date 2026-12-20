@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Core\Infrastructure\Security;
 
+use Lares\Core\Clock;
 use Lares\Core\Command\CommandBus;
 use Lares\Core\Command\EndDevice\EndDevice;
 use Lares\Core\Command\RenewDevice\RenewDevice;
@@ -12,7 +13,6 @@ use Lares\Core\Model\Device\Shown;
 use Lares\Core\Projection\People;
 use Lares\Core\Repository\Devices;
 use Override;
-use Psl\DateTime\Timestamp;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
@@ -37,6 +37,7 @@ final class DeviceAuthenticator extends AbstractAuthenticator
         private readonly People $people,
         private readonly CommandBus $commands,
         private readonly TokenStorageInterface $tokens,
+        private readonly Clock $clock,
     ) {}
 
     /**
@@ -60,7 +61,7 @@ final class DeviceAuthenticator extends AbstractAuthenticator
     {
         [$id, $token] = DeviceCookie::read($request) ?? throw new AuthenticationException('No device.');
         $device = $this->devices->find($id) ?? throw new AuthenticationException('The device is not remembered.');
-        $now = Timestamp::now();
+        $now = $this->clock->now();
 
         if ($device->isOver($now)) {
             $this->commands->dispatch(new EndDevice($id));
@@ -89,7 +90,7 @@ final class DeviceAuthenticator extends AbstractAuthenticator
         if ($shown === Shown::Current) {
             $next = Device\Token::generate();
             $this->commands->dispatch(new RenewDevice($id, $next));
-            DeviceCookie::give($request, $id, $next);
+            DeviceCookie::give($request, $id, $next, $now);
         }
 
         return new SelfValidatingPassport(new UserBadge($account, static fn(): SignedIn => SignedIn::as(

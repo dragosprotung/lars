@@ -12,11 +12,14 @@ use Lares\Home\Controller\HomeController;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Speicher210\FunctionalTestBundle\Test\WebTestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\DomCrawler\Crawler;
 
 #[CoversClass(HomeController::class)]
 final class HomeControllerTest extends WebTestCase
 {
+    use ClockSensitiveTrait;
+
     public function testItShowsEveryTileWithItsKey(): void
     {
         $client = $this->getClient();
@@ -116,5 +119,17 @@ final class HomeControllerTest extends WebTestCase
         self::assertSame($lang, $page->filter('html')->attr('lang'));
         self::assertSame($label, $page->filter('nav.home-tiles')->attr('aria-label'));
         self::assertMatchesRegularExpression('/' . $date . '/u', $page->filter('[data-clock-target="date"]')->text());
+    }
+
+    public function testItShowsTheDayAndTheTimeItIsInTheHouse(): void
+    {
+        // Two hours behind the house in summer: one minute before its midnight.
+        self::mockTime('2026-07-01 21:59:00 UTC');
+        $client = self::createClient(['HTTP_ACCEPT_LANGUAGE' => 'en']);
+
+        $page = $client->request('GET', '/');
+
+        self::assertSame('Wednesday 1 July', $page->filter('[data-clock-target="date"]')->text());
+        self::assertSame('23:59', $page->filter('[data-clock-target="time"]')->text());
     }
 }

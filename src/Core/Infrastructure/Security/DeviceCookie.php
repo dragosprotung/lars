@@ -47,13 +47,18 @@ final readonly class DeviceCookie
         }
     }
 
-    public static function give(Request $request, Device\Id $device, #[\SensitiveParameter] Device\Token $token): void
-    {
+    public static function give(
+        Request $request,
+        Device\Id $device,
+        #[\SensitiveParameter]
+        Device\Token $token,
+        Timestamp $now,
+    ): void {
         $request->attributes->set(
             self::DECIDED,
             Cookie::create(self::NAME)
                 ->withValue($device->asString() . '.' . $token->secret)
-                ->withExpires(Timestamp::now()->plus(Duration::hours(24 * self::DAYS))->getSeconds())
+                ->withExpires($now->plus(Duration::hours(24 * self::DAYS))->getSeconds())
                 ->withPath('/')
                 // Sent back only to this host, only over HTTPS where the app is reached that way, never to a script,
                 // and not along with a request that another site starts, other than a plain link here.

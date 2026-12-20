@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Home\Infrastructure\Projection;
 
+use Lares\Core\Clock;
 use Lares\Core\Model\House;
 use Lares\Home\Infrastructure\Immich\Immich;
 use Lares\Home\Model\Photo;
@@ -30,6 +31,7 @@ final readonly class Photos implements PhotosInterface
         private Immich $immich,
         private CacheInterface $cache,
         private LoggerInterface $logger,
+        private Clock $clock,
     ) {}
 
     #[Override]
@@ -39,7 +41,7 @@ final readonly class Photos implements PhotosInterface
             return [];
         }
 
-        $today = DateTime::now(House::TIMEZONE);
+        $today = DateTime::fromTimestamp($this->clock->now(), House::TIMEZONE);
 
         return Type\vec(Type\instance_of(Photo::class))
             ->coerce($this->cache->get('home.photos.' . $today->format('yyyyMMdd'), function (ItemInterface $item) use (

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lares\Home\Components;
 
 use IntlDatePatternGenerator;
+use Lares\Core\Clock as HouseClock;
 use Lares\Core\Model\House;
 use Psl\DateTime\DateTime;
 use Psl\Locale\Locale;
@@ -18,6 +19,7 @@ final readonly class Clock
 {
     public function __construct(
         private LocaleSwitcher $locale,
+        private HouseClock $clock,
     ) {}
 
     public function date(): string
@@ -25,12 +27,12 @@ final readonly class Clock
         $locale = $this->locale();
         $pattern = new IntlDatePatternGenerator($locale->value)->getBestPattern('EEEEdMMMM');
 
-        return DateTime::now(House::TIMEZONE)->format($pattern === false ? 'EEEE d MMMM' : $pattern, locale: $locale);
+        return $this->now()->format($pattern === false ? 'EEEE d MMMM' : $pattern, locale: $locale);
     }
 
     public function time(): string
     {
-        return DateTime::now(House::TIMEZONE)->format('HH:mm');
+        return $this->now()->format('HH:mm');
     }
 
     // The same locale as a browser names it, for the script.
@@ -41,6 +43,11 @@ final readonly class Clock
             Locale::GermanGermany => 'de-DE',
             default => 'en-GB',
         };
+    }
+
+    private function now(): DateTime
+    {
+        return DateTime::fromTimestamp($this->clock->now(), House::TIMEZONE);
     }
 
     private function locale(): Locale
