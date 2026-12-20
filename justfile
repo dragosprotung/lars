@@ -23,6 +23,9 @@ twig_cs := "vendor/bin/twig-cs-fixer lint --config=tools/TwigCS/twig-cs.php"
 deploy_host := env("DEPLOY_HOST", "")
 deploy_dir := env("DEPLOY_DIR", "/srv/lares")
 
+# How many copies of the database, one taken before each deploy, stay on the server.
+deploy_copies := "5"
+
 # On the server the secrets sit beside the code, so every Compose call names both files.
 server_compose := "docker compose -f compose.prod.yaml --env-file ../.env"
 rsync_flags := "-a --delete --delete-after --exclude=/.git --exclude=/.idea --exclude=/.claude --filter=':- .gitignore'"
@@ -167,10 +170,13 @@ icon-remove name:
     rm -f assets/icons/{{ replace(name, ":", "/") }}.svg
     {{ php }} sh -c 'bin/console cache:clear && APP_ENV=test bin/console cache:clear'
 
-# Ship the committed repo to the server, build the image there (pulling newer base images) and restart the app
+# Ship the committed repo to the server, build the image there (pulling newer base images), copy the database and restart the app.
+# The copy is taken with the new image and before the restart, which is when its migrations run. If it fails, the deploy stops there.
+
+# A first deploy has no database yet and nothing to copy.
 [group('deploy')]
 deploy: _host _committed _sync
-    ssh {{ deploy_host }} 'cd {{ deploy_dir }}/code && {{ server_compose }} build --pull && {{ server_compose }} up -d'
+    ssh {{ deploy_host }} 'cd {{ deploy_dir }}/code && {{ server_compose }} build --pull && { [ ! -f ../data/lares.sqlite ] || {{ server_compose }} run --rm --no-deps app lares-console lares:database:copy --dated=/app/data/snapshots --keep={{ deploy_copies }}; } && {{ server_compose }} up -d'
     @echo "Deployed to {{ deploy_host }}:{{ deploy_dir }}"
 
 # Docker Compose on the server, e.g. `just server ps`, `just server logs -f app`, `just server exec app php bin/console about`

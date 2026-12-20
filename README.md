@@ -89,7 +89,7 @@ One folder, `/srv/lares` unless `DEPLOY_DIR` says otherwise:
 |---|---|---|
 | `code/` | The repo as it was deployed | Every deploy, which replaces it |
 | `.env` | The values of the keys in `.env.dist` | You, by hand |
-| `data/` | The SQLite file | The app |
+| `data/` | The SQLite file; `snapshots/` with the copies taken before the last five deploys; `backup/` with the one copy the nightly backup packs | The app |
 | `public/` | The static files, which the web server in front serves | The container, which refills it from its image on every start |
 
 ### A deploy
@@ -98,10 +98,27 @@ One folder, `/srv/lares` unless `DEPLOY_DIR` says otherwise:
 
 1. It refuses to run with uncommitted or untracked files: what ships is what is committed.
 2. It copies the repo to `code/` with rsync, leaving out what git ignores.
-3. On the server it builds the image, pulling newer base images, and starts the container, which applies the migrations before php-fpm comes up.
+3. On the server it builds the image, pulling newer base images.
+4. It copies the database into `data/snapshots/`, named by date and time, and keeps the newest five. If the copy fails, the deploy stops here and the app keeps running as it was. A first deploy has no database and skips this.
+5. It starts the container, which applies the migrations before php-fpm comes up.
 
 `just server logs app` shows whether it came up. There is no health check in the container: a broken start shows in the monitoring.
 
 ### Going back
 
 Check out the commit that worked and run `just deploy` again. That undoes code, not data: a migration that changed the database is not reversed by it.
+
+When the data has to go back too, to how it was before a deploy:
+
+1. `just server stop app`
+2. On the server, in `/srv/lares/data`: remove `lares.sqlite-wal` and `lares.sqlite-shm` if they are there, and copy the right file from `snapshots/` over `lares.sqlite`. The copies are named by date and time, and the one to take is the last from before the deploy that went wrong.
+3. Check out the commit from before that deploy and run `just deploy`.
+
+### The copies of the database
+
+`bin/console lares:database:copy` copies the database into one file with SQLite's own `VACUUM INTO`, whole and consistent while the app goes on writing. In the production container it is run as `lares-console lares:database:copy …`, which runs any console command as the app's own user: the database's files are that user's, and one written by root beside them could lock the app out.
+
+- Before a deploy: `--dated=<folder> --keep=5`, described above.
+- For the nightly backup: `lares:database:copy <file>` writes one fixed file, replacing the one before only once the new one is whole. The app's container carries two labels for the server's backup container, which runs that command right before it packs `data/backup/` into its archive. The app is not stopped for it.
+
+To put a nightly copy back: the same three steps, with the file from the archive in place of one from `snapshots/`.

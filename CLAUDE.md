@@ -23,6 +23,8 @@ backup) is kept in the infrastructure repository, not here.
 - `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
 - Deploys and everything on a host are Dragos's: give him the steps
 - `just deploy` ships what is committed to the server named in `.env.deploy` (ignored by git; its keys are in `.env.deploy.dist`), builds the image there and restarts the app; `just server <arguments>` is Docker Compose there. On the server the code is in `code/`, with `.env`, `data/` and `public/` beside it, which no deploy touches
+- Before it restarts the app, a deploy copies the database into `data/snapshots/` and keeps the newest five; a copy that fails stops the deploy. The nightly backup has the app write one copy to `data/backup/lares.sqlite` first, through the two labels on the app's container in `compose.prod.yaml`
+- In the production container a console command is run as `lares-console <command>`, never as `php bin/console`: it runs as the app's own user, whoever calls it. A file written by root beside the database could lock the app out
 - Plans and working notes are kept in `notes/`, which git ignores
 
 ## Comments

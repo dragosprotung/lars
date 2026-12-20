@@ -17,7 +17,7 @@ if [ "${1:-}" = "php-fpm" ]; then
     # php-fpm's workers run as www-data, so the database and its folder have to be theirs.
     mkdir -p /app/data
     chown -R www-data:www-data /app/data
-    su -s /bin/sh www-data -c 'php /app/bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration'
+    lares-console doctrine:migrations:migrate --no-interaction --allow-no-migration
 fi
 
 exec docker-php-entrypoint "$@"

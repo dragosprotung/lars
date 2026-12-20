@@ -52,6 +52,7 @@ COPY src ./src
 COPY assets/icons ./assets/icons
 COPY --from=assets /app/public/build ./public/build
 COPY docker/entrypoint.sh /usr/local/bin/lares-entrypoint
+COPY docker/console.sh /usr/local/bin/lares-console
 # The container and the templates are compiled here, so the first request doesn't pay for it.
 # php-fpm's workers run as www-data and may still write to the cache.
 RUN APP_SECRET=build php bin/console cache:warmup && chown -R www-data:www-data var

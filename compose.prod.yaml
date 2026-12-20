@@ -13,6 +13,11 @@ services:
       target: app
     image: lares/app
     restart: unless-stopped
+    labels:
+      # For the nightly backup: right before the server's backup container named here makes its archive,
+      # it runs this command in this container, which writes one fresh copy of the database for it to pack.
+      docker-volume-backup.exec-label: lares
+      docker-volume-backup.archive-pre: lares-console lares:database:copy /app/data/backup/lares.sqlite
     environment:
       APP_SECRET: ${APP_SECRET?see .env.dist}
       IMMICH_URL: ${IMMICH_URL:-}
