@@ -1,0 +1,114 @@
+{#
+    Complete in itself: when this page is shown, nothing else of Lares can be fetched, so it links no stylesheet, script or font.
+    Its colours are the look's own (`assets/styles/app.css`), written out here.
+#}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#0a0a0a">
+        <title>Lares</title>
+        <style>
+            :root {
+                --page: #ffffff;
+                --text: #0a0a0a;
+                --quiet: #737373;
+                --button: #0a0a0a;
+                --on-button: #ffffff;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --page: #0a0a0a;
+                    --text: #fafafa;
+                    --quiet: #a3a3a3;
+                    --button: #fafafa;
+                    --on-button: #0a0a0a;
+                }
+            }
+
+            body {
+                margin: 0;
+                min-height: 100dvh;
+                display: grid;
+                place-items: center;
+                background: var(--page);
+                color: var(--text);
+                font-family: system-ui, sans-serif;
+                line-height: 1.5;
+            }
+
+            main {
+                max-width: 24rem;
+                padding: 2rem 1.5rem;
+            }
+
+            svg {
+                width: 2.5rem;
+                height: 2.5rem;
+                color: #ea580c;
+            }
+
+            h1 {
+                margin: 1.5rem 0 0.5rem;
+                font-size: 1.5rem;
+                line-height: 1.25;
+            }
+
+            p {
+                margin: 0;
+                color: var(--quiet);
+            }
+
+            button {
+                margin-top: 1.5rem;
+                padding: 0.625rem 1rem;
+                border: 0;
+                border-radius: 0.5rem;
+                background: var(--button);
+                color: var(--on-button);
+                font: inherit;
+                font-weight: 500;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            {% for language in languages %}
+                <section lang="{{ language.value }}"{% if not loop.first %} hidden{% endif %}>
+                    <h1>{{ 'core.offline.title'|trans(locale: language.value) }}</h1>
+                    <p>{{ 'core.offline.hint'|trans(locale: language.value) }}</p>
+                    <button type="button">{{ 'core.offline.retry'|trans(locale: language.value) }}</button>
+                </section>
+            {% endfor %}
+        </main>
+        <script>
+            (() => {
+                // The language of the last page of Lares that was open here, or else the browser's.
+                let wanted = navigator.language;
+                try {
+                    wanted = localStorage.getItem('lares.language') ?? wanted;
+                } catch {}
+
+                const sections = [...document.querySelectorAll('section')];
+                const shown = sections.find((section) => wanted.toLowerCase().startsWith(section.lang)) ?? sections[0];
+
+                for (const section of sections) {
+                    section.hidden = section !== shown;
+                }
+                document.documentElement.lang = shown.lang;
+
+                // The address is still the one that was asked for, so loading it again is trying again.
+                const retry = () => location.reload();
+                for (const button of document.querySelectorAll('button')) {
+                    button.addEventListener('click', retry);
+                }
+                window.addEventListener('online', retry);
+            })();
+        </script>
+    </body>
+</html>

@@ -46,6 +46,8 @@ return App::config([
         'access_control' => [
             ['path' => '^/health$', 'roles' => 'PUBLIC_ACCESS'],
             ['path' => '^/sign-(in|out)(/|$)', 'roles' => 'PUBLIC_ACCESS'],
+            // What the installed app shows when Lares can not be reached; it is fetched before anyone signs in.
+            ['path' => '^/offline$', 'roles' => 'PUBLIC_ACCESS'],
             // Home: the page, its tiles' icons, and the refresh of its status.
             ['path' => '^/$', 'roles' => 'PUBLIC_ACCESS'],
             ['path' => '^/home/icon/', 'roles' => 'PUBLIC_ACCESS'],

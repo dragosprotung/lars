@@ -37,3 +37,7 @@ core:
         not_allowed_hint: Roagă un administrator, dacă ai nevoie.
         failed: Ceva nu a mers.
         failed_hint: Nu e de la dispozitivul tău. Încearcă din nou peste puțin.
+    offline:
+        title: Lares se poate deschide doar de acasă sau prin VPN.
+        hint: Conectează-te la Wi-Fi-ul de acasă sau pornește VPN-ul.
+        retry: Încearcă din nou

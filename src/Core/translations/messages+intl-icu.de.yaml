@@ -37,3 +37,7 @@ core:
         not_allowed_hint: Frag einen Admin, wenn du es brauchst.
         failed: Etwas ist schiefgegangen.
         failed_hint: Es liegt nicht an deinem Gerät. Versuch es gleich noch einmal.
+    offline:
+        title: Lares ist nur zu Hause oder über das VPN erreichbar.
+        hint: Verbinde dich mit dem WLAN zu Hause oder schalte das VPN ein.
+        retry: Erneut versuchen

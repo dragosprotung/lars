@@ -21,6 +21,7 @@ final class ClosedUnlessOpenedTest extends SignInTestCase
         yield 'the monitoring check' => ['GET', '/health'];
         yield 'the way in' => ['GET', '/sign-in'];
         yield 'where a failed sign-in ends' => ['GET', '/sign-in/failed'];
+        yield 'what the installed app shows away from home' => ['GET', '/offline'];
     }
 
     // Whatever each of them answers, it is not the page that asks for a sign-in.

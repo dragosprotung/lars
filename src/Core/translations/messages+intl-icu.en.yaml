@@ -37,3 +37,7 @@ core:
         not_allowed_hint: Ask an admin if you need it.
         failed: Something went wrong.
         failed_hint: It is not your device. Try again in a moment.
+    offline:
+        title: Lares is only reachable at home or on the VPN.
+        hint: Connect to the Wi-Fi at home or switch the VPN on.
+        retry: Try again

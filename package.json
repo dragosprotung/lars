@@ -7,10 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "oxlint -c tools/Oxlint/oxlintrc.json --type-aware --deny-warnings --ignore-pattern 'assets/toolkit/**' assets vite.config.ts",
-    "lint:fix": "oxlint -c tools/Oxlint/oxlintrc.json --type-aware --fix --ignore-pattern 'assets/toolkit/**' assets vite.config.ts",
-    "format": "oxfmt -c tools/Oxfmt/oxfmtrc.json assets vite.config.ts '!assets/toolkit/**' '!assets/icons/**'",
-    "format:check": "oxfmt -c tools/Oxfmt/oxfmtrc.json --check assets vite.config.ts '!assets/toolkit/**' '!assets/icons/**'"
+    "lint": "oxlint -c tools/Oxlint/oxlintrc.json --type-aware --deny-warnings --ignore-pattern 'assets/toolkit/**' assets public/sw.js vite.config.ts",
+    "lint:fix": "oxlint -c tools/Oxlint/oxlintrc.json --type-aware --fix --ignore-pattern 'assets/toolkit/**' assets public/sw.js vite.config.ts",
+    "format": "oxfmt -c tools/Oxfmt/oxfmtrc.json assets public/sw.js vite.config.ts '!assets/toolkit/**' '!assets/icons/**'",
+    "format:check": "oxfmt -c tools/Oxfmt/oxfmtrc.json --check assets public/sw.js vite.config.ts '!assets/toolkit/**' '!assets/icons/**'"
   },
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

@@ -12,6 +12,9 @@ export HOST_GID := `id -g`
 
 php := "docker compose run --rm php"
 node := "docker compose run --rm node"
+
+# Draws an SVG from its input as a square PNG of the given size on its output, in a container that is thrown away.
+rasterize := "docker run --rm -i alpine:3 sh -c 'apk add --quiet --no-cache rsvg-convert >&2 && rsvg-convert --width \"$0\" --height \"$0\" /dev/stdin'"
 url := "https://lares.local"
 
 # Every tool keeps its config in tools/<Tool>/
@@ -169,6 +172,15 @@ icon-add name:
 icon-remove name:
     rm -f assets/icons/{{ replace(name, ":", "/") }}.svg
     {{ php }} sh -c 'bin/console cache:clear && APP_ENV=test bin/console cache:clear'
+
+# The icons a phone asks for when Lares is installed, made from the two drawings in assets/install.
+# The one with room around it is for a launcher that cuts its icons round. Run after changing either drawing.
+[group('ui')]
+install-icons:
+    {{ rasterize }} 192 < assets/install/icon.svg > public/icon-192.png
+    {{ rasterize }} 512 < assets/install/icon.svg > public/icon-512.png
+    {{ rasterize }} 512 < assets/install/icon-maskable.svg > public/icon-maskable-512.png
+    {{ rasterize }} 180 < assets/install/icon-maskable.svg > public/apple-touch-icon.png
 
 # Ship the committed repo to the server, build the image there (pulling newer base images), copy the database and restart the app.
 # The copy is taken with the new image and before the restart, which is when its migrations run. If it fails, the deploy stops there.

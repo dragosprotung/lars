@@ -97,7 +97,7 @@ backup) is kept in the infrastructure repository, not here.
 ## Signing in
 - Sign-in is OpenID Connect against a provider named in `.env` (`OIDC_WELL_KNOWN_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`), done by `drenso/symfony-oidc-bundle`: the code flow with PKCE, state and nonce, the person named by the ID token's `sub`
 - `/sign-in` sends the browser to the provider and `/sign-in/back` is where it returns. Signing out is a form with a token, posted to `/sign-out`, so no other site can do it for someone
-- Closed unless opened: every address needs a signed-in person unless `access_control` in `config/packages/security.php` lists it as open. Open are Home's page, its icons and the refresh of its status, `/health`, and the sign-in's own addresses. A module with a screen for everyone adds its addresses there; any other new screen needs no line and is closed
+- Closed unless opened: every address needs a signed-in person unless `access_control` in `config/packages/security.php` lists it as open. Open are Home's page, its icons and the refresh of its status, `/health`, the sign-in's own addresses, and `/offline`, the page the installed app shows when Lares can not be reached. A module with a screen for everyone adds its addresses there; any other new screen needs no line and is closed
 - Someone not signed in gets a page of Lares on a closed address that says so, with the way in (`SignInFirst`), and is taken back to that address after signing in
 - Only the people Lares knows get in: rows of `core_person` (`Core\Model\Person`), each with a name, a role (admin or member) and the account at the provider, which is empty for someone without a login. An account the provider lets through but Lares does not know is told so on a plain page
 - Until there is a settings screen for people, a person is added by a migration, as the first two were
@@ -133,6 +133,15 @@ backup) is kept in the infrastructure repository, not here.
 - Where you are is the one orange thing in it
 - At the foot of the rail and of the phone's menu is the person's corner (`Core:Components:Account`): the way in for someone not signed in, the name and the way out for someone who is. Without a provider it shows nothing
 - An address that does not exist, a refusal and a failure are Lares's own pages, inside the frame and in the reader's language: one template, `src/Core/templates/error/Exception/error.html.twig`, which Symfony finds because that folder is also registered under Twig's own name. In development an error still shows Symfony's page with the trace; `/_error/404`, `/_error/403` and `/_error/500` show ours there
+
+## The installed app
+- Lares can be installed on a phone: `public/manifest.json` gives it its name, its icons and black for the phone's bar, and opens it on Home without the browser's bars. The base template links it
+- The icons are made from the two drawings in `assets/install/` by `just install-icons` and committed in `public/`; the one with room around it is for a launcher that cuts its icons round
+- `public/sw.js` is the installed app's worker, in plain JavaScript because a worker is served from the root under a name that never changes. It is type-checked, linted and formatted with the rest
+- The worker has one job: a page that can not be fetched, or does not answer within 8 seconds, is answered with the "not at home" page it kept beforehand. It keeps no other page and no data, and it leaves alone every request that is not the opening of a page, a form that is sent included
+- The "not at home" page is `/offline`, open to anyone and complete in itself: no stylesheet, script, font or picture from the server, since none can be fetched when it is shown. It carries all three languages and shows the one of the last page of Lares that was open on that device (`assets/install.ts` notes it), or the browser's
+- The worker is registered in production only. It is tried in a real browser against the production image
+- The manifest, the icons and the worker are plain files, which the web server in front hands out without asking the app: they need no route and no line in `access_control`
 
 ## Home
 - Home is the one screen that is drawn like today's start page: big glass tiles on the picture, each glowing in its service's own colour, with a band of light passing over them. Its effects are in `assets/styles/home.css`
