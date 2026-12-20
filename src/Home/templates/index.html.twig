@@ -11,5 +11,17 @@
         </div>
 
         <twig:Home:Components:Board />
+
+        {% if photos %}
+            {# The photo whole, on black over everything. Not a dialog: a browser does not put one of those in full screen. #}
+            <div class="home-viewer" role="dialog" aria-modal="true" aria-label="{{ 'home.photo.whole'|trans }}" data-controller="zoom" data-photo-target="viewer" data-action="pointerdown->zoom#down pointermove->zoom#move pointerup->zoom#up pointercancel->zoom#up click->zoom#swallow click->photo#closeBeside fullscreenchange->photo#left photo:closed@window->zoom#reset" hidden>
+                {# Home's own picture until a photo is opened: a picture element is never left without a picture. #}
+                <img class="home-viewer-photo" src="/home-scene.svg" alt="" draggable="false" data-photo-target="whole" data-zoom-target="picture" data-action="load->zoom#reset">
+                <p class="home-viewer-caption" data-photo-target="wholeCaption"></p>
+                <button class="home-another home-viewer-close" type="button" title="{{ 'home.photo.close_key'|trans }}" aria-label="{{ 'home.photo.close'|trans }}" data-photo-target="close" data-action="photo#close">
+                    <twig:ux:icon name="lucide:x" />
+                </button>
+            </div>
+        {% endif %}
     </div>
 {% endblock %}

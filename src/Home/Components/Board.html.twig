@@ -3,13 +3,16 @@
 {% set board = this.board(everyday|merge(technical)) %}
 {% set sentence = this.sentence(board) %}
 
-<div {{ attributes.defaults({class: 'mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-10 md:px-10'}) }} data-poll="delay(30000)|$render">
+<div {{ attributes.defaults({class: 'home-board mx-auto flex w-full max-w-6xl flex-col px-4 pb-10 md:px-10'}) }} data-poll="delay(30000)|$render">
     <header class="home-hero">
         {# The photo's script and the clock's keep these two going: a new drawing leaves them alone. #}
         <p class="home-caption" data-live-ignore data-photo-target="meta" hidden>
             <span data-photo-target="caption"></span>
             <button class="home-another" type="button" title="{{ 'home.photo.another_key'|trans }}" aria-label="{{ 'home.photo.another'|trans }}" data-photo-target="another" data-action="photo#another" hidden>
                 <twig:ux:icon name="lucide:refresh-cw" />
+            </button>
+            <button class="home-another" type="button" title="{{ 'home.photo.whole_key'|trans }}" aria-label="{{ 'home.photo.whole'|trans }}" data-action="photo#open">
+                <twig:ux:icon name="lucide:expand" />
             </button>
         </p>
         <twig:Home:Components:Clock data-live-ignore />
@@ -24,14 +27,15 @@
         {% endfor %}
     </nav>
 
-    <section class="flex flex-col gap-3">
-        <h2 class="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{{ 'home.tiles.technical'|trans }}</h2>
-        <nav class="home-tiles-small" aria-label="{{ 'home.tiles.technical'|trans }}">
-            {% for tile in technical %}
-                <twig:Home:Components:Tile :tile="tile" :state="board.state(tile)" :position="everyday|length + loop.index0" small />
-            {% endfor %}
-        </nav>
-    </section>
+    <nav class="home-tiles-small" aria-label="{{ 'home.tiles.technical'|trans }}">
+        {% for tile in technical %}
+            <twig:Home:Components:Tile :tile="tile" :state="board.state(tile)" :position="everyday|length + loop.index0" small />
+        {% endfor %}
+    </nav>
 
-    <p class="hidden text-xs text-muted-foreground md:block">{{ 'home.tiles.keys'|trans }}</p>
+    {# The keys of the photo are only named once there is one: its script shows them, and a new drawing leaves them alone. #}
+    <p class="home-keys">
+        {{ 'home.tiles.keys'|trans }}
+        <span data-live-ignore data-photo-target="keys" hidden>{{ 'home.photo.keys'|trans }}</span>
+    </p>
 </div>

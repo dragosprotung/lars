@@ -12,6 +12,11 @@ home:
         from_the_family: Aus den Familienfotos
         another: Ein anderes Foto zeigen
         another_key: Anderes Foto (N)
+        whole: Foto im Vollbild zeigen
+        whole_key: Vollbild (F)
+        close: Foto schließen
+        close_key: Schließen (Esc)
+        keys: N zeigt ein anderes Foto, F zeigt es im Vollbild.
     status:
         down: "{count, plural, one {{names} antwortet nicht.} other {{names} antworten nicht.}} Es liegt nicht an deinem Gerät."
         unchecked_all: "Die Dienste lassen sich gerade nicht prüfen"

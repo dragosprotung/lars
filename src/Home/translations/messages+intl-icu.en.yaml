@@ -12,6 +12,11 @@ home:
         from_the_family: From the family photos
         another: Show another photo
         another_key: Another photo (N)
+        whole: Show the photo in full screen
+        whole_key: Full screen (F)
+        close: Close the photo
+        close_key: Close (Esc)
+        keys: N shows another photo, F shows it in full screen.
     status:
         down: "{count, plural, one {{names} isn't answering.} other {{names} aren't answering.}} It's not your device."
         unchecked_all: "Can't check the services right now"

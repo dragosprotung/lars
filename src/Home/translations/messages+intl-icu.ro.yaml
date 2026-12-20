@@ -12,6 +12,11 @@ home:
         from_the_family: Din fotografiile familiei
         another: Arată altă fotografie
         another_key: Altă fotografie (N)
+        whole: Arată fotografia pe tot ecranul
+        whole_key: Pe tot ecranul (F)
+        close: Închide fotografia
+        close_key: Închide (Esc)
+        keys: N arată altă fotografie, F o arată pe tot ecranul.
     status:
         down: "{count, plural, one {{names} nu răspunde.} other {{names} nu răspund.}} Nu e de la dispozitivul tău."
         unchecked_all: "Serviciile nu pot fi verificate acum"

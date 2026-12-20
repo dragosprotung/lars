@@ -10,8 +10,10 @@ export default class extends Controller<HTMLElement> {
     this.scrolled();
   }
 
+  // Two marks, a little apart: a page that comes to rest right at one mark would switch back and forth.
   scrolled(): void {
-    this.element.toggleAttribute("data-scrolled", window.scrollY > 8);
+    const mark = this.element.hasAttribute("data-scrolled") ? 2 : 12;
+    this.element.toggleAttribute("data-scrolled", window.scrollY > mark);
   }
 
   open(): void {

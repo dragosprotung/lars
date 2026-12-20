@@ -16,8 +16,8 @@ export default class extends Controller<HTMLElement> {
       return;
     }
 
-    // Nor is a key pressed while a menu or a sheet lies over the tiles.
-    if (document.querySelector("dialog[open]") !== null) {
+    // Nor is a key pressed while a menu, a sheet or the photo lies over the tiles.
+    if (document.querySelector("dialog[open], .home-viewer:not([hidden])") !== null) {
       return;
     }
 

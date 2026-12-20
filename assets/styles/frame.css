@@ -131,10 +131,21 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0 0.5rem;
+  color: #ffffff;
+}
+/*
+ * The bar's glass is a layer of its own under what the bar holds.
+ * A screen that wants the bar clear fades that layer out: switching the blur itself on and off flickers,
+ * since the blur goes at once while the colour is still fading.
+ */
+.frame-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   background: var(--glass-ink);
   backdrop-filter: blur(18px) saturate(1.6);
-  color: #ffffff;
-  transition: background-color 0.2s;
+  transition: opacity 0.2s;
 }
 @media (max-width: 47.99rem) {
   .frame-bar {
@@ -217,7 +228,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .frame-menu,
-  .frame-bar,
+  .frame-bar::before,
   .frame-item {
     transition: none;
   }
