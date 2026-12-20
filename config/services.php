@@ -65,6 +65,11 @@ return App::config([
             'drenso.oidc.url_fetcher.default' => [
                 'class' => 'Lares\\Tests\\Core\\SignIn\\StandInProvider',
             ],
+            // A screen nobody has opened, to try the rule "closed unless opened" on.
+            'Lares\\Tests\\Core\\SignIn\\ClosedScreenController' => [
+                'autowire' => true,
+                'autoconfigure' => true,
+            ],
         ],
     ],
 ]);

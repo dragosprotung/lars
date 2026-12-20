@@ -32,6 +32,8 @@ return App::config([
                 'command.bus' => ['middleware' => ['doctrine_transaction']],
             ],
         ],
+        // For the sign-out form. The token is kept in the session, which someone signed in has anyway.
+        'csrf_protection' => true,
         'default_locale' => 'en',
         'enabled_locales' => ['en', 'ro', 'de'],
         // Until a person can choose, the language is the browser's.

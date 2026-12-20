@@ -60,10 +60,26 @@ final class SignInTest extends SignInTestCase
         $client->request('GET', '/sign-in/back', ['code' => 'a-code', 'state' => $asked['state']]);
         self::assertSame('dragos', $this->signedIn($client));
 
-        $client->request('GET', '/sign-out');
+        $this->signOut($client);
 
         self::assertResponseRedirectsToUrl($client->getResponse(), 'http://localhost/');
         self::assertNull($this->signedIn($client));
+    }
+
+    public function testNoOtherSiteCanSignSomeoneOut(): void
+    {
+        $client = $this->getClient();
+        $asked = $this->askedOfTheProvider($client, '/sign-in');
+        StandInProvider::$nonce = $asked['nonce'];
+        $client->request('GET', '/sign-in/back', ['code' => 'a-code', 'state' => $asked['state']]);
+
+        // A link does nothing, and a form without the page's token is refused.
+        $client->request('GET', '/sign-out');
+        self::assertResponseStatusCode($client->getResponse(), 405);
+        $client->request('POST', '/sign-out', ['_csrf_token' => 'made-up']);
+        self::assertResponseStatusCode($client->getResponse(), 403);
+
+        self::assertSame('dragos', $this->signedIn($client));
     }
 
     public function testHomeIsStillOpenToEveryone(): void

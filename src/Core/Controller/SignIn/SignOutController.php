@@ -12,7 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final readonly class SignOutController
 {
     // The firewall ends the session on this address before the request gets here; the route only gives the address a name.
-    #[Route('/sign-out', name: 'core_sign_out', methods: ['GET'])]
+    #[Route('/sign-out', name: 'core_sign_out', methods: ['POST'])]
     public function __invoke(): never
     {
         throw new LogicException('The firewall signs out before this is reached.');

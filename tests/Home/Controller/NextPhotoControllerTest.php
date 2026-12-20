@@ -16,8 +16,6 @@ use Psl\Json;
 use Psl\Type;
 use Speicher210\FunctionalTestBundle\Test\KernelTestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Core\Authorization\AccessDecision;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -80,16 +78,6 @@ final class NextPhotoControllerTest extends KernelTestCase
         self::assertTrue($answer['portrait']);
     }
 
-    public function testSomeoneWhoIsNotSignedInGetsNoPhoto(): void
-    {
-        $photo = new Photo(self::ID, Source::OnThisDay, taken: '2019-12-19', portrait: false);
-
-        self::assertSame(
-            204,
-            $this->controller([$photo], place: null, language: 'en', signedIn: false)()->getStatusCode(),
-        );
-    }
-
     public function testWithoutAPhotoItAnswersThatThereIsNone(): void
     {
         self::assertSame(204, $this->controller([], place: null, language: 'en')()->getStatusCode());
@@ -98,12 +86,8 @@ final class NextPhotoControllerTest extends KernelTestCase
     /**
      * @param list<Photo> $today
      */
-    private function controller(
-        array $today,
-        ?string $place,
-        string $language,
-        bool $signedIn = true,
-    ): NextPhotoController {
+    private function controller(array $today, ?string $place, string $language): NextPhotoController
+    {
         $locale = $this->getContainerService(LocaleSwitcher::class);
         $locale->setLocale($language);
 
@@ -152,20 +136,6 @@ final class NextPhotoControllerTest extends KernelTestCase
             $this->getContainerService(UrlGeneratorInterface::class),
             $this->getContainerService(TranslatorInterface::class),
             $locale,
-            new readonly class($signedIn) implements AuthorizationCheckerInterface {
-                public function __construct(
-                    private bool $signedIn,
-                ) {}
-
-                #[Override]
-                public function isGranted(
-                    mixed $attribute,
-                    mixed $subject = null,
-                    ?AccessDecision $accessDecision = null,
-                ): bool {
-                    return $this->signedIn;
-                }
-            },
         );
     }
 }

@@ -47,4 +47,12 @@ abstract class SignInTestCase extends WebTestCase
             ->getToken()
             ?->getUserIdentifier();
     }
+
+    // As the button in the frame does it: a form with the token the page carries.
+    protected function signOut(KernelBrowser $client): void
+    {
+        $token = $client->request('GET', '/')->filter('.frame-rail form input[name="_csrf_token"]')->attr('value');
+
+        $client->request('POST', '/sign-out', ['_csrf_token' => $token]);
+    }
 }

@@ -17,7 +17,6 @@ use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -29,7 +28,6 @@ final readonly class NextPhotoController
         private UrlGeneratorInterface $urls,
         private TranslatorInterface $translator,
         private LocaleSwitcher $locale,
-        private AuthorizationCheckerInterface $signedIn,
     ) {}
 
     // No content when there is no photo for today or the library can not be reached: Home then keeps its own picture.
@@ -38,8 +36,7 @@ final readonly class NextPhotoController
     #[Route('/home/photo/next', name: 'home_photo_next', methods: ['GET'])]
     public function __invoke(#[MapQueryParameter] ?string $not = null): JsonResponse
     {
-        // The photos are the family's: without a sign-in there is none, as when the library has none.
-        $photo = $this->signedIn->isGranted('ROLE_MEMBER') ? $this->photos->pick($not) : null;
+        $photo = $this->photos->pick($not);
 
         if ($photo === null) {
             return new JsonResponse(status: 204, headers: ['Cache-Control' => 'no-store']);

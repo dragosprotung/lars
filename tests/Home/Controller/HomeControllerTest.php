@@ -76,7 +76,8 @@ final class HomeControllerTest extends WebTestCase
         $page = $client->request('GET', '/');
 
         self::assertSame('O Oana', $page->filter('.frame-rail .frame-person')->text());
-        self::assertSame('/sign-out', $page->filter('.frame-rail .frame-account a')->attr('href'));
+        self::assertSame('/sign-out', $page->filter('.frame-rail .frame-account form')->attr('action'));
+        self::assertSame('Sign out', $page->filter('.frame-rail .frame-account button')->text());
         self::assertSame('tile-keys photo', $page->filter('.home')->attr('data-controller'));
         self::assertSame('/home/photo/next', $page->filter('.home')->attr('data-photo-url-value'));
     }

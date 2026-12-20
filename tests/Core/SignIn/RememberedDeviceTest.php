@@ -79,7 +79,7 @@ final class RememberedDeviceTest extends RememberedDeviceTestCase
         $client = $this->getClient();
         [$id] = Str\split($this->signInAndGetTheDeviceCookie($client)->getValue(), delimiter: '.');
 
-        $client->request('GET', '/sign-out');
+        $this->signOut($client);
 
         self::assertNull($this->deviceOrNull($id));
         self::assertNull($client->getCookieJar()->get(DeviceCookie::NAME));

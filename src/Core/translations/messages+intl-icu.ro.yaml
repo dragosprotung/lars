@@ -5,6 +5,7 @@ core:
         sign_in: Autentificare
         sign_out: Deconectare
     sign_in:
+        needed: Această parte din Lares cere să te autentifici.
         not_set_up: Autentificarea nu este configurată aici.
         unknown: "NAS-ul te cunoaște ca {account}, dar Lares nu. Roagă un administrator să te adauge."
         failed: Autentificarea nu a reușit.

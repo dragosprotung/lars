@@ -1,0 +1,11 @@
+{% extends '@Core/frame.html.twig' %}
+
+{% block content %}
+    <div class="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6 py-16">
+        <p class="font-heading text-2xl font-semibold">{{ 'core.sign_in.needed'|trans }}</p>
+        <p class="flex gap-3">
+            <twig:Core:Toolkit:Button as="a" href="{{ path('core_sign_in') }}" data-turbo="false">{{ 'core.frame.sign_in'|trans }}</twig:Core:Toolkit:Button>
+            <twig:Core:Toolkit:Button as="a" href="/" variant="outline">{{ 'core.sign_in.home'|trans }}</twig:Core:Toolkit:Button>
+        </p>
+    </div>
+{% endblock %}

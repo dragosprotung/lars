@@ -82,7 +82,9 @@ backup) is kept in the infrastructure repository, not here.
 
 ## Signing in
 - Sign-in is OpenID Connect against a provider named in `.env` (`OIDC_WELL_KNOWN_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`), done by `drenso/symfony-oidc-bundle`: the code flow with PKCE, state and nonce, the person named by the ID token's `sub`
-- `/sign-in` sends the browser to the provider, `/sign-in/back` is where it returns, `/sign-out` ends the session. Nothing is protected yet
+- `/sign-in` sends the browser to the provider and `/sign-in/back` is where it returns. Signing out is a form with a token, posted to `/sign-out`, so no other site can do it for someone
+- Closed unless opened: every address needs a signed-in person unless `access_control` in `config/packages/security.php` lists it as open. Open are Home's page, its icons and the refresh of its status, `/health`, and the sign-in's own addresses. A module with a screen for everyone adds its addresses there; any other new screen needs no line and is closed
+- Someone not signed in gets a page of Lares on a closed address that says so, with the way in (`SignInFirst`), and is taken back to that address after signing in
 - Only the people Lares knows get in: rows of `core_person` (`Core\Model\Person`), each with a name, a role (admin or member) and the account at the provider, which is empty for someone without a login. An account the provider lets through but Lares does not know is told so on a plain page
 - Until there is a settings screen for people, a person is added by a migration, as the first two were
 - The provider in use never asks for a password again while it knows the browser, stamps `auth_time` with the current time, and has no sign-out address. So Lares can not ask for a fresh sign-in, and does not pretend to: a sensitive change needs an admin on a signed-in device, nothing more
@@ -111,7 +113,7 @@ backup) is kept in the infrastructure repository, not here.
 - Until there is a settings screen, a tile is added or changed by a migration; `migrations/tiles/` holds the icons the first one filled in
 - A photo of the day is laid over Home's own picture after the page has drawn: the family library's "on this day", or landscapes when the day has none. `photo_controller.ts` asks `/home/photo/next` and fades the photo in; the key N and the button show another
 - Today's photos are kept for an hour and a failure for a minute, and only one of today's is served through `/home/photo/<id>`. Without `IMMICH_URL` and `IMMICH_API_KEY`, as in the tests, the library is never asked
-- The photos are the family's: only someone signed in gets one. For everyone else the page does not ask, and the two photo addresses answer as if there were none
+- The photos are the family's: only someone signed in gets one. For everyone else the page does not ask, and the two photo addresses are closed like any address that is not listed as open
 - No photo is not an error: the page keeps its own picture
 - A tile is matched to a check of the monitoring by the check's name, kept on the tile; a tile without one shows no dot. `Model\Board` turns the last results into a state per tile: up, down, or unknown when the monitoring does not answer or does not know the check
 - Home's words and tiles are one Live Component, `Home:Components:Board`, drawn again every 30 seconds. What a script keeps going inside it (the photo's caption, the clock) carries `data-live-ignore`

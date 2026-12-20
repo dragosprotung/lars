@@ -18,19 +18,11 @@ final class PhotoControllerTest extends WebTestCase
     public function testAPhotoThatIsNotOneOfTodaysIsNotFound(): void
     {
         $client = $this->getClient();
+        $client->loginUser(SignedIn::as(new Person(Id::generate(), 'Oana', Role::Admin, 'oana'), 'oana'));
 
         $client->request('GET', '/home/photo/0b0e1c0a-0000-4000-8000-000000000001');
 
         self::assertResponseStatusCode($client->getResponse(), 404);
-    }
-
-    public function testSomeoneNotSignedInIsToldThereIsNoPhoto(): void
-    {
-        $client = $this->getClient();
-
-        $client->request('GET', '/home/photo/next');
-
-        self::assertResponseStatusCode($client->getResponse(), 204);
     }
 
     public function testWithoutALibrarySomeoneSignedInIsToldThereIsNoPhoto(): void

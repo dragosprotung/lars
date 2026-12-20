@@ -5,6 +5,7 @@ core:
         sign_in: Anmelden
         sign_out: Abmelden
     sign_in:
+        needed: Für diesen Teil von Lares musst du dich anmelden.
         not_set_up: Die Anmeldung ist hier nicht eingerichtet.
         unknown: "Das NAS kennt dich als {account}, Lares aber nicht. Bitte einen Admin, dich hinzuzufügen."
         failed: Die Anmeldung hat nicht geklappt.

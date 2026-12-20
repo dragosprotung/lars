@@ -5,6 +5,7 @@ core:
         sign_in: Sign in
         sign_out: Sign out
     sign_in:
+        needed: This part of Lares needs you to sign in.
         not_set_up: Signing in is not set up here.
         unknown: "The NAS knows you as {account}, but Lares does not. Ask an admin to add you."
         failed: Signing in did not work.

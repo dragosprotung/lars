@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Lares\Core\Infrastructure\Security\DeviceAuthenticator;
 use Lares\Core\Infrastructure\Security\ProviderConfiguration;
 use Lares\Core\Infrastructure\Security\SignedInProvider;
+use Lares\Core\Infrastructure\Security\SignInFirst;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 return App::config([
@@ -17,7 +18,6 @@ return App::config([
                 'pattern' => '^/(_profiler|_wdt|build)/',
                 'security' => false,
             ],
-            // Nothing is protected yet: the firewall only knows who has signed in.
             'main' => [
                 'lazy' => true,
                 'provider' => 'signed_in',
@@ -25,19 +25,32 @@ return App::config([
                     'login_path' => '/sign-in',
                     'check_path' => '/sign-in/back',
                     'failure_path' => '/sign-in/failed',
+                    // Back to the screen that was asked for; without one, to the landing.
                     'default_target_path' => '%core.sign_in.landing%',
-                    'always_use_default_target_path' => true,
                     // The ID token always names the person; what the provider's user-info address adds is not relied on.
                     'user_identifier_from_idtoken' => true,
                 ],
                 // A browser that signed in once shows its own token from then on.
                 'custom_authenticators' => [DeviceAuthenticator::class],
-                'entry_point' => 'oidc',
+                'entry_point' => SignInFirst::class,
+                // Signing out is a form with a token, so that no other site can do it for someone.
                 'logout' => [
                     'path' => '/sign-out',
                     'target' => '/',
+                    'enable_csrf' => true,
                 ],
             ],
+        ],
+        // Closed unless opened: an address needs a signed-in person unless it is listed here.
+        // A module with a screen for everyone at home adds its addresses, as Home does; everything else needs no line.
+        'access_control' => [
+            ['path' => '^/health$', 'roles' => 'PUBLIC_ACCESS'],
+            ['path' => '^/sign-(in|out)(/|$)', 'roles' => 'PUBLIC_ACCESS'],
+            // Home: the page, its tiles' icons, and the refresh of its status.
+            ['path' => '^/$', 'roles' => 'PUBLIC_ACCESS'],
+            ['path' => '^/home/icon/', 'roles' => 'PUBLIC_ACCESS'],
+            ['path' => '^/_components/Home:Components:Board(/|$)', 'roles' => 'PUBLIC_ACCESS'],
+            ['path' => '^/', 'roles' => 'ROLE_MEMBER'],
         ],
     ],
     'drenso_oidc' => [
