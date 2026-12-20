@@ -48,7 +48,9 @@ backup) is kept in the infrastructure repository, not here.
   - `Infrastructure/`: everything concrete, mirroring the folders above: Doctrine repositories, the projections' queries, HTTP clients
   - `Controller/`, `Components/`, `templates/`, `translations/`: the screens
 - Interfaces sit at the top of a module and their implementations under `Infrastructure/`, under the same short name (`Projection\Tiles` and `Infrastructure\Projection\Tiles`)
-- Writes go through a command bus, reads ask a projection; there is no query bus. The bus arrives with the first command and is not built yet
+- Writes go through the command bus, reads ask a projection; there is no query bus
+- The bus is `Core\Command\CommandBus`, over Symfony Messenger: a command is done at once and in one database transaction, and what its handler throws comes out as it was thrown
+- A command implements `Core\Command\Command` and is a `final readonly` value with public fields; an id it needs is made before it is sent. Its handler implements `Core\Command\CommandHandler`, which is how the bus finds it, and does its work in `__invoke`
 - A model is mapped in XML, in `config/mapping/orm/<Module>/`, so it carries nothing of Doctrine: the one exception to "whatever can be an attribute is one". A module's tables carry its name: `home_tile`
 - A model's id is a ULID, never an auto-incremented number: its own `final readonly` class `Model\<Name>\Id`, which implements `Core\Model\Identity\UlidIdentity` with the `Ulid` trait
 - The id is made with `Id::generate()` before the model is built and is passed to its constructor. The model keeps it as text and gives it back from `id()`; it is mapped with the `ulid` type and no generator
@@ -86,6 +88,9 @@ backup) is kept in the infrastructure repository, not here.
 - The provider in use never asks for a password again while it knows the browser, stamps `auth_time` with the current time, and has no sign-out address. So Lares can not ask for a fresh sign-in, and does not pretend to: a sensitive change needs an admin on a signed-in device, nothing more
 - The provider's `sub` is the account's name. A person's account is kept in lower case and compared that way, since the provider takes the name in any case
 - Someone signed in is looked up again on every request that asks who they are, so a person who was removed or changed is so at once
+- A browser that signed in at the provider is remembered (`Core\Model\Device`, table `core_device`) and from then on signed in by `DeviceAuthenticator` from the cookie `lares_device`, whenever it has no session. A session lives inside the container and is only a short memory of that; a deploy forgets it and nobody notices
+- The rules of a device are in the model and each has a test: only a hash of its token is kept; the token is replaced each time it is used; the one before counts for a minute more, for a second request that left at the same moment; any other token is a copy and ends the device; a device ends after 90 days unused, after a year at the latest, when its person signs out there, or when its person is no longer of the house
+- `DeviceAuthenticator::supports()` answers true and never null, although the firewall is lazy. A lazy sign-in can happen after the response has left: the database would have the new token and the browser the old one, and the next visit would end the device as a copy
 - Without a provider `/sign-in` says so, and the rest of the app must still run: the firewall builds the sign-in client on every request, so the client gets an address that leads nowhere. `NotSetUpTest` holds that
 - The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat

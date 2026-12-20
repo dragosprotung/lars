@@ -31,4 +31,10 @@ final readonly class People implements PeopleInterface
                     ->getOneOrNullResult(),
             );
     }
+
+    #[Override]
+    public function find(Person\Id $id): ?Person
+    {
+        return $this->entityManager->find(Person::class, $id->asString());
+    }
 }

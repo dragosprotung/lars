@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="core_device" name="Lares\Core\Model\Device">
+        <indexes>
+            <index name="core_device_person" columns="person"/>
+        </indexes>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="person" column="person" type="ulid" nullable="false"/>
+        <field name="name" column="name" type="string" length="80" nullable="false"/>
+        <field name="tokenHash" column="token_hash" type="string" length="64" nullable="false"/>
+        <field name="previousTokenHash" column="previous_token_hash" type="string" length="64" nullable="true"/>
+        <field name="createdAt" column="created_at" type="integer" nullable="false"/>
+        <field name="usedAt" column="used_at" type="integer" nullable="false"/>
+        <field name="renewedAt" column="renewed_at" type="integer" nullable="false"/>
+    </entity>
+</doctrine-mapping>

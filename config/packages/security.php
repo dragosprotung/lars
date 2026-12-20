@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Lares\Core\Infrastructure\Security\DeviceAuthenticator;
 use Lares\Core\Infrastructure\Security\ProviderConfiguration;
 use Lares\Core\Infrastructure\Security\SignedInProvider;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
@@ -29,6 +30,9 @@ return App::config([
                     // The ID token always names the person; what the provider's user-info address adds is not relied on.
                     'user_identifier_from_idtoken' => true,
                 ],
+                // A browser that signed in once shows its own token from then on.
+                'custom_authenticators' => [DeviceAuthenticator::class],
+                'entry_point' => 'oidc',
                 'logout' => [
                     'path' => '/sign-out',
                     'target' => '/',

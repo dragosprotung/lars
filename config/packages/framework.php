@@ -25,6 +25,13 @@ return App::config([
             'cookie_httponly' => true,
             'cookie_samesite' => 'lax',
         ],
+        // Every write is a command, done at once and in one database transaction.
+        'messenger' => [
+            'default_bus' => 'command.bus',
+            'buses' => [
+                'command.bus' => ['middleware' => ['doctrine_transaction']],
+            ],
+        ],
         'default_locale' => 'en',
         'enabled_locales' => ['en', 'ro', 'de'],
         // Until a person can choose, the language is the browser's.
