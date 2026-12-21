@@ -18,7 +18,10 @@
             <twig:ux:icon name="lucide:x" class="hidden lg:block" />
         </a>
         <span class="task-head-title">{{ 'tasks.task.title'|trans }}</span>
-        <button class="task-close ml-auto" type="button" aria-label="{{ 'tasks.menu.more'|trans }}" aria-haspopup="dialog" data-action="tasks#menu">
+        <a class="task-edit ml-auto" href="{{ path('tasks_edit', {id: task}) }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">
+            <twig:ux:icon name="lucide:pencil" />{{ 'tasks.editor.edit'|trans }}
+        </a>
+        <button class="task-close" type="button" aria-label="{{ 'tasks.menu.more'|trans }}" aria-haspopup="dialog" data-action="tasks#menu">
             <twig:ux:icon name="lucide:ellipsis" />
         </button>
     </header>

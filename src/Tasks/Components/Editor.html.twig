@@ -1,0 +1,106 @@
+{# Set here, since inside another component's tag `this` is that component. #}
+{% set isNew = this.isNew %}
+{% set hasADate = this.hasADate %}
+{% set nextDates = this.nextDates %}
+{% set repeat = form.repeat %}
+{% set kind = repeat.kind.vars.value %}
+{% set back = isNew ? path('tasks') : path('tasks_task', {id: task}) %}
+
+<article {{ attributes.defaults({class: 'task tasks-editor'}) }}>
+    <header class="task-head">
+        <a class="task-close" href="{{ back }}" aria-label="{{ 'tasks.add.cancel'|trans }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">
+            <twig:ux:icon name="lucide:arrow-left" class="lg:hidden" />
+            <twig:ux:icon name="lucide:x" class="hidden lg:block" />
+        </a>
+        <span class="task-head-title">{{ (isNew ? 'tasks.editor.new' : 'tasks.editor.edit')|trans }}</span>
+    </header>
+
+    {{ form_start(form, {attr: {class: 'contents'}}) }}
+        <div class="task-body">
+            <h1 class="task-title hidden lg:block">{{ (isNew ? 'tasks.editor.new' : 'tasks.editor.edit')|trans }}</h1>
+
+            <twig:Core:Toolkit:Field:Group>
+                {{ form_row(form.title) }}
+
+                {% if hasADate %}
+                    {{ form_row(form.day) }}
+                    {{ form_row(form.time, {attr: {class: 'w-28'}}) }}
+                {% endif %}
+
+                <div class="tasks-editor-repeat">
+                    {{ form_row(repeat.kind) }}
+
+                    {% if kind == 'every' %}
+                        <div class="tasks-editor-pair">
+                            {{ form_row(repeat.count, {attr: {class: 'w-24'}}) }}
+                            {{ form_row(repeat.unit) }}
+                        </div>
+                        {{ form_row(repeat.fromCompletion) }}
+                    {% elseif kind == 'weekdays' %}
+                        {{ form_row(repeat.weekdays) }}
+                    {% elseif kind == 'nth' %}
+                        <div class="tasks-editor-pair">
+                            {{ form_row(repeat.nth) }}
+                            {{ form_row(repeat.weekday) }}
+                        </div>
+                    {% elseif kind == 'day' %}
+                        {{ form_row(repeat.dayOfMonth, {attr: {class: 'w-24'}}) }}
+                    {% elseif kind == 'yearly' %}
+                        <div class="tasks-editor-pair">
+                            {{ form_row(repeat.dayOfYear, {attr: {class: 'w-24'}}) }}
+                            {{ form_row(repeat.month) }}
+                        </div>
+                    {% endif %}
+
+                    {# What is not drawn keeps its value: the form holds every field, whichever kind is chosen. #}
+                    {% for field in repeat %}
+                        {% do field.setRendered() %}
+                    {% endfor %}
+
+                    {% if nextDates is not empty %}
+                        <p class="tasks-editor-next">{{ 'tasks.editor.then'|trans({dates: nextDates|join(', ')}) }}</p>
+                    {% endif %}
+                </div>
+
+                {{ form_row(form.people) }}
+                {% if form.people.vars.value|length > 1 %}
+                    {{ form_row(form.sharing) }}
+                {% endif %}
+
+                <div class="flex flex-col gap-2">
+                    {{ form_row(form.tags) }}
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                        <button class="tasks-editor-link" type="button" data-action="frame#sheet" data-frame-sheet-param="tasks-new-tag">
+                            <twig:ux:icon name="lucide:plus" />{{ 'tasks.tags.new'|trans }}
+                        </button>
+                        <a class="tasks-editor-link" href="{{ path('tasks_tags') }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">
+                            {{ 'tasks.tags.manage'|trans }}
+                        </a>
+                    </div>
+                </div>
+
+                {{ form_row(form.priority) }}
+                {{ form_row(form.takesDays, {attr: {class: 'w-24'}}) }}
+                {{ form_row(form.notes) }}
+            </twig:Core:Toolkit:Field:Group>
+
+            {% for field in form %}
+                {% if field.vars.name != '_token' %}
+                    {% do field.setRendered() %}
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <footer class="task-actions">
+            <button class="task-done" type="submit" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+                <twig:ux:icon name="lucide:check" />{{ (isNew ? 'tasks.add.save' : 'tasks.menu.step_save')|trans }}
+            </button>
+            <a class="task-start" href="{{ back }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">{{ 'tasks.add.cancel'|trans }}</a>
+        </footer>
+    {{ form_end(form) }}
+
+    <twig:Core:Components:Sheet id="tasks-new-tag" label="{{ 'tasks.tags.new'|trans }}">
+        <h2 class="tasks-menu-title">{{ 'tasks.tags.new'|trans }}</h2>
+        <twig:Tasks:Components:TagForm key="new-tag" />
+    </twig:Core:Components:Sheet>
+</article>

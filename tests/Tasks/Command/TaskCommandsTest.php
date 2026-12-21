@@ -83,6 +83,8 @@ final class TaskCommandsTest extends CommandTestCase
                     [$this->claude],
                     takesDays: 2,
                 ),
+                Day::fromString('2026-12-12'),
+                null,
                 $this->oana,
             ),
         );

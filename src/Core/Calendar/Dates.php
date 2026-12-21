@@ -65,6 +65,12 @@ final readonly class Dates
         return DateTime::fromTimestamp($moment, House::TIMEZONE)->format('dd.MM.y HH:mm', locale: $this->locale());
     }
 
+    // "January".
+    public function monthName(int $month): string
+    {
+        return $this->written(Day::of(2024, $month, 1), 'LLLL');
+    }
+
     // "January 2027".
     public function month(int $year, int $month): string
     {

@@ -50,7 +50,7 @@ final class TaskDoneTest extends ScreenTestCase
         $view = self::viewIn($answer);
 
         self::assertSame(['Done. Back on Mon 28.12.'], Shown::said($answer));
-        self::assertSame('Monday 28.12.2026', Shown::facts($view)['Due']);
+        self::assertSame('Monday 28.12.2026', Panel::facts($view)['Due']);
         self::assertSame('Done', $view->filter('.task-done')->text());
         self::assertCount(0, $view->filter('.task-state'));
     }
@@ -129,7 +129,7 @@ final class TaskDoneTest extends ScreenTestCase
         self::assertSame(['Ticked. Still open for Oana.'], Shown::said($answer));
         self::assertSame('Your part is done', $mine->filter('.task-done')->text());
         self::assertSame('true', $mine->filter('.task-done')->attr('aria-pressed'));
-        self::assertStringContainsString('Dragos has', Shown::facts($mine)['People']);
+        self::assertStringContainsString('Dragos has', Panel::facts($mine)['People']);
 
         $back = self::viewIn($this->press($client, $mine, 'takeBack'));
 
@@ -177,6 +177,6 @@ final class TaskDoneTest extends ScreenTestCase
 
     private static function viewIn(Response $answer): Crawler
     {
-        return Shown::view(new Crawler((string) $answer->getContent()));
+        return Panel::view(new Crawler((string) $answer->getContent()));
     }
 }

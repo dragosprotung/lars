@@ -23,7 +23,7 @@ final readonly class OverviewController
     #[Route('/tasks', name: 'tasks', methods: ['GET'])]
     public function __invoke(Request $request): Response
     {
-        return new Response($this->twig->render(self::template($request), ['task' => null]));
+        return new Response($this->twig->render(self::template($request), ['showing' => '', 'task' => null]));
     }
 
     // The whole page, or only the frame's part of it when it is the frame that asks: the list is on the page already.

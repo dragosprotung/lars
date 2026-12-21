@@ -162,12 +162,12 @@ final class TaskMenuTest extends ScreenTestCase
 
     private function menu(KernelBrowser $client, Task\Id $task): Crawler
     {
-        return Shown::menu($client->request('GET', '/tasks/' . $task->asString()));
+        return Panel::menu($client->request('GET', '/tasks/' . $task->asString()));
     }
 
     private static function menuIn(\Symfony\Component\HttpFoundation\Response $answer): Crawler
     {
-        return Shown::menu(new Crawler((string) $answer->getContent()));
+        return Panel::menu(new Crawler((string) $answer->getContent()));
     }
 
     /**

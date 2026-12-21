@@ -1,7 +1,16 @@
-{# The place a task opens in: beside the list on a wide screen, over it on a narrow one. Empty when none is open. #}
+{#
+    The place a task opens in: beside the list on a wide screen, over it on a narrow one. Empty when nothing is open.
+    `showing` says what is in it: a task, the editor for it or for a new one, or the tags.
+#}
 <turbo-frame id="tasks-task" class="tasks-frame" data-tasks-target="frame">
-    {%- if task is not null -%}
+    {%- if showing == 'task' -%}
         <twig:Tasks:Components:TaskView :task="task" />
         <twig:Tasks:Components:TaskMenu :task="task" />
+    {%- elseif showing == 'edit' -%}
+        <twig:Tasks:Components:Editor :task="task" />
+    {%- elseif showing == 'new' -%}
+        <twig:Tasks:Components:Editor :carried="carried" />
+    {%- elseif showing == 'tags' -%}
+        <twig:Tasks:Components:TagList />
     {%- endif -%}
 </turbo-frame>

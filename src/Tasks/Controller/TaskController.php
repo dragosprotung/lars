@@ -33,6 +33,9 @@ final readonly class TaskController
             throw new NotFoundHttpException();
         }
 
-        return new Response($this->twig->render(OverviewController::template($request), ['task' => $id]));
+        return new Response($this->twig->render(OverviewController::template($request), [
+            'showing' => 'task',
+            'task' => $id,
+        ]));
     }
 }

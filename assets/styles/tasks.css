@@ -306,6 +306,42 @@
     @apply block text-xs text-muted-foreground;
   }
 
+  .task-edit {
+    @apply inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium hover:bg-accent;
+  }
+  .task-edit svg {
+    @apply size-4;
+  }
+
+  /* The editor and the tags' screen, in the place a task opens in. */
+  .tasks-editor-repeat {
+    @apply flex flex-col gap-3;
+  }
+  .tasks-editor-pair {
+    @apply flex items-end gap-3;
+  }
+  .tasks-editor-pair > * {
+    @apply w-auto;
+  }
+  .tasks-editor-next {
+    @apply font-mono text-xs text-muted-foreground tabular-nums;
+  }
+  .tasks-editor-link {
+    @apply inline-flex items-center gap-1 font-medium text-muted-foreground underline-offset-3 hover:text-foreground hover:underline;
+  }
+  .tasks-editor-link svg {
+    @apply size-4;
+  }
+  .tasks-tags-list {
+    @apply flex flex-col;
+  }
+  .tasks-tags-list > li {
+    @apply py-4;
+  }
+  .tasks-tags-list > li + li {
+    @apply border-t border-border;
+  }
+
   .task-step-edit {
     @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent;
   }

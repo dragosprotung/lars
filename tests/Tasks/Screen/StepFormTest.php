@@ -140,10 +140,10 @@ final class StepFormTest extends ScreenTestCase
 
     private function form(KernelBrowser $client, Task\Id $task, ?Step\Id $step = null): Crawler
     {
-        $menu = Shown::menu($client->request('GET', '/tasks/' . $task->asString()));
+        $menu = Panel::menu($client->request('GET', '/tasks/' . $task->asString()));
         $shown = $this->press($client, $menu, '', ['showing' => 'step', 'step' => $step?->asString() ?? '']);
 
-        return Shown::form(new Crawler((string) $shown->getContent()), 'StepForm');
+        return Panel::form(new Crawler((string) $shown->getContent()), 'StepForm');
     }
 
     /**

@@ -1,0 +1,26 @@
+{% set tags = this.tags %}
+
+<article {{ attributes.defaults({class: 'task tasks-tags'}) }}>
+    <header class="task-head">
+        <a class="task-close" href="{{ path('tasks') }}" aria-label="{{ 'tasks.task.close'|trans }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">
+            <twig:ux:icon name="lucide:arrow-left" class="lg:hidden" />
+            <twig:ux:icon name="lucide:x" class="hidden lg:block" />
+        </a>
+        <span class="task-head-title">{{ 'tasks.tags.title'|trans }}</span>
+    </header>
+
+    <div class="task-body">
+        <h1 class="task-title hidden lg:block">{{ 'tasks.tags.title'|trans }}</h1>
+        <p class="text-sm text-muted-foreground">{{ 'tasks.tags.intro'|trans }}</p>
+
+        <ul class="tasks-tags-list">
+            {% for tag in tags %}
+                <li><twig:Tasks:Components:TagForm :tag="tag.id.asString" key="{{ tag.id.asString }}" /></li>
+            {% endfor %}
+            <li>
+                <h2 class="task-eyebrow">{{ 'tasks.tags.new'|trans }}</h2>
+                <twig:Tasks:Components:TagForm key="new-tag" />
+            </li>
+        </ul>
+    </div>
+</article>

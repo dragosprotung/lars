@@ -6,12 +6,12 @@
     <div class="tasks" data-controller="tasks" data-action="visibilitychange@document->tasks#seen keydown@window->tasks#key turbo:frame-load->tasks#mark tasks:open->tasks#open tasks:shut->tasks#shut">
         <twig:Tasks:Components:Overview data-tasks-target="list" />
         {{ include('@Tasks/task.html.twig') }}
-    </div>
 
-    <twig:Core:Components:Sheet id="tasks-add" label="{{ 'tasks.add.open'|trans }}">
-        <h2 class="font-heading text-lg font-semibold">{{ 'tasks.add.open'|trans }}</h2>
-        <twig:Tasks:Components:QuickAdd />
-    </twig:Core:Components:Sheet>
+        <twig:Core:Components:Sheet id="tasks-add" label="{{ 'tasks.add.open'|trans }}">
+            <h2 class="font-heading text-lg font-semibold">{{ 'tasks.add.open'|trans }}</h2>
+            <twig:Tasks:Components:QuickAdd />
+        </twig:Core:Components:Sheet>
+    </div>
 {% endblock %}
 
 {% block foot %}

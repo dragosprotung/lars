@@ -57,6 +57,12 @@ abstract class CommandTestCase extends KernelTestCase
         $this->getContainerService(EntityManagerInterface::class)->clear();
     }
 
+    // After a command that was refused: what Doctrine still holds is the half-changed task, not the one in the database.
+    protected function clearWhatIsHeld(): void
+    {
+        $this->getContainerService(EntityManagerInterface::class)->clear();
+    }
+
     protected function task(Task\Id $id): Task
     {
         return $this->getContainerService(Tasks::class)->get($id);

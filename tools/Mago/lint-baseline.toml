@@ -13,9 +13,21 @@ message = "Literal passwords or sensitive data should not be stored in code."
 count = 2
 
 [[issues]]
+file = "src/Core/Calendar/Dates.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
 file = "src/Core/Model/Calendar/Day.php"
 code = "too-many-methods"
 message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Components/Editor.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
 count = 1
 
 [[issues]]
@@ -74,6 +86,24 @@ count = 1
 
 [[issues]]
 file = "src/Tasks/Components/TaskView/History.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Form/RepeatDraft.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Form/RepeatDraft.php"
+code = "halstead"
+message = "Method has a high halstead difficulty"
+count = 1
+
+[[issues]]
+file = "src/Tasks/Form/TaskDraft.php"
 code = "cyclomatic-complexity"
 message = "Class has high complexity."
 count = 1

@@ -50,7 +50,7 @@ final class TaskViewTest extends ScreenTestCase
         self::assertResponseStatusCode($client->getResponse(), 200);
         self::assertSame('Water the plants', $page->filter('turbo-frame#tasks-task .task-title')->text());
         self::assertSame('Everyone', Shown::list($page)->filter('.tasks-whose-one[aria-pressed="true"]')->text());
-        self::assertSame($plants->asString(), Shown::view($page)->attr('data-task'));
+        self::assertSame($plants->asString(), Panel::view($page)->attr('data-task'));
         self::assertSame('tasks-task', $page->filter('.task-close')->attr('data-turbo-frame'));
 
         $client->request('GET', '/tasks/01940000-0000-7000-8000-00000000abcd');
@@ -113,7 +113,7 @@ final class TaskViewTest extends ScreenTestCase
                 'Priority' => 'Medium',
                 'Length' => 'Takes 3 days · start by Yesterday',
             ],
-            Shown::facts($view),
+            Panel::facts($view),
         );
         self::assertCount(0, $view->filter('.task-state'));
         self::assertSame('Done', $view->filter('.task-done')->text());
@@ -132,7 +132,7 @@ final class TaskViewTest extends ScreenTestCase
         $this->send(new DelegateTask($handed, $this->who('Oana'), $this->who('Dragos')));
 
         self::assertSame('Overdue', $this->view($client, $late)->filter('.task-state')->text());
-        self::assertSame('Friday 18.12.2026', Shown::facts($this->view($client, $late))['Due']);
+        self::assertSame('Friday 18.12.2026', Panel::facts($this->view($client, $late))['Due']);
         self::assertCount(1, $this->view($client, $late)->filter('.task-fact[data-late]'));
 
         $inProgress = $this->view($client, $started);
@@ -149,7 +149,7 @@ final class TaskViewTest extends ScreenTestCase
                 ->each(static fn(Crawler $line): string => $line->text()),
         );
 
-        $facts = Shown::facts($this->view($client, $handed));
+        $facts = Panel::facts($this->view($client, $handed));
         self::assertSame('No date', $facts['Due']);
         self::assertSame('O Oana Handed to Oana this time', $facts['People']);
     }
@@ -189,7 +189,7 @@ final class TaskViewTest extends ScreenTestCase
         self::assertSame('Tomorrow', $view->filter('.task-step .tasks-mark')->text());
         self::assertSame('rose', $view->filter('.task-step .avatar')->attr('data-colour'));
 
-        $ticked = Shown::view(new Crawler((string) $this->press($client, $view, 'step', with: [
+        $ticked = Panel::view(new Crawler((string) $this->press($client, $view, 'step', with: [
             'step' => $hers->asString(),
         ])->getContent()));
 
@@ -244,7 +244,7 @@ final class TaskViewTest extends ScreenTestCase
             ),
         );
 
-        $history = Shown::view(new Crawler((string) $this->press($client, $view, '', [
+        $history = Panel::view(new Crawler((string) $this->press($client, $view, '', [
             'tab' => 'history',
         ])->getContent()));
         $lines = $history->filter('.task-history > li')->each(static fn(Crawler $line): string => $line->text());

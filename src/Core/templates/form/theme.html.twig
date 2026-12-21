@@ -152,3 +152,27 @@
 {%- block person_label -%}
     {{- block('people_label') -}}
 {%- endblock person_label -%}
+
+{# Any other choice that is laid out to be pressed: one of them, or any number. A choice that carries a colour shows it as a dot. #}
+{%- block choice_widget_expanded -%}
+    <div class="pick" role="{{ multiple ? 'group' : 'radiogroup' }}" aria-labelledby="{{ id }}_label">
+        {%- for child in form -%}
+            <label class="pick-one pl-3">
+                <input class="sr-only" type="{{ multiple ? 'checkbox' : 'radio' }}" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}" value="{{ child.vars.value }}"{% if child.vars.checked %} checked{% endif %}>
+                {%- if child.vars.attr['data-colour'] is defined -%}
+                    <i class="pick-dot" data-colour="{{ child.vars.attr['data-colour'] }}" aria-hidden="true"></i>
+                {%- endif -%}
+                <span>{{ choice_translation_domain is same as(false) ? child.vars.label : child.vars.label|trans }}</span>
+            </label>
+            {%- do child.setRendered() -%}
+        {%- endfor -%}
+    </div>
+{%- endblock choice_widget_expanded -%}
+
+{%- block choice_label -%}
+    {%- if expanded -%}
+        {{- block('people_label') -}}
+    {%- else -%}
+        {{- block('form_label') -}}
+    {%- endif -%}
+{%- endblock choice_label -%}

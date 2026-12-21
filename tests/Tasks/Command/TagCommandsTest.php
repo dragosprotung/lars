@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Tasks\Command;
 
+use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Colour;
 use Lares\Tasks\Command\AddTag\AddTag;
 use Lares\Tasks\Command\AddTag\AddTagHandler;
@@ -78,7 +79,15 @@ final class TagCommandsTest extends CommandTestCase
     private function tagged(Tag\Id ...$tags): Task\Id
     {
         $id = $this->add();
-        $this->send(new EditTask($id, new Definition('Tagged', tags: Vec\values($tags)), $this->dragos));
+        $this->send(
+            new EditTask(
+                $id,
+                new Definition('Tagged', tags: Vec\values($tags)),
+                Day::fromString('2026-12-12'),
+                null,
+                $this->dragos,
+            ),
+        );
 
         return $id;
     }

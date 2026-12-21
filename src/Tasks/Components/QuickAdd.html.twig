@@ -5,6 +5,9 @@
             {{ form_row(form.day) }}
             {{ form_row(form.people) }}
             <div class="flex justify-end gap-2">
+                <twig:Core:Toolkit:Button class="mr-auto" type="button" variant="outline" data-action="tasks#more">
+                    {{ 'tasks.add.more'|trans }}
+                </twig:Core:Toolkit:Button>
                 <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">
                     {{ 'tasks.add.cancel'|trans }}
                 </twig:Core:Toolkit:Button>

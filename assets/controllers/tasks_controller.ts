@@ -4,6 +4,9 @@ import { getComponent } from "@symfony/ux-live-component";
 
 const TYPING = "input, textarea, select, [contenteditable]";
 
+// What a form holds under a name, when that is text and not a file.
+const text = (held: FormDataEntryValue | null): string => (typeof held === "string" ? held : "");
+
 /*
  * The page of Tasks: the list and the place a task opens in beside it.
  * It has the list drawn again when someone comes back to the page, marks the row of the task that is open,
@@ -70,6 +73,29 @@ export default class extends Controller<HTMLElement> {
     if (!menu.open) {
       menu.showModal();
     }
+  }
+
+  // "More" in the short form: the editor opens with what the form holds, which is carried in the address.
+  more(event: Event): void {
+    const form = event.target instanceof Element ? event.target.closest("form") : null;
+
+    if (form === null) {
+      return;
+    }
+
+    const held = new FormData(form);
+    const carried = new URLSearchParams(window.location.search);
+    carried.set("title", text(held.get("quick_task[title]")));
+    carried.set("day", text(held.get("quick_task[day]")));
+    carried.delete("people[]");
+
+    for (const person of held.getAll("quick_task[people][]")) {
+      carried.append("people[]", text(person));
+    }
+
+    form.closest("dialog")?.close();
+    form.reset();
+    visit(`/tasks/new?${carried.toString()}`, { action: "advance", frame: "tasks-task" });
   }
 
   // The menu has done what was pressed in its list. It says so from outside its own sheet, so the sheet is closed here.

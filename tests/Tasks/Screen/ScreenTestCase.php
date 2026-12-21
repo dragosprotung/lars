@@ -116,7 +116,7 @@ abstract class ScreenTestCase extends SettingsTestCase
 
     protected function view(KernelBrowser $client, Task\Id $task): Crawler
     {
-        return Shown::view($client->request('GET', '/tasks/' . $task->asString()));
+        return Panel::view($client->request('GET', '/tasks/' . $task->asString()));
     }
 
     protected function overview(KernelBrowser $client, string $query = ''): Crawler

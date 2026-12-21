@@ -35,10 +35,12 @@ tasks:
         steps: "{done}/{all}"
         ticked: "{done} din {all} gata"
     priority:
+        none: Niciuna
         low: Mică
         medium: Medie
         high: Mare
     add:
+        more: Mai mult
         open: Adaugă o sarcină
         title: Ce e de făcut?
         day: Când
@@ -47,6 +49,10 @@ tasks:
         cancel: Renunță
         save: Adaugă
     said:
+        saved: Salvat.
+        tag_added: Etichetă adăugată.
+        tag_changed: Etichetă schimbată.
+        tag_removed: Etichetă eliminată.
         waiting: Pusă în așteptare.
         not_waiting: Nu mai așteaptă.
         skipped: "Sărită. Revine {day}"
@@ -183,3 +189,58 @@ tasks:
         step_day_help: Fără una, pasul urmează data sarcinii.
         repeating_needs_a_date: O sarcină care se repetă are nevoie de o dată.
         time_needs_a_date: O oră are nevoie de o zi.
+        repeat: Se repetă
+        repeat_kind:
+            none: Nu se repetă
+            every: La câteva zile, săptămâni, luni sau ani
+            weekdays: În zile ale săptămânii
+            nth: Într-o zi a săptămânii din lună
+            day: Într-o zi a lunii
+            yearly: În fiecare an la o dată
+        every: La fiecare
+        unit:
+            days: zile
+            weeks: săptămâni
+            months: luni
+            years: ani
+        counted_from: Socotit din
+        counted:
+            due: Ziua termenului
+            done: Ziua în care a fost făcută
+        on_weekdays: În
+        on_the: În
+        nth:
+            first: prima
+            second: a doua
+            third: a treia
+            fourth: a patra
+            last: ultima
+        day_of_month: Ziua lunii
+        day_of_month_help: 31 înseamnă ultima zi a fiecărei luni.
+        yearly_on: Pe
+        sharing: Cu mai mulți oameni
+        shared:
+            any: Gata când unul dintre ei a făcut-o
+            all: Gata când fiecare dintre ei a făcut-o
+        takes_days: Durează zile
+        takes_days_help: O sarcină care durează apare la „azi” cu atâtea zile înainte de termen.
+        notes_help: "Markdown: **aldin**, liste cu -, linkuri."
+        repeat_incomplete:
+            every: Spune la fiecare câte.
+            weekdays: Alege cel puțin o zi a săptămânii.
+            nth: Alege ziua săptămânii.
+            day: O zi a lunii este între 1 și 31.
+            yearly: Niciun an nu are o asemenea dată.
+    editor:
+        new: Sarcină nouă
+        edit: Editează
+        then: "Apoi: {dates}"
+    tags:
+        new: Etichetă nouă
+        manage: Administrează etichetele
+        title: Etichete
+        intro: Etichetele sunt aceleași pentru toți. O etichetă eliminată dispare de pe toate sarcinile care o au.
+        name: Nume
+        colour: Culoare
+        add: Adaugă eticheta
+        taken: Există deja o etichetă cu acest nume.

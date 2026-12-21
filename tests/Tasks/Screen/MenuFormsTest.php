@@ -200,9 +200,9 @@ final class MenuFormsTest extends ScreenTestCase
     // The menu is asked to show one of its parts, and the form in it is what comes back.
     private function part(KernelBrowser $client, Task\Id $task, string $part, string $form): Crawler
     {
-        $menu = Shown::menu($client->request('GET', '/tasks/' . $task->asString()));
+        $menu = Panel::menu($client->request('GET', '/tasks/' . $task->asString()));
         $shown = new Crawler((string) $this->press($client, $menu, '', ['showing' => $part])->getContent());
 
-        return Shown::form($shown, $form);
+        return Panel::form($shown, $form);
     }
 }

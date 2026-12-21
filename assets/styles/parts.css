@@ -76,6 +76,10 @@
   .pick-one:has(:focus-visible) {
     @apply ring-3 ring-ring/50;
   }
+  .pick-dot {
+    @apply size-2 rounded-full;
+    background: var(--c);
+  }
   .pick-swatch {
     @apply size-9 justify-center p-0;
   }

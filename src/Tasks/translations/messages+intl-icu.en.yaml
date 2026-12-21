@@ -35,10 +35,12 @@ tasks:
         steps: "{done}/{all}"
         ticked: "{done} of {all} done"
     priority:
+        none: None
         low: Low
         medium: Medium
         high: High
     add:
+        more: More
         open: Add a task
         title: What is to do?
         day: When
@@ -47,6 +49,10 @@ tasks:
         cancel: Cancel
         save: Add
     said:
+        saved: Saved.
+        tag_added: Tag added.
+        tag_changed: Tag changed.
+        tag_removed: Tag removed.
         waiting: Set to waiting.
         not_waiting: No longer waiting.
         skipped: "Skipped. Back on {day}"
@@ -183,3 +189,58 @@ tasks:
         step_day_help: Without one the step follows the date of the task.
         repeating_needs_a_date: A task that repeats needs a date.
         time_needs_a_date: A time needs a day.
+        repeat: Repeats
+        repeat_kind:
+            none: Does not repeat
+            every: Every few days, weeks, months or years
+            weekdays: On weekdays
+            nth: On a weekday of the month
+            day: On a day of the month
+            yearly: Every year on a date
+        every: Every
+        unit:
+            days: days
+            weeks: weeks
+            months: months
+            years: years
+        counted_from: Counted from
+        counted:
+            due: The day it was due
+            done: The day it was done
+        on_weekdays: "On"
+        on_the: On the
+        nth:
+            first: first
+            second: second
+            third: third
+            fourth: fourth
+            last: last
+        day_of_month: Day of the month
+        day_of_month_help: 31 is the last day of every month.
+        yearly_on: "On"
+        sharing: With several people
+        shared:
+            any: Done when one of them has done it
+            all: Done when each of them has done it
+        takes_days: Takes days
+        takes_days_help: A task that takes long is listed under today that many days before its date.
+        notes_help: "Markdown: **bold**, lists with -, links."
+        repeat_incomplete:
+            every: Say every how many.
+            weekdays: Choose at least one weekday.
+            nth: Choose which weekday.
+            day: A day of the month is between 1 and 31.
+            yearly: No year has such a date.
+    editor:
+        new: New task
+        edit: Edit
+        then: "Then: {dates}"
+    tags:
+        new: New tag
+        manage: Manage tags
+        title: Tags
+        intro: Tags are the same for everyone. A tag that is removed goes from every task that has it.
+        name: Name
+        colour: Colour
+        add: Add the tag
+        taken: There is a tag of that name already.

@@ -35,10 +35,12 @@ tasks:
         steps: "{done}/{all}"
         ticked: "{done} von {all} erledigt"
     priority:
+        none: Keine
         low: Niedrig
         medium: Mittel
         high: Hoch
     add:
+        more: Mehr
         open: Aufgabe hinzufügen
         title: Was ist zu tun?
         day: Wann
@@ -47,6 +49,10 @@ tasks:
         cancel: Abbrechen
         save: Hinzufügen
     said:
+        saved: Gespeichert.
+        tag_added: Etikett hinzugefügt.
+        tag_changed: Etikett geändert.
+        tag_removed: Etikett entfernt.
         waiting: Auf Warten gesetzt.
         not_waiting: Wartet nicht mehr.
         skipped: "Übersprungen. Wieder am {day}"
@@ -183,3 +189,58 @@ tasks:
         step_day_help: Ohne einen folgt der Schritt dem Datum der Aufgabe.
         repeating_needs_a_date: Eine Aufgabe, die sich wiederholt, braucht ein Datum.
         time_needs_a_date: Eine Uhrzeit braucht einen Tag.
+        repeat: Wiederholt sich
+        repeat_kind:
+            none: Wiederholt sich nicht
+            every: Alle paar Tage, Wochen, Monate oder Jahre
+            weekdays: An Wochentagen
+            nth: An einem Wochentag im Monat
+            day: An einem Tag im Monat
+            yearly: Jedes Jahr an einem Datum
+        every: Alle
+        unit:
+            days: Tage
+            weeks: Wochen
+            months: Monate
+            years: Jahre
+        counted_from: Gezählt ab
+        counted:
+            due: Dem Tag, an dem sie fällig war
+            done: Dem Tag, an dem sie erledigt wurde
+        on_weekdays: Am
+        on_the: Am
+        nth:
+            first: ersten
+            second: zweiten
+            third: dritten
+            fourth: vierten
+            last: letzten
+        day_of_month: Tag im Monat
+        day_of_month_help: 31 ist der letzte Tag jedes Monats.
+        yearly_on: Am
+        sharing: Bei mehreren Personen
+        shared:
+            any: Erledigt, wenn es eine der Personen gemacht hat
+            all: Erledigt, wenn es jede der Personen gemacht hat
+        takes_days: Dauert Tage
+        takes_days_help: Eine Aufgabe, die länger dauert, steht so viele Tage vor ihrem Datum unter „Heute“.
+        notes_help: "Markdown: **fett**, Listen mit -, Links."
+        repeat_incomplete:
+            every: Sag, alle wie viele.
+            weekdays: Wähle mindestens einen Wochentag.
+            nth: Wähle den Wochentag.
+            day: Ein Tag im Monat liegt zwischen 1 und 31.
+            yearly: Kein Jahr hat so ein Datum.
+    editor:
+        new: Neue Aufgabe
+        edit: Bearbeiten
+        then: "Danach: {dates}"
+    tags:
+        new: Neues Etikett
+        manage: Etiketten verwalten
+        title: Etiketten
+        intro: Etiketten sind für alle gleich. Ein entferntes Etikett verschwindet von jeder Aufgabe, die es hat.
+        name: Name
+        colour: Farbe
+        add: Etikett hinzufügen
+        taken: Ein Etikett mit diesem Namen gibt es schon.

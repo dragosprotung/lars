@@ -1,0 +1,24 @@
+{# Set here, since inside another component's tag `this` is that component. #}
+{% set isNew = this.isNew %}
+
+<div {{ attributes }}>
+    {{ form_start(form) }}
+        <twig:Core:Toolkit:Field:Group>
+            {{ form_row(form.name) }}
+            {{ form_row(form.colour) }}
+            <div class="flex flex-wrap justify-end gap-2">
+                {% if isNew %}
+                    <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">{{ 'tasks.add.cancel'|trans }}</twig:Core:Toolkit:Button>
+                {% else %}
+                    <twig:Core:Toolkit:Button class="mr-auto" type="button" variant="ghost" data-action="live#action" data-live-action-param="remove">
+                        <twig:ux:icon name="lucide:trash-2" />
+                        {{ 'tasks.menu.step_remove'|trans }}
+                    </twig:Core:Toolkit:Button>
+                {% endif %}
+                <twig:Core:Toolkit:Button type="submit" variant="{{ isNew ? 'default' : 'outline' }}" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+                    {{ (isNew ? 'tasks.tags.add' : 'tasks.menu.step_save')|trans }}
+                </twig:Core:Toolkit:Button>
+            </div>
+        </twig:Core:Toolkit:Field:Group>
+    {{ form_end(form) }}
+</div>
