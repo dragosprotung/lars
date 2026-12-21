@@ -92,6 +92,7 @@ abstract class SettingsTestCase extends SignInTestCase
     /**
      * Does what the page's script does when a button of a live component is pressed:
      * sends the component as the page holds it, the fields that were changed, and the action.
+     * Without an action the component is only drawn again, as after a field of its own has changed.
      *
      * @param array<string, mixed> $changed
      * @param array<string, string> $with What the button itself says: which row, which person.
@@ -105,7 +106,7 @@ abstract class SettingsTestCase extends SignInTestCase
     ): Response {
         $client->request(
             'POST',
-            (string) $component->attr('data-live-url-value') . '/' . $action,
+            (string) $component->attr('data-live-url-value') . ($action === '' ? '' : '/' . $action),
             ['data' => Json\encode([
                 'props' => Json\decode((string) $component->attr('data-live-props-value')),
                 'updated' => (object) $changed,

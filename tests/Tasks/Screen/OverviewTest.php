@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lares\Tests\Tasks\Screen;
 
 use Lares\Core\Components\Avatar;
+use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Colour;
 use Lares\Tasks\Command\AddStep\AddStep;
 use Lares\Tasks\Command\AddTag\AddTag;
@@ -106,7 +107,7 @@ final class OverviewTest extends ScreenTestCase
                 people: $this->people('Dragos', 'Oana'),
                 sharing: Sharing::All,
                 tags: [$kitchen],
-                repeat: new Every(3, Unit::Months, self::day('2026-12-23')),
+                repeat: new Every(3, Unit::Months, Day::fromString('2026-12-23')),
             ),
             '2026-12-23 18:00',
         );
@@ -138,7 +139,7 @@ final class OverviewTest extends ScreenTestCase
         $client = $this->asDragos();
         $inspection = $this->add('Car inspection', '2027-01-18');
         $this->send(
-            new AddStep($inspection, Step\Id::generate(), 'Book the appointment', null, self::day(self::TODAY)),
+            new AddStep($inspection, Step\Id::generate(), 'Book the appointment', null, Day::fromString(self::TODAY)),
         );
 
         $list = $this->overview($client);
@@ -154,7 +155,7 @@ final class OverviewTest extends ScreenTestCase
             new Definition(
                 'Water the plants',
                 people: $this->people('Dragos'),
-                repeat: new Every(1, Unit::Weeks, self::day(self::TODAY)),
+                repeat: new Every(1, Unit::Weeks, Day::fromString(self::TODAY)),
             ),
         );
         $this->send(new CompleteTask($plants, $this->who('Dragos'), $this->who('Dragos')));

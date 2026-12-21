@@ -75,6 +75,12 @@ final readonly class Wording
         return Vec\filter_nulls(Vec\map($ids, static fn(Tag\Id $tag): ?Tag => $tags[$tag->asString()] ?? null));
     }
 
+    // What the link to a task is called in a message.
+    public function open(): string
+    {
+        return $this->translator->trans('tasks.said.open');
+    }
+
     // "January 2027" for a month, "2028" for a year.
     public function part(Part $part): string
     {

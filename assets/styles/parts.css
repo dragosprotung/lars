@@ -237,6 +237,17 @@
     transform 0.2s,
     display 0.2s allow-discrete;
 }
+.message {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+.message a {
+  flex: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .message[hidden] {
   display: none;
   opacity: 0;

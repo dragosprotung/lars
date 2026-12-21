@@ -79,7 +79,7 @@ backup) is kept in the infrastructure repository, not here.
 - The helpers are `speicher210/functional-test-bundle`'s: its `KernelTestCase` and `WebTestCase` as base classes, `getContainerService()` for a service, its attributes for fixtures once a test needs data of its own
 - Every test runs in a transaction that is rolled back (`dama/doctrine-test-bundle`), on a database the migrations built, so a test sees what a fresh install has
 - The tests run without debug, which is why `just test` clears their cache first
-- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed and what the button says (`SettingsTestCase::press()`). The library's own test helper builds a component outside any request, where a form has no session for its token
+- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed and what the button says (`SettingsTestCase::press()`; without an action it is only drawn again). The library's own test helper builds a component outside any request, where a form has no session for its token
 - A screen of Tasks is tried as Dragos on a set day (`ScreenTestCase`), and what it shows is read from its markup by `Shown`
 - A test signs in by the real clock and sets the time afterwards: the provider's tokens are checked against the real one
 
@@ -145,6 +145,16 @@ backup) is kept in the infrastructure repository, not here.
 - The words under a row's title are written by `Overview\Wording`, one small method per mark
 - The overview draws itself again once a minute, when someone comes back to the page, and when another part of the page says `tasks:changed`
 - "+" (N on a computer) opens the quick form in a sheet (`Tasks:Components:QuickAdd`): a title, a day and people, starting as today and as whoever writes. It sends its fields with the form and not one by one
+- `/tasks/<id>` is one task (`Tasks:Components:TaskView`). Opened by itself it is the overview with the task beside it; asked for by the overview's Turbo Frame (`tasks-task`), it is the task alone, and `/tasks` asked for by the frame is the empty frame that closes it (`OverviewController::template()`)
+- A row's title is the link to its task and reaches over the whole row. It carries whose tasks are listed, so the list is the same when that address is opened afresh; the link that closes a task takes the same from the address (`tasks_controller.ts`, which also marks the open task's row and knows the keys)
+- An id in an address is asked for as `Requirement::UID_RFC4122`: our ids are not UUIDs of a known version, which `Requirement::UUID` insists on, and the route would then fail to be written in development only
+- From 64rem the task is fixed at the right and the list makes room for it; narrower, it lies over the page and slides in. It scrolls as a whole, its head and its two buttons staying in place as glass
+- The view always shows the task's latest round: after a repeating task is done, the round that followed
+- Done there follows the same rule as a box in the list. With steps still open it asks first, and once every step is ticked the view says so; nothing completes a task by itself
+- What is pressed is taken back by pressing it again: a step's box, Start, and one's own part of a round that each has to do
+- The view's words come from three classes in `Components/TaskView/`: `Facts`, `Repeats` (the rule in words: "On the second Saturday of the month") and `History` (the log in words, newest first)
+- Notes are Markdown, drawn by `markdown_to_html` with the rules in `config/packages/twig.php`: HTML typed into a note is shown as text, and a link leads only where a web address can
+- The list and the open task tell each other of a change with `tasks:changed`, each naming the other, so neither draws itself twice
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## The frame
@@ -154,7 +164,7 @@ backup) is kept in the infrastructure repository, not here.
 - Where you are is the one orange thing in it
 - An entry is listed for someone signed in only, unless it says it is open (`Entry::$open`), as Home's does: an open entry needs an open screen
 - On the phone a module's own actions sit in a bar at the bottom: a `nav` of the class `frame-foot` in the frame's `foot` block, with up to three places and the middle one, orange, for its main action. `--frame-foot` is its height and zero without one
-- The frame holds the one message (`.message`): anything on the page says what just happened by sending `message:show` with a text, and a Live Component does so with `dispatchBrowserEvent`. It goes by itself after a few seconds
+- The frame holds the one message (`.message`): anything on the page says what just happened by sending `message:show` with a text, and a Live Component does so with `dispatchBrowserEvent`. It may carry one link (`href`, `label`, and the Turbo Frame it opens in). It goes by itself after a few seconds
 - A sheet (`Core:Components:Sheet`) is what comes up to ask for something: a dialog, from the bottom on the phone and a small window on a computer. Any button in the frame opens it with `frame#sheet` and its id; from inside, `sheet:close` closes it and `sheet:done` also puts its form back
 - At the foot of the rail and of the phone's menu is the person's corner (`Core:Components:Account`): the way in for someone not signed in, the name and the way out for someone who is. Without a provider it shows nothing
 - An address that does not exist, a refusal and a failure are Lares's own pages, inside the frame and in the reader's language: one template, `src/Core/templates/error/Exception/error.html.twig`, which Symfony finds because that folder is also registered under Twig's own name. In development an error still shows Symfony's page with the trace; `/_error/404`, `/_error/403` and `/_error/500` show ours there

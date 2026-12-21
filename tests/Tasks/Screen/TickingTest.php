@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Tasks\Screen;
 
+use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Command\AddStep\AddStep;
 use Lares\Tasks\Command\CompleteTask\CompleteTask;
 use Lares\Tasks\Components\Overview;
@@ -40,7 +41,7 @@ final class TickingTest extends ScreenTestCase
     {
         $client = $this->asDragos();
         $bin = $this->addAs(
-            new Definition('Take out the bin', repeat: new Every(1, Unit::Weeks, self::day(self::TODAY))),
+            new Definition('Take out the bin', repeat: new Every(1, Unit::Weeks, Day::fromString(self::TODAY))),
         );
 
         $answer = $this->press($client, $this->overview($client), 'tick', with: ['task' => $bin->asString()]);
@@ -143,9 +144,9 @@ final class TickingTest extends ScreenTestCase
         $inspection = $this->add('Car inspection', '2027-01-18');
         [$book, $papers] = [Step\Id::generate(), Step\Id::generate()];
         $this->send(
-            new AddStep($inspection, $book, 'Book the appointment', $this->who('Oana'), self::day(self::TODAY)),
+            new AddStep($inspection, $book, 'Book the appointment', $this->who('Oana'), Day::fromString(self::TODAY)),
         );
-        $this->send(new AddStep($inspection, $papers, 'Find the papers', null, self::day('2026-12-22')));
+        $this->send(new AddStep($inspection, $papers, 'Find the papers', null, Day::fromString('2026-12-22')));
 
         $list = $this->overview($client, '?whose=everyone');
         $first = $this->press($client, $list, 'tick', with: [

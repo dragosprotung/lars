@@ -9,6 +9,7 @@ use Lares\Core\Model\Calendar\ClockTime;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Model\Round;
 use Lares\Tasks\Model\Round\State;
+use Lares\Tasks\Model\Task;
 use Lares\Tasks\Projection\Rounds as RoundsInterface;
 use Override;
 use Psl\Type;
@@ -55,5 +56,11 @@ final readonly class Rounds implements RoundsInterface
                     ->setParameter('until', $day->plusDays(1)->at($midnight)->getSeconds())
                     ->getResult(),
             );
+    }
+
+    #[Override]
+    public function latestOf(Task\Id $task): ?Round
+    {
+        return $this->entityManager->find(Task::class, $task->asString())?->round();
     }
 }

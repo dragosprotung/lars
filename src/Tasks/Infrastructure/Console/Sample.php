@@ -114,6 +114,9 @@ final readonly class Sample
         $phones = $this->add(
             new Definition(
                 'Free up space on the phones',
+                notes: "The photos are safe once the backup shows a **green tick**.\n\n"
+                . "- Clear the camera roll, the chat media and the downloads\n"
+                . '- Check that at least 20 GB are free',
                 people: $this->people('Dragos', 'Oana'),
                 sharing: Sharing::All,
                 tags: $this->tags('Tech', 'Kids'),

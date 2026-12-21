@@ -47,6 +47,7 @@ tasks:
         cancel: Cancel
         save: Add
     said:
+        open: Open
         added: Added.
         done: Done.
         done_back: "Done. Back on {day}"
@@ -54,3 +55,77 @@ tasks:
         step_done: Step done.
         steps_all_done: Step done. That was the last one.
         refused: "That did not work: the task has changed in the meantime."
+    task:
+        title: Task
+        close: Close
+        no_date: No date
+        tab:
+            task: Task
+            history: History
+        fact:
+            due: Due
+            repeats: Repeats
+            people: People
+            tags: Tags
+            priority: Priority
+            length: Length
+        handed: "Handed to {name} this time"
+        shared_any: Done when one of them has done it
+        shared_all: Done when each of them has done it
+        has_ticked: "{name} has"
+        takes: "{days, plural, one {Takes a day} other {Takes # days}}"
+        takes_start: "{days, plural, one {Takes a day} other {Takes # days}} · start by {day}"
+        notes: Notes
+        steps: Steps
+        steps_count: "{done} of {all}"
+        step_tick: "Done: {title}"
+        step_untick: "Not done after all: {title}"
+        step_done: "{for, select, another {Done by {person}, ticked by {who} · {when}} other {Ticked by {who} · {when}}}"
+        done: Done
+        start: Start
+        started: Started
+        part_done: Your part is done
+        steps_all_done: All steps are done.
+        steps_open: "{count, plural, one {One step is still open.} other {# steps are still open.}}"
+        anyway: Complete anyway
+        leave: Leave it
+        state:
+            in_progress: "In progress since {since}"
+            waiting: Waiting
+            overdue: Overdue
+            done: "Done · {when}"
+            skipped: "Skipped · {when}"
+            closed: "Closed · {when}"
+    repeat:
+        every:
+            days: "{count, plural, one {Every day} other {Every # days}}"
+            weeks: "{count, plural, one {Every week} other {Every # weeks}}"
+            months: "{count, plural, one {Every month} other {Every # months}}"
+            years: "{count, plural, one {Every year} other {Every # years}}"
+        from_completion: "{rule}, counted from the day it was done"
+        weekdays: "Every {days}"
+        nth: "{nth, select, first {On the first {weekday} of the month} second {On the second {weekday} of the month} third {On the third {weekday} of the month} fourth {On the fourth {weekday} of the month} other {On the last {weekday} of the month}}"
+        day_of_month: "On the {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} of the month"
+        last_day: On the last day of the month
+        yearly: "Every year on {date}"
+    history:
+        someone: Someone
+        no_date: no date
+        check_again: "Check again: {day}"
+        done_on: "Done on {day}"
+        added: "{who} added the task."
+        cloned: "{who} made it as a copy of another task."
+        edited: "{who} changed the task."
+        rescheduled: "{who} moved it from {from} to {to}."
+        started: "{who} started it."
+        waiting: "{who} set it to waiting."
+        put-back: "{who} put it back to open."
+        delegated: "{handed, select, back {{who} gave it back to its people.} other {{who} handed it to {to}.}}"
+        ticked: "{for, select, another {{who} ticked the part of {person}.} other {{who} did their part.}}"
+        tick-taken-back: "{for, select, another {{who} took back the tick of {person}.} other {{who} took back their tick.}}"
+        done: "{for, select, another {{who} ticked it for {person}.} other {{who} did it.}}"
+        skipped: "{who} skipped it."
+        closed: "{who} closed it."
+        reopened: "{who} opened it again."
+        step-done: "{for, select, another {{who} ticked the step “{step}” for {person}.} other {{who} did the step “{step}”.}}"
+        step-taken-back: "{who} took back the step “{step}”."

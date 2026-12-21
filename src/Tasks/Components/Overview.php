@@ -12,6 +12,7 @@ use Lares\Core\Model\Person;
 use Lares\Core\Projection\People;
 use Lares\Tasks\Components\Overview\Ticking;
 use Lares\Tasks\Components\Overview\Wording;
+use Lares\Tasks\Controller\OverviewController;
 use Lares\Tasks\Model;
 use Lares\Tasks\Model\Overview\Part;
 use Lares\Tasks\Model\Overview\Row;
@@ -21,6 +22,7 @@ use Lares\Tasks\Projection\Rounds;
 use Psl\Iter;
 use Psl\Vec;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
@@ -67,6 +69,7 @@ final class Overview
         private readonly Security $security,
         private readonly Wording $wording,
         private readonly Ticking $ticking,
+        private readonly UrlGeneratorInterface $urls,
     ) {}
 
     public function overview(): Model\Overview
@@ -132,6 +135,12 @@ final class Overview
         return $me === null || $row->round->needsEveryone() ? $people : [...$people, $me];
     }
 
+    // Where a row's task opens.
+    public function link(Row $row): string
+    {
+        return $this->address($row->round);
+    }
+
     public function isUnfolded(Part $part): bool
     {
         return Iter\contains($this->unfolded, $part->key());
@@ -176,7 +185,7 @@ final class Overview
         $this->asking = $said === null ? $task : '';
 
         if ($said !== null) {
-            $this->say($said);
+            $this->say($said, $round);
         }
     }
 
@@ -191,9 +200,36 @@ final class Overview
     #[LiveListener('tasks:changed')]
     public function changed(): void {}
 
-    private function say(string $text): void
+    /**
+     * Says what became of a press, and has the task that is open beside the list drawn again.
+     *
+     * @param null|Round $of The round that was pressed: the message then leads to its task, which may have left the list.
+     */
+    private function say(string $text, ?Round $of = null): void
     {
-        $this->dispatchBrowserEvent('message:show', ['text' => $text]);
+        $this->dispatchBrowserEvent('message:show', [
+            'text' => $text,
+            ...(
+                $of === null
+                    ? []
+                    : [
+                        'href' => $this->address($of),
+                        'label' => $this->wording->open(),
+                        'frame' => OverviewController::FRAME,
+                    ]
+            ),
+        ]);
+        $this->emit('tasks:changed', componentName: 'Tasks:Components:TaskView');
+    }
+
+    // The address of a round's task. It carries whose tasks are listed, so the list is the same when it is opened afresh.
+    private function address(Round $round): string
+    {
+        return $this->urls->generate('tasks_task', [
+            'id' => $round->task()->id()->asString(),
+            'whose' => $this->whose === '' ? null : $this->whose,
+            'done' => $this->done ? '1' : null,
+        ]);
     }
 
     private function listed(): Whose

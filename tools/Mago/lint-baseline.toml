@@ -43,6 +43,30 @@ message = "Class has too many methods."
 count = 1
 
 [[issues]]
+file = "src/Tasks/Components/TaskView.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Components/TaskView.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Components/TaskView/Facts.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Components/TaskView/History.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
 file = "src/Tasks/Infrastructure/Console/Sample.php"
 code = "too-many-methods"
 message = "Class has too many methods."

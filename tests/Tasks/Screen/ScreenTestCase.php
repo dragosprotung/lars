@@ -41,11 +41,6 @@ abstract class ScreenTestCase extends SettingsTestCase
         return $client;
     }
 
-    protected static function day(string $day): Day
-    {
-        return Day::fromString($day);
-    }
-
     protected function who(string $name): Person\Id
     {
         foreach ($this->getContainerService(People::class)->all() as $person) {
@@ -117,6 +112,11 @@ abstract class ScreenTestCase extends SettingsTestCase
                 static fn(Round $round): bool => $round->task()->definition()->title === $title,
             )[0] ?? null
         );
+    }
+
+    protected function view(KernelBrowser $client, Task\Id $task): Crawler
+    {
+        return Shown::view($client->request('GET', '/tasks/' . $task->asString()));
     }
 
     protected function overview(KernelBrowser $client, string $query = ''): Crawler

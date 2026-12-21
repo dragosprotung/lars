@@ -8,7 +8,10 @@ use Lares\Core\Model\Calendar\ClockTime;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\House;
 use Psl\DateTime\DateTime;
+use Psl\DateTime\Timestamp;
+use Psl\DateTime\Weekday;
 use Psl\Locale\Locale;
+use Psl\Str;
 use Symfony\Component\Translation\LocaleSwitcher;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -35,6 +38,31 @@ final readonly class Dates
             -1 => $this->translator->trans('core.day.yesterday'),
             default => $this->short($day, $today),
         };
+    }
+
+    // "Sunday 20.12.2026".
+    public function long(Day $day): string
+    {
+        return $this->written($day, 'EEEE dd.MM.y');
+    }
+
+    // "24.12.": a day of every year.
+    public function yearly(int $month, int $day): string
+    {
+        return Str\format('%02d.%02d.', $day, $month);
+    }
+
+    // "Saturday".
+    public function weekday(Weekday $weekday): string
+    {
+        // The first of January 2024 was a Monday.
+        return $this->written(Day::of(2024, 1, $weekday->value), 'EEEE');
+    }
+
+    // "21.12.2026 18:04", on the house's clocks.
+    public function moment(Timestamp $moment): string
+    {
+        return DateTime::fromTimestamp($moment, House::TIMEZONE)->format('dd.MM.y HH:mm', locale: $this->locale());
     }
 
     // "January 2027".

@@ -1,11 +1,6 @@
 {% set overview = this.overview %}
 
-<div {{ attributes.defaults({
-    class: 'tasks-list',
-    'data-controller': 'tasks',
-    'data-action': 'visibilitychange@document->tasks#seen keydown@window->tasks#key',
-    'data-poll': 'delay(60000)|$render',
-}) }}>
+<div {{ attributes.defaults({class: 'tasks-list', 'data-poll': 'delay(60000)|$render'}) }}>
     <header class="tasks-toolbar">
         <div class="flex items-center justify-between gap-3">
             <h1 class="tasks-title">{{ 'tasks.title'|trans }}</h1>
@@ -48,7 +43,7 @@
             {% if group.parts is empty %}
                 <ul class="tasks-rows">
                     {% for row in group.rows %}
-                        <twig:Tasks:Components:Row :row="row" :marks="this.words.marks(row)" :tags="this.words.tags(row)" :faces="this.faces(row)" :askable="this.askable(row)" />
+                        <twig:Tasks:Components:Row :row="row" :marks="this.words.marks(row)" :tags="this.words.tags(row)" :faces="this.faces(row)" :askable="this.askable(row)" :link="this.link(row)" />
                     {% endfor %}
                 </ul>
             {% else %}
@@ -63,7 +58,7 @@
                             {% if this.isUnfolded(part) %}
                                 <ul class="tasks-rows tasks-rows-inner">
                                     {% for row in part.rows %}
-                                        <twig:Tasks:Components:Row :row="row" :marks="this.words.marks(row)" :tags="this.words.tags(row)" :faces="this.faces(row)" :askable="this.askable(row)" />
+                                        <twig:Tasks:Components:Row :row="row" :marks="this.words.marks(row)" :tags="this.words.tags(row)" :faces="this.faces(row)" :askable="this.askable(row)" :link="this.link(row)" />
                                     {% endfor %}
                                 </ul>
                             {% endif %}

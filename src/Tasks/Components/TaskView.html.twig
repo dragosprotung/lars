@@ -1,0 +1,198 @@
+{% set round = this.round %}
+{% set whole = round.task %}
+{% set definition = whole.definition %}
+{% set facts = this.facts %}
+{% set household = this.household %}
+{% set state = facts.state(round) %}
+{% set repeat = facts.repeat(round) %}
+{% set sharing = facts.sharing(round, household) %}
+{% set takes = facts.takes(round) %}
+{% set tags = this.tagsOf(round) %}
+{% set people = household.known(round.people) %}
+
+<article {{ attributes.defaults({class: 'task', 'data-task': task, 'data-poll': 'delay(60000)|$render'}) }}>
+    <header class="task-head">
+        {# The list keeps whose tasks it shows: the script hands this link the address's own question mark and what follows. #}
+        <a class="task-close" href="{{ path('tasks') }}" aria-label="{{ 'tasks.task.close'|trans }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">
+            <twig:ux:icon name="lucide:arrow-left" class="lg:hidden" />
+            <twig:ux:icon name="lucide:x" class="hidden lg:block" />
+        </a>
+        <span class="task-head-title">{{ 'tasks.task.title'|trans }}</span>
+    </header>
+
+    <div class="task-body">
+        {% if state is not null %}
+            <div class="flex flex-col gap-1">
+                <p class="task-state" data-kind="{{ state.kind }}"><twig:ux:icon :name="state.icon" />{{ state.text }}</p>
+                {% if state.kind == 'waiting' %}
+                    {% for line in facts.waiting(round) %}
+                        <p class="text-sm text-muted-foreground">{{ line }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <h1 class="task-title">{{ definition.title }}</h1>
+
+        <div class="task-tabs" role="tablist">
+            <button class="task-tab" type="button" role="tab" aria-selected="{{ tab == 'history' ? 'false' : 'true' }}" data-action="live#update" data-model="tab" data-value="task">{{ 'tasks.task.tab.task'|trans }}</button>
+            <button class="task-tab" type="button" role="tab" aria-selected="{{ tab == 'history' ? 'true' : 'false' }}" data-action="live#update" data-model="tab" data-value="history">{{ 'tasks.task.tab.history'|trans }}</button>
+        </div>
+
+        {% if tab == 'history' %}
+            <ol class="task-history">
+                {% for line in this.lines %}
+                    <li>
+                        <p>{{ line.text }}</p>
+                        {% for more in line.more %}
+                            <p class="task-history-more">{{ more }}</p>
+                        {% endfor %}
+                        <p class="task-history-when">{{ line.when }}</p>
+                    </li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <dl class="task-facts">
+                <div class="task-fact"{% if state is not null and state.kind == 'late' %} data-late{% endif %}>
+                    <twig:ux:icon name="lucide:calendar" />
+                    <dt>{{ 'tasks.task.fact.due'|trans }}</dt>
+                    <dd>{{ facts.due(round) }}</dd>
+                </div>
+                {% if repeat is not null %}
+                    <div class="task-fact">
+                        <twig:ux:icon name="lucide:repeat" />
+                        <dt>{{ 'tasks.task.fact.repeats'|trans }}</dt>
+                        <dd>{{ repeat }}</dd>
+                    </div>
+                {% endif %}
+                <div class="task-fact">
+                    <twig:ux:icon name="lucide:users" />
+                    <dt>{{ 'tasks.task.fact.people'|trans }}</dt>
+                    <dd>
+                        {% for person in people %}
+                            <span class="task-person"><twig:Core:Components:Avatar :name="person.name" :colour="person.colour" aria-hidden="true" />{{ person.name }}</span>
+                        {% else %}
+                            {{ 'tasks.row.anyone'|trans }}
+                        {% endfor %}
+                        {% if sharing is not null %}
+                            <span class="task-fact-note">{{ sharing }}</span>
+                        {% endif %}
+                    </dd>
+                </div>
+                {% if tags is not empty %}
+                    <div class="task-fact">
+                        <twig:ux:icon name="lucide:tag" />
+                        <dt>{{ 'tasks.task.fact.tags'|trans }}</dt>
+                        <dd>
+                            {% for tag in tags %}
+                                <span class="tasks-mark" data-kind="tag"><i class="tasks-tag-dot" data-colour="{{ tag.colour.value }}"></i>{{ tag.name }}</span>
+                            {% endfor %}
+                        </dd>
+                    </div>
+                {% endif %}
+                {% if definition.priority.value != 'none' %}
+                    <div class="task-fact">
+                        <twig:ux:icon name="lucide:flag" />
+                        <dt>{{ 'tasks.task.fact.priority'|trans }}</dt>
+                        <dd>{{ ('tasks.priority.' ~ definition.priority.value)|trans }}</dd>
+                    </div>
+                {% endif %}
+                {% if takes is not null %}
+                    <div class="task-fact">
+                        <twig:ux:icon name="lucide:timer" />
+                        <dt>{{ 'tasks.task.fact.length'|trans }}</dt>
+                        <dd>{{ takes }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+
+            {% if definition.notes != '' %}
+                <section>
+                    <h2 class="task-eyebrow">{{ 'tasks.task.notes'|trans }}</h2>
+                    <div class="task-notes">{{ definition.notes|markdown_to_html }}</div>
+                </section>
+            {% endif %}
+
+            {% if round.steps is not empty %}
+                <section>
+                    <h2 class="task-eyebrow">
+                        {{ 'tasks.task.steps'|trans }}
+                        <span class="tasks-count">{{ 'tasks.task.steps_count'|trans({done: round.steps|length - this.openSteps(round), all: round.steps|length}) }}</span>
+                    </h2>
+                    <ul class="task-steps">
+                        {% for step in round.steps %}
+                            {% set note = facts.stepDone(step, household) %}
+                            {% set day = facts.stepDay(step) %}
+                            {% set person = step.person is null ? null : household.person(step.person.asString) %}
+                            <li class="task-step"{% if step.isDone %} data-done{% endif %}>
+                                <button
+                                    class="tasks-check"
+                                    type="button"
+                                    aria-pressed="{{ step.isDone ? 'true' : 'false' }}"
+                                    aria-label="{{ (step.isDone ? 'tasks.task.step_untick' : 'tasks.task.step_tick')|trans({title: step.title}) }}"
+                                    data-action="live#action"
+                                    data-live-action-param="step"
+                                    data-live-step-param="{{ step.id.asString }}"
+                                    data-loading="action(step)|addAttribute(disabled)"
+                                    {% if step.isDone %}data-done{% endif %}
+                                    {% if round.isEnded %}disabled{% endif %}
+                                >{% if step.isDone %}<twig:ux:icon name="lucide:check" />{% endif %}</button>
+                                <span class="min-w-0 flex-1">
+                                    <span class="task-step-title">{{ step.title }}</span>
+                                    {% if note is not null %}
+                                        <span class="task-step-by">{{ note }}</span>
+                                    {% endif %}
+                                </span>
+                                {% if day is not null and not step.isDone %}
+                                    <span class="tasks-mark"><twig:ux:icon name="lucide:calendar" />{{ day }}</span>
+                                {% endif %}
+                                {% if person is not null %}
+                                    <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" />
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    {% if not round.isEnded %}
+        <footer class="task-actions">
+            {% if unsure %}
+                <p class="task-question">{{ 'tasks.task.steps_open'|trans({count: this.openSteps(round)}) }}</p>
+                <button class="task-done" type="button" data-action="live#action" data-live-action-param="done" data-loading="action(done)|addAttribute(disabled)">
+                    <twig:ux:icon name="lucide:check" />{{ 'tasks.task.anyway'|trans }}
+                </button>
+                <button class="task-start" type="button" data-action="live#action" data-live-action-param="leave">{{ 'tasks.task.leave'|trans }}</button>
+            {% elseif asking %}
+                <p class="task-question">{{ 'tasks.row.who'|trans }}</p>
+                <div class="pick flex-1">
+                    {% for person in this.askable(round) %}
+                        <button class="pick-one" type="button" data-action="live#action" data-live-action-param="done" data-live-who-param="{{ person.id.asString }}">
+                            <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" aria-hidden="true" />
+                            {{ person.name }}
+                        </button>
+                    {% endfor %}
+                </div>
+                <button class="task-start" type="button" data-action="live#action" data-live-action-param="leave">{{ 'tasks.task.leave'|trans }}</button>
+            {% else %}
+                {% if round.stepsAllDone %}
+                    <p class="task-question">{{ 'tasks.task.steps_all_done'|trans }}</p>
+                {% endif %}
+                {% if this.hasDoneTheirPart(round) %}
+                    <button class="task-done" type="button" aria-pressed="true" data-action="live#action" data-live-action-param="takeBack" data-loading="action(takeBack)|addAttribute(disabled)">
+                        <twig:ux:icon name="lucide:check" />{{ 'tasks.task.part_done'|trans }}
+                    </button>
+                {% else %}
+                    <button class="task-done" type="button" data-action="live#action" data-live-action-param="done" data-loading="action(done)|addAttribute(disabled)">
+                        <twig:ux:icon name="lucide:check" />{{ 'tasks.task.done'|trans }}
+                    </button>
+                {% endif %}
+                <button class="task-start" type="button" aria-pressed="{{ round.state.value == 'in-progress' ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="start" data-loading="action(start)|addAttribute(disabled)">
+                    <twig:ux:icon name="lucide:play" />{{ (round.state.value == 'in-progress' ? 'tasks.task.started' : 'tasks.task.start')|trans }}
+                </button>
+            {% endif %}
+        </footer>
+    {% endif %}
+</article>

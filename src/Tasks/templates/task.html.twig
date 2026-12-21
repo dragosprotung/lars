@@ -1,0 +1,6 @@
+{# The place a task opens in: beside the list on a wide screen, over it on a narrow one. Empty when none is open. #}
+<turbo-frame id="tasks-task" class="tasks-frame" data-tasks-target="frame">
+    {%- if task is not null -%}
+        <twig:Tasks:Components:TaskView :task="task" />
+    {%- endif -%}
+</turbo-frame>

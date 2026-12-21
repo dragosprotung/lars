@@ -47,6 +47,7 @@ tasks:
         cancel: Renunță
         save: Adaugă
     said:
+        open: Deschide
         added: Adăugată.
         done: Gata.
         done_back: "Gata. Revine {day}"
@@ -54,3 +55,77 @@ tasks:
         step_done: Pas făcut.
         steps_all_done: Pas făcut. Acesta a fost ultimul.
         refused: "Nu a mers: sarcina s-a schimbat între timp."
+    task:
+        title: Sarcină
+        close: Închide
+        no_date: Fără dată
+        tab:
+            task: Sarcină
+            history: Istoric
+        fact:
+            due: Termen
+            repeats: Se repetă
+            people: Cine
+            tags: Etichete
+            priority: Prioritate
+            length: Durată
+        handed: "De data aceasta dată lui {name}"
+        shared_any: Gata când unul dintre ei a făcut-o
+        shared_all: Gata când fiecare dintre ei a făcut-o
+        has_ticked: "{name} a făcut"
+        takes: "{days, plural, one {Durează o zi} few {Durează # zile} other {Durează # de zile}}"
+        takes_start: "{days, plural, one {Durează o zi} few {Durează # zile} other {Durează # de zile}} · de început până {day}"
+        notes: Note
+        steps: Pași
+        steps_count: "{done} din {all}"
+        step_tick: "Gata: {title}"
+        step_untick: "Totuși nu e gata: {title}"
+        step_done: "{for, select, another {Făcut de {person}, bifat de {who} · {when}} other {Bifat de {who} · {when}}}"
+        done: Gata
+        start: Începe
+        started: Început
+        part_done: Partea ta e gata
+        steps_all_done: Toți pașii sunt gata.
+        steps_open: "{count, plural, one {Un pas este încă deschis.} few {# pași sunt încă deschiși.} other {# de pași sunt încă deschiși.}}"
+        anyway: Încheie oricum
+        leave: Las-o
+        state:
+            in_progress: "În lucru din {since}"
+            waiting: În așteptare
+            overdue: Întârziată
+            done: "Gata · {when}"
+            skipped: "Sărită · {when}"
+            closed: "Închisă · {when}"
+    repeat:
+        every:
+            days: "{count, plural, one {În fiecare zi} few {La fiecare # zile} other {La fiecare # de zile}}"
+            weeks: "{count, plural, one {În fiecare săptămână} few {La fiecare # săptămâni} other {La fiecare # de săptămâni}}"
+            months: "{count, plural, one {În fiecare lună} few {La fiecare # luni} other {La fiecare # de luni}}"
+            years: "{count, plural, one {În fiecare an} few {La fiecare # ani} other {La fiecare # de ani}}"
+        from_completion: "{rule}, socotit din ziua în care a fost făcută"
+        weekdays: "În fiecare {days}"
+        nth: "{nth, select, first {În prima {weekday} din lună} second {În a doua {weekday} din lună} third {În a treia {weekday} din lună} fourth {În a patra {weekday} din lună} other {În ultima {weekday} din lună}}"
+        day_of_month: "Pe {day} ale lunii"
+        last_day: În ultima zi a lunii
+        yearly: "În fiecare an pe {date}"
+    history:
+        someone: Cineva
+        no_date: fără dată
+        check_again: "Verifică din nou: {day}"
+        done_on: "Făcută pe {day}"
+        added: "{who} a adăugat sarcina."
+        cloned: "{who} a făcut-o ca o copie a altei sarcini."
+        edited: "{who} a schimbat sarcina."
+        rescheduled: "{who} a mutat-o de pe {from} pe {to}."
+        started: "{who} a început-o."
+        waiting: "{who} a pus-o în așteptare."
+        put-back: "{who} a pus-o înapoi ca deschisă."
+        delegated: "{handed, select, back {{who} a dat-o înapoi oamenilor ei.} other {{who} a dat-o lui {to}.}}"
+        ticked: "{for, select, another {{who} a bifat partea lui {person}.} other {{who} și-a făcut partea.}}"
+        tick-taken-back: "{for, select, another {{who} a retras bifa lui {person}.} other {{who} și-a retras bifa.}}"
+        done: "{for, select, another {{who} a bifat-o pentru {person}.} other {{who} a făcut-o.}}"
+        skipped: "{who} a sărit-o."
+        closed: "{who} a închis-o."
+        reopened: "{who} a deschis-o din nou."
+        step-done: "{for, select, another {{who} a bifat pasul „{step}” pentru {person}.} other {{who} a făcut pasul „{step}”.}}"
+        step-taken-back: "{who} a retras pasul „{step}”."

@@ -19,6 +19,26 @@ final readonly class Shown
         return $page->filter('[data-live-name-value="Tasks:Components:Overview"]');
     }
 
+    public static function view(Crawler $page): Crawler
+    {
+        return $page->filter('[data-live-name-value="Tasks:Components:TaskView"]');
+    }
+
+    /**
+     * @return array<string, string> What the task view says under each of its facts' names.
+     */
+    public static function facts(Crawler $view): array
+    {
+        $facts = [];
+
+        foreach ($view->filter('.task-fact') as $fact) {
+            $fact = new Crawler($fact);
+            $facts[$fact->filter('dt')->text()] = $fact->filter('dd')->text();
+        }
+
+        return $facts;
+    }
+
     // What the server sent back for a button of the overview: the list as it is now.
     public static function answered(Response $response): Crawler
     {

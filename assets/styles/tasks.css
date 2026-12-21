@@ -156,4 +156,243 @@
   .tasks-none {
     @apply py-12 text-center text-muted-foreground;
   }
+
+  /* A row's title is the link to its task and reaches over the whole row; the box and the question lie on top of it. */
+  .tasks-row {
+    @apply relative;
+  }
+  .tasks-row-link::after {
+    content: "";
+    @apply absolute inset-0;
+  }
+  .tasks-check,
+  .tasks-ask {
+    @apply relative z-1;
+  }
+  .tasks-row[data-selected] {
+    @apply bg-accent;
+  }
+
+  /*
+   * A task: beside the list on a wide screen, over the page on a narrow one, where it slides in.
+   * It scrolls as a whole, with its head and its two buttons staying in place as glass.
+   */
+  .tasks {
+    --tasks-panel: 0rem;
+  }
+  .tasks-frame {
+    @apply block;
+  }
+  .task {
+    @apply fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background;
+    overscroll-behavior: contain;
+    animation: task-in 0.22s ease-out;
+  }
+  .task-head {
+    @apply glass sticky top-0 z-2 flex items-center gap-1 border-b px-2 py-2;
+  }
+  .task-head-title {
+    @apply font-heading text-lg font-semibold lg:hidden;
+  }
+  .task-close {
+    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-lg hover:bg-accent;
+  }
+  .task-close svg {
+    @apply size-5;
+  }
+  .task-body {
+    @apply flex flex-1 flex-col gap-5 p-4 lg:p-6;
+  }
+  .task-state {
+    @apply inline-flex items-center gap-1.5 self-start text-xs font-medium tracking-wide text-muted-foreground uppercase;
+  }
+  .task-state svg {
+    @apply size-[1.15em] shrink-0;
+  }
+  .task-state[data-kind="progress"] {
+    @apply text-foreground;
+  }
+  .task-state[data-kind="late"] {
+    @apply text-bad;
+  }
+  .task-title {
+    @apply font-heading text-2xl leading-tight font-semibold tracking-tight lg:text-3xl;
+    overflow-wrap: anywhere;
+  }
+  .task-tabs {
+    @apply flex gap-5 border-b border-border;
+  }
+  .task-tab {
+    @apply -mb-px border-b-2 border-transparent pb-2 text-sm font-medium text-muted-foreground;
+  }
+  .task-tab[aria-selected="true"] {
+    @apply border-foreground text-foreground;
+  }
+  .task-facts {
+    @apply flex flex-col gap-2.5;
+  }
+  .task-fact {
+    @apply grid grid-cols-[1.1rem_5rem_minmax(0,1fr)] items-start gap-2 text-sm;
+  }
+  .task-fact > svg {
+    @apply mt-0.5 size-[1.15em] text-muted-foreground;
+  }
+  .task-fact dt {
+    @apply text-muted-foreground;
+  }
+  .task-fact dd {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1.5;
+  }
+  .task-fact[data-late] dd {
+    @apply font-medium text-bad;
+  }
+  .task-fact-note {
+    @apply w-full text-xs text-muted-foreground;
+  }
+  .task-person {
+    @apply inline-flex items-center gap-1.5;
+  }
+  .task-eyebrow {
+    @apply mb-2 flex items-baseline gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase;
+  }
+
+  /* Notes are written as Markdown: what it draws gets its looks here. */
+  .task-notes {
+    @apply flex flex-col gap-2 text-[0.95rem] leading-relaxed;
+    overflow-wrap: anywhere;
+  }
+  .task-notes :is(h1, h2, h3, h4) {
+    @apply font-heading text-base font-semibold;
+  }
+  .task-notes ul {
+    @apply list-disc pl-5;
+  }
+  .task-notes ol {
+    @apply list-decimal pl-5;
+  }
+  .task-notes a {
+    @apply underline underline-offset-3;
+  }
+  .task-notes code {
+    @apply rounded-sm bg-muted px-1 font-mono text-[0.85em];
+  }
+  .task-notes pre {
+    @apply overflow-x-auto rounded-lg bg-muted p-3;
+  }
+  .task-notes pre code {
+    @apply bg-transparent p-0;
+  }
+  .task-notes blockquote {
+    @apply border-l-2 border-border pl-3 text-muted-foreground;
+  }
+
+  .task-steps {
+    @apply flex flex-col;
+  }
+  .task-steps > li + li {
+    @apply border-t border-border;
+  }
+  .task-step {
+    @apply flex items-center gap-3 px-1 py-2.5;
+  }
+  .task-step-title {
+    @apply block text-[0.95rem] font-medium;
+    overflow-wrap: anywhere;
+  }
+  .task-step[data-done] .task-step-title {
+    @apply text-muted-foreground line-through;
+  }
+  .task-step-by {
+    @apply block text-xs text-muted-foreground;
+  }
+
+  .task-history {
+    @apply flex flex-col;
+  }
+  .task-history > li {
+    @apply flex flex-col gap-0.5 py-2.5 text-sm;
+  }
+  .task-history > li + li {
+    @apply border-t border-border;
+  }
+  .task-history-more {
+    @apply text-muted-foreground;
+  }
+  .task-history-when {
+    @apply font-mono text-xs text-muted-foreground tabular-nums;
+  }
+
+  /* The one large button, orange, and Start beside it. A question takes the whole width above them. */
+  .task-actions {
+    @apply glass sticky bottom-0 z-2 mt-auto flex flex-wrap items-center gap-3 border-t p-4;
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  .task-question {
+    @apply w-full text-sm font-medium;
+  }
+  .task-done {
+    @apply inline-flex h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-base font-semibold whitespace-nowrap text-white;
+  }
+  .task-done[aria-pressed="true"] {
+    @apply border border-foreground bg-transparent text-foreground;
+  }
+  .task-start {
+    @apply inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-border px-5 text-base font-medium whitespace-nowrap;
+  }
+  .task-start[aria-pressed="true"] {
+    @apply border-foreground;
+  }
+  :is(.task-done, .task-start) svg {
+    @apply size-5;
+  }
+  :is(.task-done, .task-start):disabled {
+    @apply opacity-60;
+  }
+}
+
+@keyframes task-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* From here the rail is there and stays in sight. */
+@media (min-width: 48rem) {
+  .task {
+    left: var(--frame-rail);
+  }
+}
+
+/* From here there is room for both: the list gives the task its place, and the task no longer slides. */
+@media (min-width: 64rem) {
+  .tasks:has(.tasks-frame > .task) {
+    --tasks-panel: 27rem;
+    padding-right: var(--tasks-panel);
+  }
+  .task {
+    z-index: 20;
+    left: auto;
+    width: var(--tasks-panel);
+    border-left: 1px solid var(--border);
+    animation: none;
+  }
+}
+@media (min-width: 80rem) {
+  .tasks:has(.tasks-frame > .task) {
+    --tasks-panel: 31rem;
+  }
+}
+
+/* Over a task the message has the two buttons under it, not the bar. */
+@media (max-width: 63.99rem) {
+  .frame:has(.tasks-frame > .task) .message {
+    z-index: 70;
+    bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task {
+    animation: none;
+  }
 }

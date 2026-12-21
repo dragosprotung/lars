@@ -6,6 +6,7 @@ namespace Lares\Tasks\Projection;
 
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Model\Round;
+use Lares\Tasks\Model\Task;
 
 interface Rounds
 {
@@ -18,4 +19,7 @@ interface Rounds
      * @return list<Round> The rounds that were done on that day, as the house counts its days.
      */
     public function doneOn(Day $day): array;
+
+    // The latest round of a task: the open one, or the last one of a task that has ended. Null when there is no such task.
+    public function latestOf(Task\Id $task): ?Round;
 }

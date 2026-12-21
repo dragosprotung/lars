@@ -47,6 +47,7 @@ tasks:
         cancel: Abbrechen
         save: Hinzufügen
     said:
+        open: Öffnen
         added: Hinzugefügt.
         done: Erledigt.
         done_back: "Erledigt. Wieder am {day}"
@@ -54,3 +55,77 @@ tasks:
         step_done: Schritt erledigt.
         steps_all_done: Schritt erledigt. Das war der letzte.
         refused: "Das ging nicht: Die Aufgabe hat sich inzwischen geändert."
+    task:
+        title: Aufgabe
+        close: Schließen
+        no_date: Kein Datum
+        tab:
+            task: Aufgabe
+            history: Verlauf
+        fact:
+            due: Fällig
+            repeats: Wiederholt sich
+            people: Wer
+            tags: Etiketten
+            priority: Priorität
+            length: Dauer
+        handed: "Dieses Mal an {name} übergeben"
+        shared_any: Erledigt, wenn es eine der Personen gemacht hat
+        shared_all: Erledigt, wenn es jede der Personen gemacht hat
+        has_ticked: "{name} hat"
+        takes: "{days, plural, one {Dauert einen Tag} other {Dauert # Tage}}"
+        takes_start: "{days, plural, one {Dauert einen Tag} other {Dauert # Tage}} · anfangen bis {day}"
+        notes: Notizen
+        steps: Schritte
+        steps_count: "{done} von {all}"
+        step_tick: "Erledigt: {title}"
+        step_untick: "Doch nicht erledigt: {title}"
+        step_done: "{for, select, another {Gemacht von {person}, abgehakt von {who} · {when}} other {Abgehakt von {who} · {when}}}"
+        done: Erledigt
+        start: Anfangen
+        started: Angefangen
+        part_done: Dein Teil ist erledigt
+        steps_all_done: Alle Schritte sind erledigt.
+        steps_open: "{count, plural, one {Ein Schritt ist noch offen.} other {# Schritte sind noch offen.}}"
+        anyway: Trotzdem abschließen
+        leave: Lassen
+        state:
+            in_progress: "In Arbeit seit {since}"
+            waiting: Wartet
+            overdue: Überfällig
+            done: "Erledigt · {when}"
+            skipped: "Übersprungen · {when}"
+            closed: "Geschlossen · {when}"
+    repeat:
+        every:
+            days: "{count, plural, one {Jeden Tag} other {Alle # Tage}}"
+            weeks: "{count, plural, one {Jede Woche} other {Alle # Wochen}}"
+            months: "{count, plural, one {Jeden Monat} other {Alle # Monate}}"
+            years: "{count, plural, one {Jedes Jahr} other {Alle # Jahre}}"
+        from_completion: "{rule}, gezählt ab dem Tag der Erledigung"
+        weekdays: "Jeden {days}"
+        nth: "{nth, select, first {Am ersten {weekday} im Monat} second {Am zweiten {weekday} im Monat} third {Am dritten {weekday} im Monat} fourth {Am vierten {weekday} im Monat} other {Am letzten {weekday} im Monat}}"
+        day_of_month: "Am {day}. des Monats"
+        last_day: Am letzten Tag des Monats
+        yearly: "Jedes Jahr am {date}"
+    history:
+        someone: Jemand
+        no_date: kein Datum
+        check_again: "Nochmal prüfen: {day}"
+        done_on: "Gemacht am {day}"
+        added: "{who} hat die Aufgabe hinzugefügt."
+        cloned: "{who} hat sie als Kopie einer anderen Aufgabe angelegt."
+        edited: "{who} hat die Aufgabe geändert."
+        rescheduled: "{who} hat sie von {from} auf {to} verschoben."
+        started: "{who} hat damit angefangen."
+        waiting: "{who} hat sie auf Warten gesetzt."
+        put-back: "{who} hat sie wieder auf offen gesetzt."
+        delegated: "{handed, select, back {{who} hat sie ihren Personen zurückgegeben.} other {{who} hat sie an {to} übergeben.}}"
+        ticked: "{for, select, another {{who} hat den Teil von {person} abgehakt.} other {{who} hat den eigenen Teil erledigt.}}"
+        tick-taken-back: "{for, select, another {{who} hat den Haken von {person} zurückgenommen.} other {{who} hat den eigenen Haken zurückgenommen.}}"
+        done: "{for, select, another {{who} hat sie für {person} abgehakt.} other {{who} hat sie erledigt.}}"
+        skipped: "{who} hat sie übersprungen."
+        closed: "{who} hat sie geschlossen."
+        reopened: "{who} hat sie wieder geöffnet."
+        step-done: "{for, select, another {{who} hat den Schritt „{step}“ für {person} abgehakt.} other {{who} hat den Schritt „{step}“ erledigt.}}"
+        step-taken-back: "{who} hat den Schritt „{step}“ zurückgenommen."

@@ -1,6 +1,6 @@
 {# One line of the overview. It is drawn inside the overview's live component, whose actions its buttons call. #}
-{%- props row, marks = [], tags = [], faces = [], askable = [] -%}
-<li class="tasks-row"{% if row.done %} data-done{% endif %}{% if row.late %} data-late{% endif %}>
+{%- props row, link, marks = [], tags = [], faces = [], askable = [] -%}
+<li class="tasks-row" data-task="{{ row.task.id.asString }}"{% if row.done %} data-done{% endif %}{% if row.late %} data-late{% endif %}>
     {% if row.done %}
         <i class="tasks-check" data-done aria-hidden="true"><twig:ux:icon name="lucide:check" /></i>
     {% else %}
@@ -18,7 +18,8 @@
 
     <div class="tasks-row-body">
         <p class="tasks-row-title">
-            {{- row.title -}}
+            {# The link reaches over the whole row; the box and the question lie on top of it. #}
+            <a class="tasks-row-link" href="{{ link }}" data-turbo-frame="tasks-task" data-turbo-action="advance">{{ row.title }}</a>
             {% if row.step is not null %}
                 <span class="tasks-row-of"><twig:ux:icon name="lucide:chevron-right" />{{ row.task.definition.title }}</span>
             {% endif %}

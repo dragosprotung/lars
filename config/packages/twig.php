@@ -21,6 +21,14 @@ return App::config([
             '%kernel.project_dir%/src/Tasks/templates' => 'Tasks',
         ],
     ],
+    // Notes are Markdown, drawn by the `markdown_to_html` filter.
+    // HTML typed into a note is shown as text and never run, and a link leads only where a web address can.
+    'twig_extra' => [
+        'commonmark' => [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+        ],
+    ],
     // A component's template sits next to its class.
     'twig_component' => [
         'anonymous_template_directory' => '@src/',
