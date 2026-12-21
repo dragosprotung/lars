@@ -209,6 +209,7 @@ backup) is kept in the infrastructure repository, not here.
 - `task_done` without a name follows the rule of a box in the list (`Ticking::doer`), and asks who did it when the task is several other people's
 - An argument that is an object, or a list of them, has its schema spelled out with `#[Schema]` (`Drafting::REPEAT`, `Drafting::STEP`): from a doc comment the SDK takes the type and the description, not an object's fields. The SDK checks what a program sends against the schema before the tool runs
 - The tools are tried over `/mcp` as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
+- Beyond the tests the server is tried with the protocol's own TypeScript client against the production image, as the screens are with a real browser
 
 ## The frame
 - Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button
