@@ -63,7 +63,7 @@ backup) is kept in the infrastructure repository, not here.
 - A column is never named by a word of SQL: `ticked_by` and `done_on` for a model's `by` and `on`
 - `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL, models and Doctrine's collections
 - The config is the one place outside a module that names its classes, to register its database types
-- A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`. Routes need nothing: every service with a `#[Route]` is found
+- A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`, and with its first tool its namespace in `config/packages/mcp.php`. Routes need nothing: every service with a `#[Route]` is found
 - A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
 
@@ -82,6 +82,7 @@ backup) is kept in the infrastructure repository, not here.
 - The helpers are `speicher210/functional-test-bundle`'s: its `KernelTestCase` and `WebTestCase` as base classes, `getContainerService()` for a service, its attributes for fixtures once a test needs data of its own
 - Every test runs in a transaction that is rolled back (`dama/doctrine-test-bundle`), on a database the migrations built, so a test sees what a fresh install has
 - The tests run without debug, which is why `just test` clears their cache first
+- One process runs every test, so `phpunit.xml.dist` gives it more memory than PHP's own limit
 - A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed and what the button says (`SettingsTestCase::press()`; without an action it is only drawn again). The library's own test helper builds a component outside any request, where a form has no session for its token
 - A screen of Tasks is tried as Dragos on a set day (`ScreenTestCase`), and what it shows is read from its markup by `Shown`
 - A test signs in by the real clock and sets the time afterwards: the provider's tokens are checked against the real one
@@ -182,6 +183,20 @@ backup) is kept in the infrastructure repository, not here.
 - Notes are Markdown, drawn by `markdown_to_html` with the rules in `config/packages/twig.php`: HTML typed into a note is shown as text, and a link leads only where a web address can
 - The list and the open task tell each other of a change with `tasks:changed`, each naming the other, so neither draws itself twice
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
+
+## What programs ask
+- A program reaches Lares over the Model Context Protocol at `/mcp`, through `symfony/mcp-bundle` over `mcp/sdk`. Both are young: the bundle is taken at `dev-main` until it has a stable release, and the lock file holds the commit that was tried
+- `tests/Tasks/Mcp/ServerTest` says what the server is to a program that connects, and fails when an update of either changes it. `debug:mcp` lists what the server offers
+- `/mcp` is behind the `programs` firewall: every request carries a person's access token, and what a tool does, that person did
+- Nothing is kept between two requests (`session.store: none`), so a deploy cuts no program off. What needs a session of the protocol (asking the program something, subscriptions) is not used
+- The server is set up in `config/packages/mcp.php`: its address, the namespaces whose tools it offers (`registry`), and its instructions, which every program is sent when it connects. They are the rules of use: how the house wants its tasks written, and how to work with them
+- A tool is a `final readonly` class with `#[McpTool]` and `__invoke`, in a module's `Mcp/` folder. Its arguments, their defaults and their lines in the doc comment are what a program is told about it; it answers with an array
+- A tool that only reads says so (`readOnlyHint`)
+- People and tags go in and come out by name, whatever case, and "me" is whoever the token acts as (`Mcp\Names`; `Mcp\Book` holds the names of the moment for an answer that names many). A day is written `2026-12-24` and a time `18:00`, as the house's clocks show them. Tasks and steps are named by their ids
+- What a program got wrong is answered with a `ToolCallException` that says what was expected, with the names there are when it was a name (`Mcp\Given` reads ids, days, times and states). Any other exception reaches the program as a failure without its text
+- A task is written out by `Mcp\Written`: whole, or as a line of a list with nothing empty in it. The words in it (how it repeats, its history) are English, whatever language its person reads Lares in
+- Tasks has `house` (today, who the program acts as, the people, the tags), `tasks_list` (the overview's own model with its conditions) and `task_get`
+- The tools are tried over `/mcp` as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
 
 ## The frame
 - Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button

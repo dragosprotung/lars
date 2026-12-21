@@ -209,3 +209,9 @@ file = "tests/Core/User/TokensTest.php"
 code = "no-literal-password"
 message = "Literal passwords or sensitive data should not be stored in code."
 count = 1
+
+[[issues]]
+file = "src/Tasks/Mcp/ListTasks.php"
+code = "excessive-parameter-list"
+message = "Parameter list is too long."
+count = 1

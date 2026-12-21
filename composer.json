@@ -16,6 +16,7 @@
         "doctrine/orm": "^3.8.0",
         "drenso/symfony-oidc-bundle": "^4.6",
         "league/commonmark": "^2.10",
+        "nyholm/psr7": "^1.8",
         "pentatrion/vite-bundle": "^8.2.4",
         "php-standard-library/php-standard-library": "^6.4.2",
         "psr/clock": "^1.0",
@@ -24,6 +25,7 @@
         "symfony/form": "^8.2",
         "symfony/framework-bundle": "^8.2.2",
         "symfony/http-client": "^8.2",
+        "symfony/mcp-bundle": "dev-main",
         "symfony/messenger": "^8.2",
         "symfony/runtime": "^8.2.1",
         "symfony/security-bundle": "^8.2",
@@ -66,7 +68,8 @@
     "config": {
         "allow-plugins": {
             "carthage-software/mago": true,
-            "symfony/runtime": true
+            "symfony/runtime": true,
+            "php-http/discovery": false
         },
         "bump-after-update": true,
         "platform": {
