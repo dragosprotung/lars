@@ -96,13 +96,13 @@ final class FieldsTest extends KernelTestCase
         $choices = Type\vec(Type\instance_of(ChoiceView::class))->coerce($field->createView()->vars['choices']);
 
         self::assertSame(
-            ['Dragos', 'Oana', 'Adara', 'Astrid', 'Claude'],
+            ['Dragos', 'Oana', 'Adara', 'Astrid'],
             Vec\map($choices, static fn(ChoiceView $choice): string => Type\string()->coerce($choice->label)),
         );
         self::assertSame(['data-colour' => 'rose', 'data-initials' => 'O'], $choices[1]->attr);
 
-        $field->submit([$people[0]->id()->asString(), $people[4]->id()->asString()]);
-        self::assertSame([$people[0]->id()->asString(), $people[4]->id()->asString()], $field->getData());
+        $field->submit([$people[0]->id()->asString(), $people[3]->id()->asString()]);
+        self::assertSame([$people[0]->id()->asString(), $people[3]->id()->asString()], $field->getData());
 
         $nobody = $this->getContainerService(FormFactoryInterface::class)->create(
             PeopleType::class,

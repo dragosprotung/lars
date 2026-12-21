@@ -73,15 +73,15 @@ final class MenuFormsTest extends ScreenTestCase
     public function testDoneWithDetailsSaysWhoDidItOnWhichDayAndANote(): void
     {
         $client = $this->asDragos();
-        $backups = $this->add('Check the backups', people: ['Claude', 'Oana']);
+        $backups = $this->add('Check the backups', people: ['Adara', 'Oana']);
 
         $form = $this->part($client, $backups, 'details', 'DetailsForm');
         self::assertSame(
-            $this->who('Claude')->asString(),
+            $this->who('Adara')->asString(),
             $form->filter('input[name="completion[who]"][checked]')->attr('value'),
         );
         self::assertSame(self::TODAY, $form->filter('input[name="completion[day]"]')->attr('value'));
-        self::assertCount(5, $form->filter('input[name="completion[who]"]'));
+        self::assertCount(4, $form->filter('input[name="completion[who]"]'));
 
         $this->press($client, $form, 'save', [
             'completion.who' => $this->who('Oana')->asString(),

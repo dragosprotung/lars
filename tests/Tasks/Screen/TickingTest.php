@@ -54,13 +54,13 @@ final class TickingTest extends ScreenTestCase
     public function testATickOnWhatIsOneOtherPersonsIsDoneByThemAndTickedByMe(): void
     {
         $client = $this->asDragos();
-        $backups = $this->add('Check the backups', people: ['Claude']);
+        $backups = $this->add('Check the backups', people: ['Adara']);
 
         $list = $this->overview($client, '?whose=everyone');
         $answer = $this->press($client, $list, 'tick', with: ['task' => $backups->asString()]);
 
         $tick = $this->task($backups)->round()->ticks()[0];
-        self::assertTrue($tick->person()->equals($this->who('Claude')));
+        self::assertTrue($tick->person()->equals($this->who('Adara')));
         self::assertTrue($tick->by()->equals($this->who('Dragos')));
         self::assertSame(['Done.'], Shown::said($answer));
     }

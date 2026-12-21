@@ -90,7 +90,7 @@ final class TaskMenuTest extends ScreenTestCase
 
         $picker = self::menuIn($this->press($client, $this->menu($client, $garage), '', ['showing' => 'delegate']));
         self::assertSame(
-            ['D Dragos', 'O Oana', 'A Adara', 'A Astrid', 'C Claude'],
+            ['D Dragos', 'O Oana', 'A Adara', 'A Astrid'],
             $picker->filter('.pick-one')->each(static fn(Crawler $one): string => $one->text()),
         );
         self::assertCount(0, $picker->filter('button[data-live-action-param="delegate"]:not(.pick-one)'));
@@ -100,7 +100,7 @@ final class TaskMenuTest extends ScreenTestCase
         self::assertTrue($this->task($garage)->round()->delegate()?->equals($this->who('Oana')));
 
         $again = self::menuIn($this->press($client, $this->menu($client, $garage), '', ['showing' => 'delegate']));
-        self::assertCount(4, $again->filter('.pick-one'));
+        self::assertCount(3, $again->filter('.pick-one'));
         self::assertSame(
             'Give it back to its people',
             $again->filter('button[data-live-action-param="delegate"]:not(.pick-one)')->text(),

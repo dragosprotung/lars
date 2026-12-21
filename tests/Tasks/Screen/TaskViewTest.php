@@ -225,7 +225,7 @@ final class TaskViewTest extends ScreenTestCase
     public function testTheHistoryIsTheLogInWordsNewestFirst(): void
     {
         $client = $this->asDragos();
-        $backups = $this->add('Check the backups', people: ['Claude']);
+        $backups = $this->add('Check the backups', people: ['Adara']);
         $step = Step\Id::generate();
         $this->send(new AddStep($backups, $step, 'Read the log'));
         $view = $this->view($client, $backups);
@@ -237,7 +237,7 @@ final class TaskViewTest extends ScreenTestCase
         $this->send(
             new CompleteTask(
                 $backups,
-                $this->who('Claude'),
+                $this->who('Adara'),
                 $this->who('Dragos'),
                 Day::fromString('2026-12-20'),
                 'All green',
@@ -251,9 +251,9 @@ final class TaskViewTest extends ScreenTestCase
 
         self::assertSame(
             [
-                'Dragos ticked it for Claude. Done on Sunday 20.12.2026 All green 21.12.2026 12:00',
+                'Dragos ticked it for Adara. Done on Sunday 20.12.2026 All green 21.12.2026 12:00',
                 'Dragos set it to waiting. For the nightly run Check again: Tuesday 22.12.2026 21.12.2026 12:00',
-                'Dragos ticked the step “Read the log” for Claude. 21.12.2026 12:00',
+                'Dragos ticked the step “Read the log” for Adara. 21.12.2026 12:00',
                 'Dragos started it. 21.12.2026 12:00',
                 'Dragos added the task. 21.12.2026 12:00',
             ],

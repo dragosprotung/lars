@@ -38,7 +38,7 @@ final class QuickAddTest extends ScreenTestCase
             [$this->who('Dragos')->asString()],
             $form->filter('input[name="quick_task[people][]"][checked]')->extract(['value']),
         );
-        self::assertCount(5, $form->filter('.pick-one'));
+        self::assertCount(4, $form->filter('.pick-one'));
         self::assertSame('norender|*', $form->filter('form')->attr('data-model'));
     }
 
@@ -64,7 +64,7 @@ final class QuickAddTest extends ScreenTestCase
     public function testAnotherDayAndOtherPeopleAreKeptAsChosen(): void
     {
         $client = $this->asDragos();
-        $people = [$this->who('Oana')->asString(), $this->who('Claude')->asString()];
+        $people = [$this->who('Oana')->asString(), $this->who('Adara')->asString()];
 
         $this->press($client, $this->form($client), 'save', [
             'quick_task.title' => 'Call the garage',

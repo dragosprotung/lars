@@ -47,7 +47,7 @@ use Symfony\Component\DependencyInjection\Attribute\When;
 #[AsCommand(name: 'tasks:sample', description: 'Fills a development database with tasks of every kind')]
 final readonly class Sample
 {
-    private const array PEOPLE = ['Dragos', 'Oana', 'Claude', 'Adara', 'Astrid'];
+    private const array PEOPLE = ['Dragos', 'Oana', 'Adara', 'Astrid'];
 
     private const array TAGS = [
         'Car' => Colour::Blue,
@@ -201,7 +201,7 @@ final readonly class Sample
         $this->add(
             new Definition(
                 'Check that last night\'s backups ran',
-                people: $this->people('Claude'),
+                people: $this->people('Dragos'),
                 tags: $this->tags('Tech'),
                 repeat: new Every(1, Unit::Days, $this->today()),
             ),
@@ -247,7 +247,7 @@ final readonly class Sample
         $server = $this->add(
             new Definition(
                 'Update the home server',
-                people: $this->people('Claude'),
+                people: $this->people('Dragos'),
                 tags: $this->tags('Tech'),
                 repeat: new Every(1, Unit::Months, $this->today()),
             ),
