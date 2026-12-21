@@ -152,6 +152,7 @@ backup) is kept in the infrastructure repository, not here.
 - The search field is beside the title on a computer (the key /). On the phone it is put away with the filters until "Search" in the bar at the bottom is pressed, or the list is narrowed down
 - A saved filter (`Model\Filter`, table `tasks_filter`) is a name for the conditions of the moment: the household's, or one person's own. It is a chip above the list; pressed, the list is narrowed down as it says, and pressed again it is not. It is never changed, only removed and saved anew
 - The overview draws itself again once a minute, when someone comes back to the page, and when another part of the page says `tasks:changed`
+- `/tasks?add=1` opens the list with the quick form up, once: the page's script takes the `add` out of the address
 - "+" (N on a computer) opens the quick form in a sheet (`Tasks:Components:QuickAdd`): a title, a day and people, starting as today and as whoever writes. It sends its fields with the form and not one by one
 - `/tasks/<id>` is one task (`Tasks:Components:TaskView`). Opened by itself it is the overview with the task beside it; asked for by the overview's Turbo Frame (`tasks-task`), it is the task alone, and `/tasks` asked for by the frame is the empty frame that closes it (`OverviewController::template()`)
 - A row's title is the link to its task and reaches over the whole row. It carries whose tasks are listed, so the list is the same when that address is opened afresh; the link that closes a task takes the same from the address (`tasks_controller.ts`, which also marks the open task's row and knows the keys)
@@ -192,7 +193,8 @@ backup) is kept in the infrastructure repository, not here.
 
 ## The installed app
 - Lares can be installed on a phone: `public/manifest.json` gives it its name, its icons and black for the phone's bar, and opens it on Home without the browser's bars. The base template links it
-- The icons are made from the two drawings in `assets/install/` by `just install-icons` and committed in `public/`; the one with room around it is for a launcher that cuts its icons round
+- The icons are made from the drawings in `assets/install/` by `just install-icons` and committed in `public/`; the one with room around it is for a launcher that cuts its icons round
+- A press and hold on the installed app's icon offers two shortcuts, named in the manifest in English for everyone: "Add a task", which opens Tasks with the short form up (`/tasks?add=1`), and "Tasks"
 - `public/sw.js` is the installed app's worker, in plain JavaScript because a worker is served from the root under a name that never changes. It is type-checked, linted and formatted with the rest
 - The worker has one job: a page that can not be fetched, or does not answer within 8 seconds, is answered with the "not at home" page it kept beforehand. It keeps no other page and no data, and it leaves alone every request that is not the opening of a page, a form that is sent included
 - The "not at home" page is `/offline`, open to anyone and complete in itself: no stylesheet, script, font or picture from the server, since none can be fetched when it is shown. It carries all three languages and shows the one of the last page of Lares that was open on that device (`assets/install.ts` notes it), or the browser's

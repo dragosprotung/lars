@@ -21,10 +21,25 @@ export default class extends Controller<HTMLElement> {
 
   override async connect(): Promise<void> {
     this.mark();
+    this.addIfAsked();
 
     // The list is drawn again every now and then, and a row that is new then knows nothing of the open task.
     const list = await getComponent(this.listTarget);
     list.on("render:finished", () => this.mark());
+  }
+
+  // The address can ask for the short form at once (`?add=1`), as the installed app's shortcut does. It asks only once.
+  private addIfAsked(): void {
+    const address = new URL(window.location.href);
+    const sheet = document.getElementById("tasks-add");
+
+    if (!address.searchParams.has("add") || !(sheet instanceof HTMLDialogElement)) {
+      return;
+    }
+
+    address.searchParams.delete("add");
+    window.history.replaceState(window.history.state, "", address);
+    sheet.showModal();
   }
 
   // A phone that was put away shows what was true then, so the list is asked for again once it is looked at.

@@ -34,7 +34,10 @@
             <div class="tasks-filters">
                 {% if find.tags is not empty %}
                     <div class="tasks-filter">
-                        <span class="tasks-filter-name">{{ 'tasks.task.fact.tags'|trans }}</span>
+                        <span class="tasks-filter-name">
+                            {{ 'tasks.task.fact.tags'|trans }}
+                            <a class="tasks-editor-link ml-2 tracking-normal normal-case" href="{{ path('tasks_tags') }}" data-turbo-frame="tasks-task" data-turbo-action="advance" data-action="tasks#carry">{{ 'tasks.tags.manage'|trans }}</a>
+                        </span>
                         <div class="pick">
                             {% for tag in find.tags %}
                                 <button class="pick-one pl-3" type="button" aria-pressed="{{ find.has(tags, tag.id.asString) ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="toggle" data-live-in-param="tags" data-live-value-param="{{ tag.id.asString }}">

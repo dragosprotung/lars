@@ -178,14 +178,17 @@ icon-remove name:
     rm -f assets/icons/{{ replace(name, ":", "/") }}.svg
     {{ php }} sh -c 'bin/console cache:clear && APP_ENV=test bin/console cache:clear'
 
-# The icons a phone asks for when Lares is installed, made from the two drawings in assets/install.
-# The one with room around it is for a launcher that cuts its icons round. Run after changing either drawing.
+# The icons a phone asks for when Lares is installed, made from the drawings in assets/install.
+# The one with room around it is for a launcher that cuts its icons round, and so are the two of the shortcuts.
+# Run after changing a drawing.
 [group('ui')]
 install-icons:
     {{ rasterize }} 192 < assets/install/icon.svg > public/icon-192.png
     {{ rasterize }} 512 < assets/install/icon.svg > public/icon-512.png
     {{ rasterize }} 512 < assets/install/icon-maskable.svg > public/icon-maskable-512.png
     {{ rasterize }} 180 < assets/install/icon-maskable.svg > public/apple-touch-icon.png
+    {{ rasterize }} 192 < assets/install/shortcut-add.svg > public/shortcut-add-192.png
+    {{ rasterize }} 192 < assets/install/shortcut-tasks.svg > public/shortcut-tasks-192.png
 
 # Ship the committed repo to the server, build the image there (pulling newer base images), copy the database and restart the app.
 # The copy is taken with the new image and before the restart, which is when its migrations run. If it fails, the deploy stops there.
