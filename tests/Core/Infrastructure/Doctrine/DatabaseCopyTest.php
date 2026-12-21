@@ -42,7 +42,7 @@ final class DatabaseCopyTest extends KernelTestCase
 
         $this->getContainerService(DatabaseCopy::class)->to($file);
 
-        self::assertSame(13, $this->rows($file, 'home_tile'));
+        self::assertSame(12, $this->rows($file, 'home_tile'));
         self::assertSame(4, $this->rows($file, 'core_person'));
         self::assertFalse(Filesystem\exists($file . '.unfinished'));
     }
@@ -55,7 +55,7 @@ final class DatabaseCopyTest extends KernelTestCase
 
         $this->getContainerService(DatabaseCopy::class)->to($file);
 
-        self::assertSame(13, $this->rows($file, 'home_tile'));
+        self::assertSame(12, $this->rows($file, 'home_tile'));
     }
 
     public function testDatedCopiesAreNamedByTheirTimeAndOnlyTheNewestStay(): void
@@ -74,7 +74,7 @@ final class DatabaseCopyTest extends KernelTestCase
         $written = $copy->dated($this->folder, keep: 3);
 
         self::assertMatchesRegularExpression('#/lares-\d{8}-\d{6}\.sqlite$#', $written);
-        self::assertSame(13, $this->rows($written, 'home_tile'));
+        self::assertSame(12, $this->rows($written, 'home_tile'));
         self::assertSame(
             [
                 'lares-20260102-100000.sqlite',
@@ -91,7 +91,7 @@ final class DatabaseCopyTest extends KernelTestCase
         $command = new CommandTester(new Application(self::bootKernel())->find('lares:database:copy'));
 
         self::assertSame(0, $command->execute(['file' => $this->folder . '/one.sqlite']));
-        self::assertSame(13, $this->rows($this->folder . '/one.sqlite', 'home_tile'));
+        self::assertSame(12, $this->rows($this->folder . '/one.sqlite', 'home_tile'));
 
         self::assertSame(0, $command->execute(['--dated' => $this->folder . '/dated', '--keep' => '2']));
         self::assertCount(1, Filesystem\read_directory($this->folder . '/dated'));

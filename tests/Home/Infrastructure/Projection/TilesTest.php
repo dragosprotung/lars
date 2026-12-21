@@ -29,7 +29,6 @@ final class TilesTest extends KernelTestCase
                 'BentoPDF',
                 'Immich',
                 'Sure',
-                'Donetick',
                 'Training',
                 'Arcade',
                 'Jellyfin',

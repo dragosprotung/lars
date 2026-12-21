@@ -27,7 +27,7 @@ final class HomeControllerTest extends WebTestCase
         $page = $client->request('GET', '/');
 
         self::assertResponseStatusCode($client->getResponse(), 200);
-        self::assertCount(13, $page->filter('[data-tile-keys-target="tile"]'));
+        self::assertCount(12, $page->filter('[data-tile-keys-target="tile"]'));
         self::assertSame(
             'https://nas.home.protung.de/',
             $page->filter('[data-tile-keys-target="tile"]')->first()->attr('href'),
@@ -43,7 +43,7 @@ final class HomeControllerTest extends WebTestCase
         $page = $this->getClient()->request('GET', '/');
         $first = $page->filter('.home-tile')->first();
 
-        self::assertCount(13, $page->filter('.home-tile-new[target="_blank"][rel="noopener"]'));
+        self::assertCount(12, $page->filter('.home-tile-new[target="_blank"][rel="noopener"]'));
         self::assertSame(
             $first->filter('.home-tile-open')->attr('href'),
             $first->filter('.home-tile-new')->attr('href'),
@@ -57,7 +57,7 @@ final class HomeControllerTest extends WebTestCase
 
         self::assertSame('unknown', $page->filter('.home-status')->attr('data-state'));
         self::assertSame('Can\'t check the services right now', $page->filter('.home-status')->text());
-        self::assertCount(13, $page->filter('.home-tile[data-state="unknown"] .home-dot'));
+        self::assertCount(12, $page->filter('.home-tile[data-state="unknown"] .home-dot'));
         self::assertSame('delay(30000)|$render', $page->filter('[data-controller~="live"]')->attr('data-poll'));
     }
 
