@@ -8,6 +8,7 @@ use Lares\Core\Clock;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Components\Overview\Ticking;
 use Lares\Tasks\Form\Completion;
+use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 use Mcp\Server\Exception\ToolCallException;
 use Psl\Str;
@@ -15,6 +16,7 @@ use Psl\Str;
 #[McpTool(
     name: 'task_done',
     description: 'Says that a task was done. A task that comes back then shows its next round; one that each of its people has to do is done once the last of them has. Answers with the task as it is stored.',
+    annotations: new ToolAnnotations(destructiveHint: false),
 )]
 final readonly class TaskDone
 {

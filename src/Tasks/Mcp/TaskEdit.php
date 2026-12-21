@@ -7,6 +7,7 @@ namespace Lares\Tasks\Mcp;
 use Lares\Core\Clock;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Form\TaskDraft;
+use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 use Mcp\Server\Capability\Attribute\Schema;
 use Mcp\Server\Exception\ToolCallException;
@@ -14,6 +15,7 @@ use Mcp\Server\Exception\ToolCallException;
 #[McpTool(
     name: 'task_edit',
     description: 'Changes what a task is, or its day and time. Only what is given changes; everything else stays as it is. Its steps and its state have tools of their own. Answers with the task as it is stored.',
+    annotations: new ToolAnnotations(destructiveHint: false),
 )]
 final readonly class TaskEdit
 {

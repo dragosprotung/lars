@@ -11,6 +11,7 @@ use Lares\Tasks\Command\SkipTask\SkipTask;
 use Lares\Tasks\Command\StartTask\StartTask;
 use Lares\Tasks\Command\TakeBackTick\TakeBackTick;
 use Lares\Tasks\Form\Waiting;
+use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 use Mcp\Server\Exception\ToolCallException;
 use Psl\Str;
@@ -18,6 +19,7 @@ use Psl\Str;
 #[McpTool(
     name: 'task_move',
     description: 'Moves a task to another state: "in-progress" (started), "open" (put back from in progress or waiting), "waiting" (for something, with a reason and a day to check again), "skipped" (this round of a task that comes back is left out, and the next one comes), "closed" (no longer wanted; this also ends a series), "reopened" (a task that has ended is to do again), "not-done" (takes back what someone did of a task that each of its people has to do). Done has its own tool. Answers with the task as it is stored.',
+    annotations: new ToolAnnotations(destructiveHint: false),
 )]
 final readonly class TaskMove
 {

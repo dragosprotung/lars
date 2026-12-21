@@ -7,6 +7,7 @@ namespace Lares\Tasks\Mcp;
 use Lares\Core\Clock;
 use Lares\Core\Command\Command;
 use Lares\Core\Command\CommandBus;
+use Lares\Tasks\Model\Step;
 use Lares\Tasks\Model\Task;
 use Lares\Tasks\Model\Task\Refused;
 use Lares\Tasks\Repository\Tasks;
@@ -41,6 +42,15 @@ final readonly class Changes
                 $id,
             ))
         );
+    }
+
+    public function step(Task $task, string $id): Step
+    {
+        try {
+            return $task->round()->step(Given::step($id));
+        } catch (Refused) {
+            throw new ToolCallException(Str\format('The task has no step with the id "%s".', $id));
+        }
     }
 
     /**

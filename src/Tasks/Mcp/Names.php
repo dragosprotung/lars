@@ -102,6 +102,38 @@ final readonly class Names
     }
 
     /**
+     * A name for a tag that no other tag has, whatever its case: two tags of one name could not be told apart here.
+     *
+     * @param null|Tag $for The tag that is being renamed, which may keep its own name.
+     */
+    public function free(string $name, ?Tag $for = null): string
+    {
+        $taken = Iter\search(
+            $this->tags->all(),
+            static fn(Tag $tag): bool => (
+                Given::isSameName($tag->name(), $name)
+                && ($for === null || !$tag->id()->equals($for->id()))
+            ),
+        );
+        if ($taken !== null) {
+            throw new ToolCallException(Str\format('There is a tag "%s" already.', $taken->name()));
+        }
+
+        return Str\trim($name);
+    }
+
+    /**
+     * @return list<array{name: string, colour: string}> The tags there are, as a program is told them.
+     */
+    public function tagsWritten(): array
+    {
+        return Vec\map($this->tags->all(), static fn(Tag $tag): array => [
+            'name' => $tag->name(),
+            'colour' => $tag->colour()->value,
+        ]);
+    }
+
+    /**
      * @param list<string> $names
      *
      * @return list<Tag\Id> Each once, in the order they were named.

@@ -239,3 +239,9 @@ file = "src/Tasks/Mcp/TaskEdit.php"
 code = "excessive-parameter-list"
 message = "Parameter list is too long."
 count = 1
+
+[[issues]]
+file = "src/Tasks/Mcp/StepChange.php"
+code = "excessive-parameter-list"
+message = "Parameter list is too long."
+count = 1

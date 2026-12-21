@@ -9,6 +9,7 @@ use InvalidArgumentException;
 use Lares\Core\Model\Calendar\ClockTime;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Model\Round\State;
+use Lares\Tasks\Model\Step;
 use Lares\Tasks\Model\Task;
 use Mcp\Server\Exception\ToolCallException;
 use Psl\DateTime\Weekday;
@@ -27,6 +28,21 @@ final readonly class Given
         } catch (InvalidArgumentException) {
             throw new ToolCallException(Str\format('"%s" is not the id of a task.', $id));
         }
+    }
+
+    public static function step(string $id): Step\Id
+    {
+        try {
+            return Step\Id::fromString(Str\trim($id));
+        } catch (InvalidArgumentException) {
+            throw new ToolCallException(Str\format('"%s" is not the id of a step.', $id));
+        }
+    }
+
+    // Whether two names are one, as a person would say: whatever their case and the spaces around them.
+    public static function isSameName(string $one, string $other): bool
+    {
+        return Str\lowercase(Str\trim($one)) === Str\lowercase(Str\trim($other));
     }
 
     public static function day(?string $day): ?Day

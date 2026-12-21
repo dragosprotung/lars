@@ -10,6 +10,7 @@ use Lares\Tasks\Form\StepDraft;
 use Lares\Tasks\Form\TaskDraft;
 use Lares\Tasks\Model\Step;
 use Lares\Tasks\Model\Task;
+use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 use Mcp\Server\Capability\Attribute\Schema;
 use Psl\Vec;
@@ -17,6 +18,7 @@ use Psl\Vec;
 #[McpTool(
     name: 'task_add',
     description: 'Adds a task, with its steps if it has any. Answers with the task as it is stored.',
+    annotations: new ToolAnnotations(destructiveHint: false),
 )]
 final readonly class TaskAdd
 {

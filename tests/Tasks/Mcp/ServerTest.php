@@ -49,34 +49,46 @@ final class ServerTest extends McpTestCase
         self::assertSame([], $client->getResponse()->headers->getCookies());
     }
 
-    public function testItOffersItsToolsAndSaysWhichOnlyRead(): void
+    public function testItOffersItsToolsAndSaysWhichOnlyReadAndWhichDestroy(): void
     {
         $client = $this->asProgramOf();
 
         $result = Type\dict(Type\string(), Type\mixed())->coerce($this->ask($client, 'tools/list')['result'] ?? []);
         $tools = Type\vec(Type\dict(Type\string(), Type\mixed()))->coerce($result['tools'] ?? []);
-        $reads = Dict\pull(
+        $hints = Dict\pull(
             $tools,
-            static fn(array $tool): bool => (
-                (Type\dict(Type\string(), Type\mixed())->coerce($tool['annotations'] ?? [])['readOnlyHint'] ?? false)
-                === true
-            ),
+            static function (array $tool): string {
+                $annotations = Type\dict(Type\string(), Type\mixed())->coerce($tool['annotations'] ?? []);
+
+                return match (true) {
+                    ($annotations['readOnlyHint'] ?? false) === true => 'reads',
+                    ($annotations['destructiveHint'] ?? true) === false => 'changes',
+                    default => 'destroys',
+                };
+            },
             static fn(array $tool): string => Type\string()->coerce($tool['name'] ?? ''),
         );
 
         self::assertSame(
             [
-                'house' => true,
-                'task_add' => false,
-                'task_copy' => false,
-                'task_delegate' => false,
-                'task_done' => false,
-                'task_edit' => false,
-                'task_get' => true,
-                'task_move' => false,
-                'tasks_list' => true,
+                'house' => 'reads',
+                'step_add' => 'changes',
+                'step_change' => 'changes',
+                'step_remove' => 'destroys',
+                'tag_add' => 'changes',
+                'tag_change' => 'changes',
+                'tag_remove' => 'destroys',
+                'task_add' => 'changes',
+                'task_copy' => 'changes',
+                'task_delegate' => 'changes',
+                'task_delete' => 'destroys',
+                'task_done' => 'changes',
+                'task_edit' => 'changes',
+                'task_get' => 'reads',
+                'task_move' => 'changes',
+                'tasks_list' => 'reads',
             ],
-            Dict\sort_by_key($reads),
+            Dict\sort_by_key($hints),
         );
         self::assertSame(
             [],

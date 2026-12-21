@@ -6,11 +6,13 @@ namespace Lares\Tasks\Mcp;
 
 use Lares\Tasks\Command\CloneTask\CloneTask;
 use Lares\Tasks\Model\Task;
+use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 
 #[McpTool(
     name: 'task_copy',
     description: 'Makes a copy of a task: what it is, its date and its steps, all open, with a history of its own. Answers with the copy as it is stored.',
+    annotations: new ToolAnnotations(destructiveHint: false),
 )]
 final readonly class TaskCopy
 {

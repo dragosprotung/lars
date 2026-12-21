@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Lares\Tasks\Mcp;
 
 use Lares\Tasks\Command\DelegateTask\DelegateTask;
+use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 use Psl\Str;
 
 #[McpTool(
     name: 'task_delegate',
     description: 'Hands this round of a task to one person, whoever the task\'s people are, or gives it back to them. The next round of a task that comes back is its own people\'s again. Answers with the task as it is stored.',
+    annotations: new ToolAnnotations(destructiveHint: false),
 )]
 final readonly class TaskDelegate
 {

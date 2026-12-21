@@ -9,8 +9,6 @@ use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\House as TheHouse;
 use Lares\Core\Model\Person;
 use Lares\Core\Projection\People;
-use Lares\Tasks\Model\Tag;
-use Lares\Tasks\Projection\Tags;
 use Mcp\Schema\ToolAnnotations;
 use Mcp\Server\Capability\Attribute\McpTool;
 use Psl\DateTime\DateTime;
@@ -26,7 +24,6 @@ final readonly class House
     public function __construct(
         private Clock $clock,
         private People $people,
-        private Tags $tags,
         private Names $names,
     ) {}
 
@@ -48,10 +45,7 @@ final readonly class House
                 'name' => $person->name(),
                 'signsIn' => $person->account() !== null,
             ]),
-            'tags' => Vec\map($this->tags->all(), static fn(Tag $tag): array => [
-                'name' => $tag->name(),
-                'colour' => $tag->colour()->value,
-            ]),
+            'tags' => $this->names->tagsWritten(),
         ];
     }
 }

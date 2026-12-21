@@ -191,13 +191,16 @@ backup) is kept in the infrastructure repository, not here.
 - Nothing is kept between two requests (`session.store: none`), so a deploy cuts no program off. What needs a session of the protocol (asking the program something, subscriptions) is not used
 - The server is set up in `config/packages/mcp.php`: its address, the namespaces whose tools it offers (`registry`), and its instructions, which every program is sent when it connects. They are the rules of use: how the house wants its tasks written, and how to work with them
 - A tool is a `final readonly` class with `#[McpTool]` and `__invoke`, in a module's `Mcp/` folder. Its arguments, their defaults and their lines in the doc comment are what a program is told about it; it answers with an array
-- A tool that only reads says so (`readOnlyHint`)
 - People and tags go in and come out by name, whatever case, and "me" is whoever the token acts as (`Mcp\Names`; `Mcp\Book` holds the names of the moment for an answer that names many). A day is written `2026-12-24` and a time `18:00`, as the house's clocks show them. Tasks and steps are named by their ids
 - What a program got wrong is answered with a `ToolCallException` that says what was expected, with the names there are when it was a name (`Mcp\Given` reads ids, days, times and states). Any other exception reaches the program as a failure without its text
 - A task is written out by `Mcp\Written`: whole, or as a line of a list with nothing empty in it. The words in it (how it repeats, its history) are English, whatever language its person reads Lares in
 - A tool's class is named as the tool is: `task_add` is `Mcp\TaskAdd`
+- A tool that only reads says so (`readOnlyHint`). `ServerTest` lists every tool with which of the three it is
 - Tasks reads with `house` (today, who the program acts as, the people, the tags), `tasks_list` (the overview's own model with its conditions) and `task_get`
 - It changes a task with `task_add` (with its steps), `task_edit`, `task_done`, `task_move` (started, put back, waiting, skipped, closed, reopened, a part taken back), `task_delegate` and `task_copy`
+- A task's steps have `step_add`, `step_change` (its title, whose it is, its day, its place among the steps, and its tick) and `step_remove`; the tags have `tag_add`, `tag_change` and `tag_remove`
+- `task_delete`, `step_remove` and `tag_remove` destroy something and say so (`destructiveHint`), so a program asks its person first. Every other tool that changes something says that it destroys nothing: left unsaid, the protocol takes a tool for destructive
+- Deleting is possible and discouraged, three times over: the instructions say to close a task instead, the tool's own description says when it is right, and a task or a step is deleted only when its title is given along with its id and the two are the same one's
 - A tool that changes a task does what the screen's form does: it fills the form's own DTO (`Mcp\Drafting`), has the validator check it, sends the command the DTO makes, and answers with the task as it is stored (`Mcp\Changes`). So a rule of a form holds for a program without being written twice, and what a field holds wrong is said field by field
 - What the task itself refuses (`Task\Refused`) is said to the program in the task's words
 - Everything is read and checked before the first command is sent, a new task's steps included: each command is a transaction of its own, and a slip in the last step would leave half a task
