@@ -21,7 +21,7 @@ backup) is kept in the infrastructure repository, not here.
 - A lint finding on correct code is listed in `tools/Mago/lint-baseline.toml` and the code stays as it is; anything not listed there still fails the check
 - Every tool keeps its config in `tools/<Tool>/` (`Mago`, `TwigCS`, `Oxlint`, `Oxfmt`), and the recipes pass it; only `phpunit.xml.dist` and `tsconfig.json` sit in the root
 - Development is `https://lares.local`: no published ports, Caddy on `10.114.0.2`, Vite reached through Caddy
-- `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
+- `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Production is two services of the one image: `app`, which is php-fpm, and `worker`, which runs what is done by the clock. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
 - Deploys and everything on a host are Dragos's: give him the steps
 - `just deploy` ships what is committed to the server named in `.env.deploy` (ignored by git; its keys are in `.env.deploy.dist`), builds the image there and restarts the app; `just server <arguments>` is Docker Compose there. On the server the code is in `code/`, with `.env`, `data/` and `public/` beside it, which no deploy touches
 - Before it restarts the app, a deploy copies the database into `data/snapshots/` and keeps the newest five; a copy that fails stops the deploy. The nightly backup has the app write one copy to `data/backup/lares.sqlite` first, through the two labels on the app's container in `compose.prod.yaml`
@@ -146,7 +146,10 @@ backup) is kept in the infrastructure repository, not here.
 - A reminder is for the people of the round, or its delegate; of a round that each has to do, only for those who have not yet. Nobody means everyone who can be reached
 - A round remembers up to when it has said its reminders (`reminded_until`), starting at the moment it was made. What it owes (`Task::remindersOwed()`) lies after that, and not more than twelve hours back: one that comes half a day late, after the server was away, is let go
 - `NoteReminders` notes that they were sent, with the moment they were worked out for and not the one they left at: what became due in between is still owed
-- Nothing sends a reminder yet
+- Every minute `Schedule\SendReminders` sends what the open rounds owe, and then notes it as said. Sent first and noted after: should the note fail, a reminder comes twice, which beats one that never comes
+- A reminder goes to every device of each of its people that takes notifications, as a notice in that person's language (`Schedule\Notices`): the task's title, what is the matter, the task to open, and one tag a task, so a later reminder takes the place of an earlier one on the device. One for nobody in particular goes to everyone who signs in
+- `just remind` (`tasks:remind`) does the same once, by hand
+- No screen and no tool sets a task's reminders yet, and the switch starts as off: so far nothing reminds unless it is set by hand
 - Tasks is for someone signed in: every one of its addresses is closed, and its entry in the frame is not shown to anyone else
 - `/tasks` is the overview (`Tasks:Components:Overview`, a Live Component): what is to do, grouped by when. `Model\Overview` makes the groups from the open rounds, the day and whose tasks are asked for; each rule sits with the value it is about (`Overview\Kind`, `Row`, `Part`, `Whose`)
 - A round is listed once: under "in progress" or "waiting" by its state, and by its day otherwise. A week runs from Monday to Sunday. Overdue is for earlier days: a time that has passed today stays under today, in red
@@ -217,6 +220,14 @@ backup) is kept in the infrastructure repository, not here.
 - The tools are tried over `/mcp` as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
 - Beyond the tests the server is tried with the protocol's own TypeScript client against the production image, as the screens are with a real browser
 
+## By the clock
+- What Lares does by itself at set times is Symfony's scheduler: a job is a service with `#[AsPeriodicTask]`, in a module's `Schedule/` folder, and `debug:scheduler` lists them. Tasks has one, which sends the reminders that are due, every minute
+- In production the jobs are run by a second service beside the app, `worker` in `compose.prod.yaml`: the same image, running `messenger:consume scheduler_default --bus=schedule.bus`. It ends itself after an hour, or once it has grown, and is started again
+- The worker hands a job to `schedule.bus`, which has no transaction around what it handles: a job talks to the world outside, and would keep the database to itself meanwhile. The commands a job sends go through the command bus as always, each in a transaction of its own
+- A job must stand being run late, twice or not at all for a while: the worker is away during a deploy, and after a restart. So it works from what the models say is owed, not from having been called at a certain minute
+- In development no worker runs: a job has a console command of its own to run it once (`just remind`)
+- Beyond the tests the worker is tried against the production image: a task that is due two minutes on reminds a real browser by itself
+
 ## Notifications
 - Lares sends its notifications itself, by Web Push (`minishlink/web-push`): a notice is encrypted for the one browser it goes to, signed with Lares's own pair of keys, and posted to the address that browser has at its maker's push service. The service sees who sends, and nothing of what
 - The pair of keys and a contact for the push services are in `.env` (`PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY`, `PUSH_CONTACT`); `lares-console lares:push:keys` makes a pair. Without all three nothing about notifications is shown or sent. With another pair, every browser has to allow them anew
@@ -224,7 +235,7 @@ backup) is kept in the infrastructure repository, not here.
 - Where a browser takes notifications (`Device\Subscription`) is kept with its remembered device and goes with it. Its address has to be at one of the browser makers' domains: Lares posts there, so it posts to nobody else, whatever a page claims. Domains and not single machines, since a maker moves its service to another name without notice
 - A device is asked in `/user/settings`, in "Notifications on this device" (`push_controller.ts`): a button to allow them, one to send a test, one to stop. Which of these shows is the browser's to say, so the page shows none until its script has asked; and when the browser and Lares disagree on whether the device takes them, Lares is told what the browser says
 - A browser's first subscription can take a while, when it has to make itself known to its push service: the card is busy until it has answered
-- So far the test from the settings is the only notice that is sent: nothing sends on a schedule yet
+- A notice goes to one device (`Notifier::toDevice()`, as the test from the settings does) or to every device of a person that takes them (`toPerson()`, as a task's reminder does)
 - The tests send to a stand-in that keeps what it is handed (`StandInSender`). The real sender is tried against a made-up push service, with the real encryption
 - Beyond the tests it is tried in a real browser against the production image: the test notice goes out through the browser maker's real push service and comes back to the worker
 

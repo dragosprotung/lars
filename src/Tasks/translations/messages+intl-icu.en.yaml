@@ -268,3 +268,11 @@ tasks:
         only_mine: Only for me
         save: Save the filter
         remove: "Remove “{name}”"
+    reminder:
+        due: "{time, select, none {Due today.} other {Due now, at {time}.}}"
+        before: "{days, plural, one {Due tomorrow: {day}.} other {Due in # days: {day}.}}"
+        after: "{days, plural, one {Still to do. It was due yesterday: {day}.} other {Still to do. It was due # days ago: {day}.}}"
+        start: "Time to start. It is due {day}."
+        check_again: "Look at it again today."
+        check_again_for: "Look at it again today. It waits: {reason}"
+        step: "A step of “{task}”, for today."

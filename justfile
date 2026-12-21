@@ -102,6 +102,11 @@ migration:
 tasks-sample:
     {{ php }} bin/console tasks:sample
 
+# Send the reminders that are due now, once: what the worker does every minute in production
+[group('dev')]
+remind:
+    {{ php }} bin/console tasks:remind
+
 # What is behind upstream, for the monthly upgrade
 [group('dev')]
 outdated:

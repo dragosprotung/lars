@@ -268,3 +268,11 @@ tasks:
         only_mine: Nur für mich
         save: Filter speichern
         remove: "„{name}“ entfernen"
+    reminder:
+        due: "{time, select, none {Heute fällig.} other {Jetzt fällig, um {time}.}}"
+        before: "{days, plural, one {Morgen fällig: {day}.} other {In # Tagen fällig: {day}.}}"
+        after: "{days, plural, one {Noch offen. War gestern fällig: {day}.} other {Noch offen. War vor # Tagen fällig: {day}.}}"
+        start: "Zeit anzufangen. Fällig {day}."
+        check_again: "Sieh es dir heute noch einmal an."
+        check_again_for: "Sieh es dir heute noch einmal an. Es wartet: {reason}"
+        step: "Ein Schritt von „{task}“, für heute."

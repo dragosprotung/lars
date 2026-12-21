@@ -268,3 +268,11 @@ tasks:
         only_mine: Doar pentru mine
         save: Salvează filtrul
         remove: "Elimină „{name}”"
+    reminder:
+        due: "{time, select, none {Scadent azi.} other {Scadent acum, la {time}.}}"
+        before: "{days, plural, one {Scadent mâine: {day}.} few {Scadent în # zile: {day}.} other {Scadent în # de zile: {day}.}}"
+        after: "{days, plural, one {Încă de făcut. Era scadent ieri: {day}.} few {Încă de făcut. Era scadent acum # zile: {day}.} other {Încă de făcut. Era scadent acum # de zile: {day}.}}"
+        start: "E timpul să începi. Scadent {day}."
+        check_again: "Uită-te din nou azi."
+        check_again_for: "Uită-te din nou azi. Așteaptă: {reason}"
+        step: "Un pas din „{task}”, pentru azi."

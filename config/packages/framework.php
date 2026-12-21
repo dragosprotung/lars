@@ -30,6 +30,10 @@ return App::config([
             'default_bus' => 'command.bus',
             'buses' => [
                 'command.bus' => ['middleware' => ['doctrine_transaction']],
+                // What runs by the clock is handed to this one by the worker (`--bus=schedule.bus`), with no transaction
+                // around it: such a job talks to the world outside, and would keep the database to itself meanwhile.
+                // The commands it sends go through the command bus, each in a transaction of its own.
+                'schedule.bus' => [],
             ],
         ],
         // For the sign-out form. The token is kept in the session, which someone signed in has anyway.

@@ -18,7 +18,7 @@ services:
       # it runs this command in this container, which writes one fresh copy of the database for it to pack.
       docker-volume-backup.exec-label: lares
       docker-volume-backup.archive-pre: lares-console lares:database:copy /app/data/backup/lares.sqlite
-    environment:
+    environment: &environment
       APP_SECRET: ${APP_SECRET?see .env.dist}
       IMMICH_URL: ${IMMICH_URL:-}
       IMMICH_API_KEY: ${IMMICH_API_KEY:-}
@@ -43,6 +43,23 @@ services:
       services:
         aliases:
           - lares
+
+  # What Lares does by the clock. Every minute it sends the reminders that are due.
+  # It ends itself after an hour or once it has grown, and is started again: a long-running PHP process is not kept for good.
+  worker:
+    image: lares/app
+    restart: unless-stopped
+    command: ["lares-console", "messenger:consume", "scheduler_default", "--bus=schedule.bus", "--time-limit=3600", "--memory-limit=128M"]
+    # The app's start brings the database up to date, so it goes first.
+    depends_on:
+      - app
+    environment: *environment
+    dns:
+      - 10.83.1.1
+    volumes:
+      - ../data:/app/data
+    networks:
+      - services
 
 # The network of the server's other services, so Lares reaches them by name.
 networks:
