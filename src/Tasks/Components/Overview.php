@@ -10,16 +10,21 @@ use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Household;
 use Lares\Core\Model\Person;
 use Lares\Core\Projection\People;
+use Lares\Tasks\Components\Overview\Finding;
 use Lares\Tasks\Components\Overview\Ticking;
 use Lares\Tasks\Components\Overview\Wording;
 use Lares\Tasks\Controller\OverviewController;
 use Lares\Tasks\Model;
+use Lares\Tasks\Model\Filter;
+use Lares\Tasks\Model\Filter\Conditions;
 use Lares\Tasks\Model\Overview\Part;
 use Lares\Tasks\Model\Overview\Row;
 use Lares\Tasks\Model\Overview\Whose;
 use Lares\Tasks\Model\Round;
+use Lares\Tasks\Model\Round\State;
 use Lares\Tasks\Projection\Rounds;
 use Psl\Iter;
+use Psl\Str;
 use Psl\Vec;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -52,6 +57,33 @@ final class Overview
     #[LiveProp(writable: true, url: true)]
     public bool $done = false;
 
+    // The words the list is searched for.
+    #[LiveProp(writable: true, url: true)]
+    public string $q = '';
+
+    // The ids of the tags the list is narrowed down to, with commas between them.
+    #[LiveProp(writable: true, url: true)]
+    public string $tags = '';
+
+    // The states the list is narrowed down to, with commas between them. None: everything that has not ended.
+    #[LiveProp(writable: true, url: true)]
+    public string $states = '';
+
+    // Due within that many days from today. Nothing for no such limit.
+    #[LiveProp(writable: true, url: true)]
+    public string $within = '';
+
+    // Due on that day or later, and on that day or earlier: each written as 2026-12-20, or nothing.
+    #[LiveProp(writable: true, url: true)]
+    public string $from = '';
+
+    #[LiveProp(writable: true, url: true)]
+    public string $until = '';
+
+    // Whether the search field and the filters are shown: on the phone both are hidden until asked for.
+    #[LiveProp(writable: true)]
+    public bool $searching = false;
+
     // The task whose tick waits to hear who did it.
     #[LiveProp]
     public string $asking = '';
@@ -70,20 +102,114 @@ final class Overview
         private readonly Wording $wording,
         private readonly Ticking $ticking,
         private readonly UrlGeneratorInterface $urls,
+        private readonly Finding $find,
     ) {}
 
     public function overview(): Model\Overview
     {
         $now = $this->clock->now();
-        $overview = Model\Overview::of(
-            $this->rounds->open(),
-            $this->rounds->doneOn(Day::containing($now)),
-            $this->listed(),
-            $now,
-        );
+        $conditions = $this->conditions();
 
-        return $this->done ? $overview : $overview->withoutDone();
+        // What has ended is read only when it is asked for; otherwise what was done today is, for the switch.
+        $ended = match (true) {
+            $conditions->wantsEnded() => $this->rounds->ended(),
+            $conditions->narrows() => [],
+            default => $this->rounds->doneOn(Day::containing($now)),
+        };
+
+        $overview = Model\Overview::of($this->rounds->open(), $ended, $this->listed(), $conditions, $now);
+
+        return $this->done || $conditions->wantsEnded() ? $overview : $overview->withoutDone();
     }
+
+    // What the list is narrowed down to, as the address has it.
+    public function conditions(): Conditions
+    {
+        return $this->find->conditions(
+            $this->q,
+            $this->tags,
+            $this->states,
+            [$this->within, $this->from, $this->until],
+            $this->whose,
+        );
+    }
+
+    // The saved filters, the tags and the states to choose from, and which of them are chosen.
+    public function finding(): Finding
+    {
+        return $this->find;
+    }
+
+    /**
+     * @return list<Filter> The household's saved filters, and the own ones of whoever looks.
+     */
+    public function filters(): array
+    {
+        return $this->find->filters($this->me());
+    }
+
+    // The search field and the filters are shown, or put away again.
+    #[LiveAction]
+    public function search(): void
+    {
+        $this->searching = !$this->searching;
+    }
+
+    // Narrows the list down by one more tag or state, or no longer by it.
+    #[LiveAction]
+    public function toggle(#[LiveArg] string $in, #[LiveArg] string $value): void
+    {
+        if ($in === 'tags') {
+            $this->tags = Finding::toggled($this->tags, $value);
+        }
+
+        if ($in === 'states') {
+            $this->states = Finding::toggled($this->states, $value);
+        }
+    }
+
+    // A saved filter is pressed: the list is narrowed down as it says. Pressed again, it no longer is.
+    #[LiveAction]
+    public function apply(#[LiveArg] string $filter): void
+    {
+        $saved = Iter\search($this->filters(), static fn(Filter $one): bool => $one->id()->asString() === $filter);
+
+        if ($saved === null || $saved->conditions()->isSameAs($this->conditions())) {
+            $this->clear();
+            $this->whose = '';
+
+            return;
+        }
+
+        $conditions = $saved->conditions();
+        $this->q = $conditions->text;
+        $this->tags = Str\join($conditions->tags, glue: ',');
+        $this->states = Str\join(
+            Vec\map($conditions->states, static fn(State $state): string => $state->value),
+            glue: ',',
+        );
+        $this->within = $conditions->withinDays === null ? '' : (string) $conditions->withinDays;
+        $this->from = $conditions->from?->asString() ?? '';
+        $this->until = $conditions->until?->asString() ?? '';
+        $this->whose = $conditions->whose;
+    }
+
+    // Everything the list is narrowed down by is let go. Whose tasks it lists stays as it is.
+    #[LiveAction]
+    public function clear(): void
+    {
+        [$this->q, $this->tags, $this->states, $this->within, $this->from, $this->until] = ['', '', '', '', '', ''];
+    }
+
+    #[LiveAction]
+    public function forget(#[LiveArg] string $filter): void
+    {
+        $this->find->forget($filter, $this->me());
+    }
+
+    // A filter was saved: it is among the chips now.
+    #[LiveListener('filters:changed')]
+    public function saved(): void {}
 
     // The words for a row's marks, its tags and a month.
     public function words(): Wording

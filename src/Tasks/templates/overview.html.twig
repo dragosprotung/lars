@@ -3,7 +3,7 @@
 {% block title %}{{ 'tasks.title'|trans }} · Lares{% endblock %}
 
 {% block content %}
-    <div class="tasks" data-controller="tasks" data-action="visibilitychange@document->tasks#seen keydown@window->tasks#key turbo:frame-load->tasks#mark tasks:open->tasks#open tasks:shut->tasks#shut">
+    <div class="tasks" data-controller="tasks" data-action="visibilitychange@document->tasks#seen keydown@window->tasks#key turbo:frame-load->tasks#mark tasks:open->tasks#open tasks:shut->tasks#shut tasks:find@window->tasks#find">
         <twig:Tasks:Components:Overview data-tasks-target="list" />
         {{ include('@Tasks/task.html.twig') }}
 
@@ -22,6 +22,11 @@
         </a>
         <button class="frame-foot-main" type="button" aria-label="{{ 'tasks.add.open'|trans }}" data-action="frame#sheet" data-frame-sheet-param="tasks-add">
             <twig:ux:icon name="lucide:plus" />
+        </button>
+        {# The bar is outside the page's own part, so it asks through the window. #}
+        <button class="frame-foot-item" type="button" data-controller="say" data-action="say#it" data-say-what-value="tasks:find">
+            <twig:ux:icon name="lucide:search" />
+            <span>{{ 'tasks.foot.search'|trans }}</span>
         </button>
     </nav>
 {% endblock %}

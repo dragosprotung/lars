@@ -54,6 +54,13 @@ export default class extends Controller<HTMLElement> {
     this.form?.removeEventListener("reset", this.restore);
   }
 
+  // The server drew the picker with another day than before: that day is the one that counts now.
+  startValueChanged(_now: string, before: string | undefined): void {
+    if (before !== undefined && this.chosenValue !== this.startValue) {
+      this.chosenValue = this.startValue;
+    }
+  }
+
   chosenValueChanged(): void {
     this.inputTarget.value = this.chosenValue;
     this.draw();

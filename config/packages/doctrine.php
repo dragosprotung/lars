@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Lares\Core\Infrastructure\Doctrine\ClockTimeType;
 use Lares\Core\Infrastructure\Doctrine\DayType;
 use Lares\Core\Infrastructure\Doctrine\UlidType;
+use Lares\Tasks\Infrastructure\Doctrine\ConditionsType;
 use Lares\Tasks\Infrastructure\Doctrine\RemindersType;
 use Lares\Tasks\Infrastructure\Doctrine\RepeatType;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
@@ -21,6 +22,7 @@ return App::config([
                 ClockTimeType::NAME => ClockTimeType::class,
                 RepeatType::NAME => RepeatType::class,
                 RemindersType::NAME => RemindersType::class,
+                ConditionsType::NAME => ConditionsType::class,
             ],
         ],
         'orm' => [

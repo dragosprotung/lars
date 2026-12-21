@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Core\Form;
 
+use Lares\Core\Clock;
+use Lares\Core\Components\DayPicker;
 use Lares\Core\Form\DayType;
 use Lares\Core\Form\PeopleType;
 use Lares\Core\Model\Calendar\Day;
@@ -19,6 +21,7 @@ use Symfony\Component\Form\ChoiceList\View\ChoiceView;
 use Symfony\Component\Form\FormFactoryInterface;
 
 #[CoversClass(DayType::class)]
+#[CoversClass(DayPicker::class)]
 #[CoversClass(PeopleType::class)]
 final class FieldsTest extends KernelTestCase
 {
@@ -71,11 +74,11 @@ final class FieldsTest extends KernelTestCase
     {
         self::mockTime($now . ' Europe/Berlin');
 
-        $vars = $this->getContainerService(FormFactoryInterface::class)->create(DayType::class)->createView()->vars;
+        $picker = new DayPicker($this->getContainerService(Clock::class));
 
-        self::assertSame(Str\slice($now, offset: 0, length: 10), $vars['today']);
-        self::assertSame($tomorrow, $vars['tomorrow']);
-        self::assertSame($nextWeek, $vars['next_week']);
+        self::assertSame(Str\slice($now, offset: 0, length: 10), $picker->today());
+        self::assertSame($tomorrow, $picker->tomorrow());
+        self::assertSame($nextWeek, $picker->nextWeek());
     }
 
     public function testPeopleAreChosenFromEveryoneOfTheHouseByTheirId(): void

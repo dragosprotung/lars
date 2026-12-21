@@ -73,23 +73,9 @@
     {%- endif -%}
 {%- endblock form_help -%}
 
-{# A day or none: a few near days to press, and a calendar that the script draws (day_controller.ts). #}
+{# A day or none, picked with the day picker, which is a component of its own so that it can be drawn without a form too. #}
 {%- block day_widget -%}
-    {%- set near = [today, tomorrow, next_week, ''] -%}
-    <div class="day" data-controller="day" data-day-chosen-value="{{ value }}" data-day-start-value="{{ value }}" data-day-today-value="{{ today }}" data-day-other-value="{{ 'core.day.other'|trans }}" data-day-earlier-value="{{ 'core.day.earlier'|trans }}" data-day-later-value="{{ 'core.day.later'|trans }}">
-        <input type="hidden" id="{{ id }}" name="{{ full_name }}" value="{{ value }}" data-day-target="input">
-        <div class="day-choices">
-            <button class="day-choice" type="button" aria-pressed="{{ value == today ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ today }}" data-day-target="choice">{{ 'core.day.today'|trans }}</button>
-            <button class="day-choice" type="button" aria-pressed="{{ value == tomorrow ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ tomorrow }}" data-day-target="choice">{{ 'core.day.tomorrow'|trans }}</button>
-            <button class="day-choice" type="button" aria-pressed="{{ value == next_week and next_week != tomorrow ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ next_week }}" data-day-target="choice">{{ 'core.day.next_week'|trans }}</button>
-            <button class="day-choice" type="button" aria-pressed="{{ value == '' ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="" data-day-target="choice">{{ 'core.day.none'|trans }}</button>
-            <button class="day-choice" type="button" aria-pressed="{{ value in near ? 'false' : 'true' }}" aria-expanded="false" data-action="day#toggle" data-day-target="other">
-                <twig:ux:icon name="lucide:calendar-days" />
-                <span data-day-target="label" data-live-ignore>{{ 'core.day.other'|trans }}</span>
-            </button>
-        </div>
-        <div class="day-calendar" data-day-target="calendar" data-live-ignore hidden></div>
-    </div>
+    <twig:Core:Components:DayPicker id="{{ id }}" name="{{ full_name }}" value="{{ value }}" />
 {%- endblock day_widget -%}
 
 {# People to press on or off, each drawn with their avatar. #}
@@ -176,3 +162,12 @@
         {{- block('form_label') -}}
     {%- endif -%}
 {%- endblock choice_label -%}
+
+{# Something that is on or off: a switch with its words beside it, in one row. #}
+{%- block checkbox_row -%}
+    <label class="switch">
+        <input class="sr-only" type="checkbox" id="{{ id }}" name="{{ full_name }}" value="{{ value|default('1') }}"{% if checked %} checked{% endif %}>
+        <i aria-hidden="true"></i>
+        {{ field_label(form) }}
+    </label>
+{%- endblock checkbox_row -%}

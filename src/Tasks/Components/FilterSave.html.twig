@@ -1,0 +1,9 @@
+<div {{ attributes }}>
+    {{ form_start(form, {attr: {class: 'tasks-filter-save'}}) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.onlyMine) }}
+        <twig:Core:Toolkit:Button type="submit" variant="outline" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+            {{ 'tasks.filters.save'|trans }}
+        </twig:Core:Toolkit:Button>
+    {{ form_end(form) }}
+</div>

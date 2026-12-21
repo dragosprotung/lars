@@ -1,15 +1,110 @@
 {% set overview = this.overview %}
+{% set conditions = this.conditions %}
+{% set narrowed = conditions.narrows %}
+{% set find = this.finding %}
+{% set filters = this.filters %}
+{% set kept = {q: q, tags: tags, states: states, within: within, from: from, until: until, whose: whose} %}
 
-<div {{ attributes.defaults({class: 'tasks-list', 'data-poll': 'delay(60000)|$render'}) }}>
+<div {{ attributes.defaults({class: 'tasks-list', 'data-poll': 'delay(60000)|$render'}) }}{% if searching or narrowed %} data-searching{% endif %}>
     <header class="tasks-toolbar">
-        <div class="flex items-center justify-between gap-3">
+        <div class="tasks-toolbar-top">
             <h1 class="tasks-title">{{ 'tasks.title'|trans }}</h1>
+
+            {# On the phone the search and the filters are behind "Search" in the bar at the bottom. #}
+            <div class="tasks-find">
+                <label class="tasks-search">
+                    <twig:ux:icon name="lucide:search" />
+                    <input type="search" value="{{ q }}" placeholder="{{ 'tasks.find.search'|trans }}" aria-label="{{ 'tasks.find.search'|trans }}" autocomplete="off" data-model="debounce(300)|q" data-tasks-target="search">
+                    <kbd class="tasks-key hidden md:inline-flex">/</kbd>
+                </label>
+                <button class="tasks-filters-open" type="button" aria-expanded="{{ searching ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="search">
+                    <twig:ux:icon name="lucide:sliders-horizontal" />
+                    {{ 'tasks.find.filters'|trans }}
+                </button>
+            </div>
+
             <twig:Core:Toolkit:Button class="hidden md:inline-flex" type="button" data-action="frame#sheet" data-frame-sheet-param="tasks-add">
                 <twig:ux:icon name="lucide:plus" />
                 {{ 'tasks.add.open'|trans }}
                 <kbd class="tasks-key">N</kbd>
             </twig:Core:Toolkit:Button>
         </div>
+
+        {% if searching %}
+            <div class="tasks-filters">
+                {% if find.tags is not empty %}
+                    <div class="tasks-filter">
+                        <span class="tasks-filter-name">{{ 'tasks.task.fact.tags'|trans }}</span>
+                        <div class="pick">
+                            {% for tag in find.tags %}
+                                <button class="pick-one pl-3" type="button" aria-pressed="{{ find.has(tags, tag.id.asString) ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="toggle" data-live-in-param="tags" data-live-value-param="{{ tag.id.asString }}">
+                                    <i class="pick-dot" data-colour="{{ tag.colour.value }}" aria-hidden="true"></i>
+                                    {{ tag.name }}
+                                </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="tasks-filter">
+                    <span class="tasks-filter-name">{{ 'tasks.find.states'|trans }}</span>
+                    <div class="pick">
+                        {% for state in constant('Lares\\Tasks\\Components\\Overview\\Finding::STATES') %}
+                            <button class="pick-one pl-3" type="button" aria-pressed="{{ find.has(states, state.value) ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="toggle" data-live-in-param="states" data-live-value-param="{{ state.value }}">
+                                {{ ('tasks.find.state.' ~ state.value)|trans }}
+                            </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="tasks-filter">
+                    <span class="tasks-filter-name">{{ 'tasks.task.fact.due'|trans }}</span>
+                    <div class="pick">
+                        <button class="pick-one pl-3" type="button" aria-pressed="{{ within == '' ? 'true' : 'false' }}" data-action="live#update" data-model="within" data-value="">{{ 'tasks.find.any_time'|trans }}</button>
+                        {% for days in constant('Lares\\Tasks\\Components\\Overview\\Finding::WITHIN') %}
+                            <button class="pick-one pl-3" type="button" aria-pressed="{{ within == days ? 'true' : 'false' }}" data-action="live#update" data-model="within" data-value="{{ days }}">{{ 'tasks.find.within'|trans({days: days}) }}</button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if within == '' %}
+                    <div class="tasks-filter">
+                        <span class="tasks-filter-name">{{ 'tasks.find.from'|trans }}</span>
+                        <twig:Core:Components:DayPicker value="{{ from }}" model="from" />
+                    </div>
+                    <div class="tasks-filter">
+                        <span class="tasks-filter-name">{{ 'tasks.find.until'|trans }}</span>
+                        <twig:Core:Components:DayPicker value="{{ until }}" model="until" />
+                    </div>
+                {% endif %}
+
+                {% if narrowed or whose != '' %}
+                    <div class="tasks-filter">
+                        <span class="tasks-filter-name">{{ 'tasks.find.save_as'|trans }}</span>
+                        <twig:Tasks:Components:FilterSave :kept="kept" key="filter-save" />
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if filters is not empty or narrowed %}
+            <div class="tasks-chips">
+                {% for filter in filters %}
+                    {% set applied = filter.conditions.isSameAs(conditions) %}
+                    <button class="tasks-chip" type="button" aria-pressed="{{ applied ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="apply" data-live-filter-param="{{ filter.id.asString }}">{{ filter.name }}</button>
+                    {% if applied and searching %}
+                        <button class="tasks-chip" type="button" data-kind="forget" data-action="live#action" data-live-action-param="forget" data-live-filter-param="{{ filter.id.asString }}">
+                            <twig:ux:icon name="lucide:trash-2" />{{ 'tasks.filters.remove'|trans({name: filter.name}) }}
+                        </button>
+                    {% endif %}
+                {% endfor %}
+                {% if narrowed %}
+                    <button class="tasks-chip" type="button" data-kind="clear" data-action="live#action" data-live-action-param="clear">
+                        <twig:ux:icon name="lucide:x" />{{ 'tasks.find.clear'|trans }}
+                    </button>
+                {% endif %}
+            </div>
+        {% endif %}
 
         <div class="tasks-whose" role="group" aria-label="{{ 'tasks.whose.label'|trans }}">
             <button class="tasks-whose-one" type="button" aria-pressed="{{ this.isMine ? 'true' : 'false' }}" data-action="live#update" data-model="whose" data-value="">
@@ -26,18 +121,20 @@
             {% endfor %}
         </div>
 
-        <label class="tasks-switch">
-            <input class="sr-only" type="checkbox" data-model="done"{% if done %} checked{% endif %}>
-            <i aria-hidden="true"></i>
-            {{ 'tasks.done_today'|trans }}
-        </label>
+        {% if not narrowed %}
+            <label class="switch self-end">
+                <input class="sr-only" type="checkbox" data-model="done"{% if done %} checked{% endif %}>
+                <i aria-hidden="true"></i>
+                {{ 'tasks.done_today'|trans }}
+            </label>
+        {% endif %}
     </header>
 
     {% for group in overview.groups %}
         <section class="tasks-group" data-group="{{ group.kind.value }}">
             <h2 class="tasks-group-head">
                 <span>{{ ('tasks.group.' ~ group.kind.value)|trans }}</span>
-                <span class="tasks-count">{{ group.toDo }}</span>
+                <span class="tasks-count">{{ group.kind.value == 'ended' ? group.rows|length : group.toDo }}</span>
             </h2>
 
             {% if group.parts is empty %}
@@ -68,6 +165,6 @@
             {% endif %}
         </section>
     {% else %}
-        <p class="tasks-none">{{ 'tasks.none'|trans }}</p>
+        <p class="tasks-none">{{ (narrowed ? 'tasks.find.nothing' : 'tasks.none')|trans }}</p>
     {% endfor %}
 </div>

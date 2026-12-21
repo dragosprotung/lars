@@ -6,6 +6,7 @@ namespace Lares\Tests\Tasks\Model\Overview;
 
 use Lares\Core\Model\Calendar\ClockTime;
 use Lares\Core\Model\Person;
+use Lares\Tasks\Model\Filter\Conditions;
 use Lares\Tasks\Model\Overview;
 use Lares\Tasks\Model\Overview\Kind;
 use Lares\Tasks\Model\Overview\Row;
@@ -61,6 +62,7 @@ abstract class OverviewTestCase extends TaskTestCase
         ?Whose $whose = null,
         string $today = self::TODAY,
         string $time = '12:00',
+        ?Conditions $conditions = null,
     ): Overview {
         $rounds = Vec\map($tasks, static fn(Task $task): Round => $task->round());
 
@@ -68,6 +70,7 @@ abstract class OverviewTestCase extends TaskTestCase
             Vec\filter($rounds, static fn(Round $round): bool => !$round->isEnded()),
             Vec\filter($rounds, static fn(Round $round): bool => $round->isEnded()),
             $whose ?? Whose::mine($this->dragos),
+            $conditions ?? new Conditions(),
             self::at($today, $time),
         );
     }

@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Lares\Tasks\Model;
 
 use Lares\Core\Model\Calendar\Day;
+use Lares\Tasks\Model\Filter\Conditions;
 use Lares\Tasks\Model\Overview\Group;
 use Lares\Tasks\Model\Overview\Kind;
 use Lares\Tasks\Model\Overview\Part;
 use Lares\Tasks\Model\Overview\Row;
 use Lares\Tasks\Model\Overview\Whose;
+use Lares\Tasks\Model\Round\State;
 use Psl\DateTime\Timestamp;
 use Psl\Vec;
 
@@ -32,47 +34,31 @@ final readonly class Overview
 
     /**
      * @param list<Round> $open Every round that has not ended.
-     * @param list<Round> $doneToday The rounds that were done today.
+     * @param list<Round> $ended Rounds that have ended and are to be listed: those done today,
+     *                           or everything that has ended when the conditions ask for that.
      */
-    public static function of(array $open, array $doneToday, Whose $whose, Timestamp $now): self
+    public static function of(array $open, array $ended, Whose $whose, Conditions $conditions, Timestamp $now): self
     {
         $today = Day::containing($now);
         $rows = [];
 
         foreach ($open as $round) {
-            $rows = [
-                ...$rows,
-                ...Vec\filter(Row::ofSteps($round, $today), static fn(Row $row): bool => $whose->sees($row->people())),
-            ];
-
-            if (!$whose->sees($round->people())) {
-                continue;
-            }
-
-            $person = $whose->person();
-            $tick = $person === null ? null : $round->tickOf($person);
-
-            if ($tick === null) {
-                $rows[] = new Row($round, null, Kind::ofRound($round, $today), $round->day(), $round->isOverdue($now));
-
-                continue;
-            }
-
-            // Their part of a round that needs everyone is done, though the round is still open for the others.
-            if (Day::containing($tick->at())->equals($today)) {
-                $rows[] = new Row($round, null, Kind::Today, $round->day(), late: false, done: true);
-            }
+            $rows = [...$rows, ...Row::ofSteps($round, $today), ...Row::ofOpen($round, $whose->person(), $now)];
         }
 
-        foreach ($doneToday as $round) {
-            if (!$whose->sees($round->people())) {
-                continue;
-            }
+        // What has ended is a group of its own when it is asked for; otherwise it is what was done today.
+        $kind = $conditions->wantsEnded() ? Kind::Ended : Kind::Today;
 
-            $rows[] = new Row($round, null, Kind::Today, $round->day(), late: false, done: true);
+        foreach ($ended as $round) {
+            $rows[] = new Row($round, null, $kind, $round->day(), late: false, done: true);
         }
 
-        return new self(self::grouped($rows, $today));
+        return new self(self::grouped(Vec\filter($rows, static fn(Row $row): bool => self::keeps(
+            $row,
+            $whose,
+            $conditions,
+            $today,
+        )), $today));
     }
 
     // The same without what is done.
@@ -95,6 +81,19 @@ final readonly class Overview
         return null;
     }
 
+    // Whether a row is for whoever looks and fits what the list is narrowed down to.
+    private static function keeps(Row $row, Whose $whose, Conditions $conditions, Day $today): bool
+    {
+        $state = $row->round->state();
+
+        return (
+            $whose->sees($row->people())
+            // What was done today is listed as such, whatever states are asked for.
+            && ($row->kind === Kind::Today && $state === State::Done || $conditions->lists($state))
+            && $conditions->fits($row->round, $row->step, $row->day, $today)
+        );
+    }
+
     /**
      * @param list<Row> $rows
      *
@@ -107,7 +106,10 @@ final readonly class Overview
         foreach (Kind::cases() as $kind) {
             $ofTheKind = Vec\sort(
                 Vec\filter($rows, static fn(Row $row): bool => $row->kind === $kind),
-                static fn(Row $one, Row $other): int => $one->place() <=> $other->place(),
+                // What has ended is listed by when it did, the latest first.
+                static fn(Row $one, Row $other): int => $kind === Kind::Ended
+                    ? ($other->round->endedAt()?->getSeconds() ?? 0) <=> ($one->round->endedAt()?->getSeconds() ?? 0)
+                    : $one->place() <=> $other->place(),
             );
 
             if ($ofTheKind === []) {

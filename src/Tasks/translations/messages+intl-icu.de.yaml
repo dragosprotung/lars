@@ -4,6 +4,7 @@ tasks:
     none: Nichts zu tun.
     done_today: Heute erledigt
     foot:
+        search: Suchen
         overview: Übersicht
     whose:
         label: Wessen Aufgaben
@@ -19,6 +20,7 @@ tasks:
         later: Später
         no-date: Ohne Datum
         waiting: Wartet
+        ended: Erledigt und geschlossen
     row:
         tick: "Erledigt: {title}"
         who: Wer hat es gemacht?
@@ -49,6 +51,7 @@ tasks:
         cancel: Abbrechen
         save: Hinzufügen
     said:
+        filter_saved: Filter gespeichert.
         saved: Gespeichert.
         tag_added: Etikett hinzugefügt.
         tag_changed: Etikett geändert.
@@ -244,3 +247,24 @@ tasks:
         colour: Farbe
         add: Etikett hinzufügen
         taken: Ein Etikett mit diesem Namen gibt es schon.
+    find:
+        search: Suchen
+        filters: Filter
+        clear: Zurücksetzen
+        states: Zustand
+        state:
+            in-progress: In Arbeit
+            waiting: Wartet
+            done: Erledigt
+            closed: Geschlossen
+        any_time: Jederzeit
+        within: "Nächste {days} Tage"
+        from: Fällig ab
+        until: Fällig bis
+        save_as: Diese Ansicht speichern
+        nothing: Nichts passt.
+    filters:
+        name: Name
+        only_mine: Nur für mich
+        save: Filter speichern
+        remove: "„{name}“ entfernen"

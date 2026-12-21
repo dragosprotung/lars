@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="tasks_filter" name="Lares\Tasks\Model\Filter">
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="name" column="name" type="string" length="40" nullable="false"/>
+        <field name="conditions" column="conditions" type="tasks_conditions" nullable="false"/>
+        <field name="owner" column="owner" type="ulid" nullable="true"/>
+        <field name="createdAt" column="created_at" type="integer" nullable="false"/>
+    </entity>
+</doctrine-mapping>

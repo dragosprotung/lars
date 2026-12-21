@@ -4,6 +4,7 @@ tasks:
     none: Nothing to do.
     done_today: Done today
     foot:
+        search: Search
         overview: Overview
     whose:
         label: Whose tasks
@@ -19,6 +20,7 @@ tasks:
         later: Later
         no-date: No date
         waiting: Waiting
+        ended: Done and closed
     row:
         tick: "Done: {title}"
         who: Who did it?
@@ -49,6 +51,7 @@ tasks:
         cancel: Cancel
         save: Add
     said:
+        filter_saved: Filter saved.
         saved: Saved.
         tag_added: Tag added.
         tag_changed: Tag changed.
@@ -244,3 +247,24 @@ tasks:
         colour: Colour
         add: Add the tag
         taken: There is a tag of that name already.
+    find:
+        search: Search
+        filters: Filters
+        clear: Clear
+        states: State
+        state:
+            in-progress: In progress
+            waiting: Waiting
+            done: Done
+            closed: Closed
+        any_time: Any time
+        within: "Next {days} days"
+        from: Due from
+        until: Due until
+        save_as: Save this view
+        nothing: Nothing fits.
+    filters:
+        name: Name
+        only_mine: Only for me
+        save: Save the filter
+        remove: "Remove “{name}”"

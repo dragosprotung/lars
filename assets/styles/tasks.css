@@ -16,6 +16,78 @@
     @apply inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-current px-1 font-mono text-[0.65rem] opacity-60;
   }
 
+  /*
+   * Searching and filtering. On a computer the field sits beside the title; on the phone it is put away
+   * with the filters until "Search" in the bar at the bottom is pressed, or the list is narrowed down.
+   */
+  .tasks-toolbar-top {
+    @apply flex flex-wrap items-center gap-3;
+  }
+  .tasks-toolbar-top > .tasks-title {
+    @apply mr-auto;
+  }
+  .tasks-find {
+    @apply order-last hidden w-full items-center gap-2 md:order-none md:flex md:w-auto;
+  }
+  .tasks-list[data-searching] .tasks-find {
+    @apply flex;
+  }
+  .tasks-search {
+    @apply flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg border border-input px-3 text-sm md:w-56 md:flex-none;
+  }
+  .tasks-search:focus-within {
+    @apply border-ring ring-3 ring-ring/50;
+  }
+  .tasks-search svg {
+    @apply size-4 shrink-0 text-muted-foreground;
+  }
+  .tasks-search input {
+    @apply min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground;
+  }
+  .tasks-search input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .tasks-filters-open {
+    @apply inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium;
+  }
+  .tasks-filters-open[aria-expanded="true"] {
+    @apply border-foreground;
+  }
+  .tasks-filters-open svg {
+    @apply size-4;
+  }
+  .tasks-filters {
+    @apply flex flex-col gap-3 border-y border-border py-3;
+  }
+  .tasks-filter {
+    @apply flex flex-col gap-1.5;
+  }
+  .tasks-filter-name {
+    @apply text-xs font-semibold tracking-wider text-muted-foreground uppercase;
+  }
+  .tasks-filter-save {
+    @apply flex flex-wrap items-end gap-3;
+  }
+  .tasks-filter-save > [data-slot="field"] {
+    @apply w-auto min-w-40 flex-1;
+  }
+  .tasks-chips {
+    @apply flex items-center gap-2 overflow-x-auto;
+    scrollbar-width: none;
+  }
+  .tasks-chip {
+    @apply inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border px-3 text-sm whitespace-nowrap;
+  }
+  .tasks-chip[aria-pressed="true"] {
+    @apply border-foreground bg-foreground text-background;
+  }
+  .tasks-chip:is([data-kind="clear"], [data-kind="forget"]) {
+    @apply border-transparent text-muted-foreground hover:text-foreground;
+  }
+  .tasks-chip svg {
+    @apply size-3.5;
+  }
+
   /* Whose tasks: a row of names that scrolls sideways when it has to, the chosen one underlined. */
   .tasks-whose {
     @apply flex gap-5 overflow-x-auto border-b border-border;
@@ -27,19 +99,6 @@
   .tasks-whose-one[aria-pressed="true"] {
     @apply border-foreground text-foreground;
   }
-  .tasks-switch {
-    @apply inline-flex cursor-pointer items-center gap-2 self-end text-sm text-muted-foreground select-none;
-  }
-  .tasks-switch i {
-    @apply relative h-5 w-9 rounded-full bg-input transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-background after:shadow-sm after:transition-transform;
-  }
-  .tasks-switch:has(:checked) i {
-    @apply bg-foreground after:translate-x-4;
-  }
-  .tasks-switch:has(:focus-visible) i {
-    @apply ring-3 ring-ring/50;
-  }
-
   .tasks-group {
     @apply flex flex-col gap-1.5;
   }

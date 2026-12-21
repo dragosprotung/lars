@@ -20,6 +20,11 @@ interface Rounds
      */
     public function doneOn(Day $day): array;
 
+    /**
+     * @return list<Round> The latest rounds of the tasks that have ended, done or closed: the latest first, and not more than a few hundred.
+     */
+    public function ended(): array;
+
     // The latest round of a task: the open one, or the last one of a task that has ended. Null when there is no such task.
     public function latestOf(Task\Id $task): ?Round;
 }

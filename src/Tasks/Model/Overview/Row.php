@@ -11,6 +11,7 @@ use Lares\Tasks\Model\Round\State;
 use Lares\Tasks\Model\Step;
 use Lares\Tasks\Model\Task;
 use Lares\Tasks\Model\Task\Priority;
+use Psl\DateTime\Timestamp;
 use Psl\Str;
 
 // One line of the overview: a round to do, or one step of it that has a day of its own.
@@ -49,6 +50,28 @@ final readonly class Row
         }
 
         return $rows;
+    }
+
+    /**
+     * The row of a round that has not ended, as that person sees it. Null lists it for everyone.
+     * Someone who has done their part of a round that needs everyone sees it as done on that day, and not at all after.
+     *
+     * @return list<self> One row, or none.
+     */
+    public static function ofOpen(Round $round, ?Person\Id $viewer, Timestamp $now): array
+    {
+        $today = Day::containing($now);
+        $tick = $viewer === null ? null : $round->tickOf($viewer);
+
+        if ($tick === null) {
+            return [new self($round, null, Kind::ofRound($round, $today), $round->day(), $round->isOverdue($now))];
+        }
+
+        return (
+            Day::containing($tick->at())->equals($today)
+                ? [new self($round, null, Kind::Today, $round->day(), late: false, done: true)]
+                : []
+        );
     }
 
     public function task(): Task

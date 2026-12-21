@@ -8,6 +8,7 @@ use Lares\Core\Clock;
 use Lares\Core\Command\CommandBus;
 use Lares\Core\Projection\People;
 use Lares\Tasks\Infrastructure\Console\Sample;
+use Lares\Tasks\Model\Filter\Conditions;
 use Lares\Tasks\Model\Overview;
 use Lares\Tasks\Model\Overview\Kind;
 use Lares\Tasks\Model\Overview\Whose;
@@ -46,12 +47,12 @@ final class SampleTest extends KernelTestCase
 
         self::assertSame(Command::SUCCESS, $sample($io));
 
-        $overview = Overview::of($rounds->open(), [], Whose::everyone(), $clock->now());
+        $overview = Overview::of($rounds->open(), [], Whose::everyone(), new Conditions(), $clock->now());
 
-        self::assertSame(Kind::cases(), Vec\map(
-            $overview->groups,
-            static fn(Overview\Group $group): Kind => $group->kind,
-        ));
+        self::assertSame(
+            Vec\filter(Kind::cases(), static fn(Kind $kind): bool => $kind !== Kind::Ended),
+            Vec\map($overview->groups, static fn(Overview\Group $group): Kind => $group->kind),
+        );
         self::assertCount(23, $rounds->open());
         self::assertSame(['Tech', 'Kids'], $this->tagsOf('Free up space on the phones'));
         self::assertSame(Command::FAILURE, $sample($io));

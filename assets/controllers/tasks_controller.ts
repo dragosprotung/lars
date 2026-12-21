@@ -13,10 +13,11 @@ const text = (held: FormDataEntryValue | null): string => (typeof held === "stri
  * and knows the keys: N adds a task, Escape closes the one that is open.
  */
 export default class extends Controller<HTMLElement> {
-  static override targets = ["list", "frame"];
+  static override targets = ["list", "frame", "search"];
 
   declare readonly listTarget: HTMLElement;
   declare readonly frameTarget: HTMLElement;
+  declare readonly searchTarget: HTMLInputElement;
 
   override async connect(): Promise<void> {
     this.mark();
@@ -75,6 +76,16 @@ export default class extends Controller<HTMLElement> {
     }
   }
 
+  // Puts the cursor into the search field. Where the field is put away, as on the phone, it is shown first, with the filters.
+  async find(): Promise<void> {
+    if (this.searchTarget.offsetParent === null) {
+      const list = await getComponent(this.listTarget);
+      await list.action("search");
+    }
+
+    this.searchTarget.focus();
+  }
+
   // "More" in the short form: the editor opens with what the form holds, which is carried in the address.
   more(event: Event): void {
     const form = event.target instanceof Element ? event.target.closest("form") : null;
@@ -129,6 +140,13 @@ export default class extends Controller<HTMLElement> {
       (event.target instanceof Element && event.target.closest(TYPING) !== null) ||
       document.querySelector("dialog[open]") !== null
     ) {
+      return;
+    }
+
+    if (event.key === "/") {
+      event.preventDefault();
+      void this.find();
+
       return;
     }
 

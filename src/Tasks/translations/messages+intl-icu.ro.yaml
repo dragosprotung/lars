@@ -4,6 +4,7 @@ tasks:
     none: Nimic de făcut.
     done_today: Făcute azi
     foot:
+        search: Caută
         overview: Listă
     whose:
         label: Ale cui sarcini
@@ -19,6 +20,7 @@ tasks:
         later: Mai târziu
         no-date: Fără dată
         waiting: În așteptare
+        ended: Făcute și închise
     row:
         tick: "Gata: {title}"
         who: Cine a făcut-o?
@@ -49,6 +51,7 @@ tasks:
         cancel: Renunță
         save: Adaugă
     said:
+        filter_saved: Filtru salvat.
         saved: Salvat.
         tag_added: Etichetă adăugată.
         tag_changed: Etichetă schimbată.
@@ -244,3 +247,24 @@ tasks:
         colour: Culoare
         add: Adaugă eticheta
         taken: Există deja o etichetă cu acest nume.
+    find:
+        search: Caută
+        filters: Filtre
+        clear: Golește
+        states: Stare
+        state:
+            in-progress: În lucru
+            waiting: În așteptare
+            done: Făcute
+            closed: Închise
+        any_time: Oricând
+        within: "{days, plural, few {Următoarele # zile} other {Următoarele # de zile}}"
+        from: Termen de la
+        until: Termen până la
+        save_as: Salvează această vedere
+        nothing: Nimic nu se potrivește.
+    filters:
+        name: Nume
+        only_mine: Doar pentru mine
+        save: Salvează filtrul
+        remove: "Elimină „{name}”"

@@ -22,6 +22,9 @@ enum Kind: string
     case NoDate = 'no-date';
     case Waiting = 'waiting';
 
+    // Only when asked for: what has ended, done or closed, the latest first.
+    case Ended = 'ended';
+
     // The group of a round: by its state when it is in progress or waiting, by its day otherwise.
     public static function ofRound(Round $round, Day $today): self
     {

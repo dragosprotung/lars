@@ -39,6 +39,10 @@ final readonly class Wording
     {
         $today = Day::containing($this->clock->now());
 
+        if ($row->kind === Kind::Ended) {
+            return Vec\filter_nulls([$this->ended($row->round)]);
+        }
+
         if ($row->done) {
             return Vec\filter_nulls([$this->back($row->round, $today)]);
         }
@@ -85,6 +89,16 @@ final readonly class Wording
     public function part(Part $part): string
     {
         return $part->month === null ? (string) $part->year : $this->dates->month($part->year, $part->month);
+    }
+
+    // How a task ended, and when.
+    private function ended(Round $round): ?Mark
+    {
+        $at = $round->endedAt();
+
+        return $at === null ? null : $this->mark('ended', '', 'tasks.task.state.' . $round->state()->value, [
+                'when' => $this->dates->moment($at),
+            ]);
     }
 
     // When a round that was done comes back, for a task that repeats.

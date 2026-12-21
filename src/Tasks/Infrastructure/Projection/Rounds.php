@@ -16,6 +16,9 @@ use Psl\Type;
 
 final readonly class Rounds implements RoundsInterface
 {
+    // What has ended is looked through in memory, so only the latest of it is read.
+    private const int ENDED_AT_MOST = 300;
+
     public function __construct(
         private EntityManagerInterface $entityManager,
     ) {}
@@ -54,6 +57,24 @@ final readonly class Rounds implements RoundsInterface
                     ->setParameter('done', State::Done->value)
                     ->setParameter('from', $day->at($midnight)->getSeconds())
                     ->setParameter('until', $day->plusDays(1)->at($midnight)->getSeconds())
+                    ->getResult(),
+            );
+    }
+
+    #[Override]
+    public function ended(): array
+    {
+        return Type\vec(Type\instance_of(Round::class))
+            ->coerce(
+                $this->entityManager
+                    ->createQuery(
+                        'SELECT round, task FROM '
+                        . Round::class
+                        . ' round JOIN round.task task'
+                        . ' WHERE task.round = round AND round.state IN (:ended) ORDER BY round.endedAt DESC',
+                    )
+                    ->setParameter('ended', [State::Done->value, State::Closed->value])
+                    ->setMaxResults(self::ENDED_AT_MOST)
                     ->getResult(),
             );
     }

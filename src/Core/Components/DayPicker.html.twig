@@ -1,0 +1,19 @@
+{% set today = this.today %}
+{% set tomorrow = this.tomorrow %}
+{% set next_week = this.nextWeek %}
+{% set near = [today, tomorrow, next_week, ''] %}
+
+<div {{ attributes.defaults({class: 'day'}) }} data-controller="day" data-day-chosen-value="{{ value }}" data-day-start-value="{{ value }}" data-day-today-value="{{ today }}" data-day-other-value="{{ 'core.day.other'|trans }}" data-day-earlier-value="{{ 'core.day.earlier'|trans }}" data-day-later-value="{{ 'core.day.later'|trans }}">
+    <input type="hidden"{% if id != '' %} id="{{ id }}"{% endif %}{% if name != '' %} name="{{ name }}"{% endif %}{% if model != '' %} data-model="on(change)|{{ model }}"{% endif %} value="{{ value }}" data-day-target="input">
+    <div class="day-choices">
+        <button class="day-choice" type="button" aria-pressed="{{ value == today ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ today }}" data-day-target="choice">{{ 'core.day.today'|trans }}</button>
+        <button class="day-choice" type="button" aria-pressed="{{ value == tomorrow ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ tomorrow }}" data-day-target="choice">{{ 'core.day.tomorrow'|trans }}</button>
+        <button class="day-choice" type="button" aria-pressed="{{ value == next_week and next_week != tomorrow ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ next_week }}" data-day-target="choice">{{ 'core.day.next_week'|trans }}</button>
+        <button class="day-choice" type="button" aria-pressed="{{ value == '' ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="" data-day-target="choice">{{ 'core.day.none'|trans }}</button>
+        <button class="day-choice" type="button" aria-pressed="{{ value in near ? 'false' : 'true' }}" aria-expanded="false" data-action="day#toggle" data-day-target="other">
+            <twig:ux:icon name="lucide:calendar-days" />
+            <span data-day-target="label" data-live-ignore>{{ 'core.day.other'|trans }}</span>
+        </button>
+    </div>
+    <div class="day-calendar" data-day-target="calendar" data-live-ignore hidden></div>
+</div>
