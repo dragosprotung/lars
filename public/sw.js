@@ -1,8 +1,9 @@
 // @ts-check
 
 /*
- * The worker of the installed app. It has one job: when a page of Lares can not be fetched, which is what
+ * The worker of the installed app. It has two jobs. When a page of Lares can not be fetched, which is what
  * happens away from home and off the VPN, it answers with the "not at home" page it kept beforehand.
+ * And it shows the notifications Lares sends, and opens the screen one is about when it is pressed.
  * It keeps no other page and no data, and it leaves every request that is not the opening of a page alone.
  */
 
@@ -72,4 +73,70 @@ worker.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(answer(event));
+});
+
+/**
+ * What Lares sent, as far as it can be read. Something is shown in any case:
+ * a browser that is handed a message and shows nothing puts up a notice of its own.
+ *
+ * @param {PushMessageData | null} data
+ * @returns {{ title: string, text: string, address: string, tag: string }}
+ */
+const said = (data) => {
+  /** @type {unknown} */
+  let sent = null;
+
+  try {
+    sent = data?.json() ?? null;
+  } catch {
+    sent = null;
+  }
+
+  const read = (/** @type {string} */ field, /** @type {string} */ otherwise) => {
+    const value = typeof sent === "object" && sent !== null ? Reflect.get(sent, field) : undefined;
+
+    return typeof value === "string" && value !== "" ? value : otherwise;
+  };
+
+  return { title: read("title", "Lares"), text: read("text", ""), address: read("address", "/"), tag: read("tag", "") };
+};
+
+worker.addEventListener("push", (event) => {
+  const { title, text, address, tag } = said(event.data);
+
+  event.waitUntil(
+    worker.registration.showNotification(title, {
+      body: text,
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
+      data: { address },
+      ...(tag === "" ? {} : { tag }),
+    }),
+  );
+});
+
+/** @param {string} address */
+const lead = async (address) => {
+  const wanted = new URL(address, worker.location.origin).href;
+  const windows = await worker.clients.matchAll({ type: "window", includeUncontrolled: true });
+  const [first] = windows;
+
+  // A window of Lares that is open already is brought forward and taken there, so the app is not opened twice.
+  if (first !== undefined) {
+    await first.focus();
+    await first.navigate(wanted).catch(() => undefined);
+
+    return;
+  }
+
+  await worker.clients.openWindow(wanted);
+};
+
+worker.addEventListener("notificationclick", (event) => {
+  /** @type {unknown} */
+  const data = event.notification.data;
+  const address = typeof data === "object" && data !== null ? Reflect.get(data, "address") : undefined;
+
+  event.notification.close();
+  event.waitUntil(lead(typeof address === "string" ? address : "/"));
 });

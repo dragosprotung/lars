@@ -26,6 +26,9 @@ services:
       OIDC_WELL_KNOWN_URL: ${OIDC_WELL_KNOWN_URL:-}
       OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      PUSH_PUBLIC_KEY: ${PUSH_PUBLIC_KEY:-}
+      PUSH_PRIVATE_KEY: ${PUSH_PRIVATE_KEY:-}
+      PUSH_CONTACT: ${PUSH_CONTACT:-}
     ports:
       # php-fpm, for the web server on the same machine only.
       - "127.0.0.1:9001:9000"

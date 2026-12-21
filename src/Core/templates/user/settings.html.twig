@@ -42,6 +42,47 @@
             </twig:Core:Toolkit:Card:Content>
         </twig:Core:Toolkit:Card>
 
+        {% if push_key is not null %}
+            <twig:Core:Toolkit:Card>
+                <twig:Core:Toolkit:Card:Header>
+                    <twig:Core:Toolkit:Card:Title>{{ 'core.user.notifications.title'|trans }}</twig:Core:Toolkit:Card:Title>
+                    <twig:Core:Toolkit:Card:Description>{{ 'core.user.notifications.intro'|trans }}</twig:Core:Toolkit:Card:Description>
+                </twig:Core:Toolkit:Card:Header>
+                <twig:Core:Toolkit:Card:Content>
+                    {# Which part shows is the browser's to say: the page's script asks it, and until then none does. #}
+                    <div
+                        class="flex flex-col gap-3"
+                        data-controller="push"
+                        data-push-key-value="{{ push_key }}"
+                        data-push-token-value="{{ csrf_token('core_user_notifications') }}"
+                        data-push-known-value="{{ push_known ? 'true' : 'false' }}"
+                        data-push-allow-url-value="{{ path('core_user_notifications_allow') }}"
+                        data-push-stop-url-value="{{ path('core_user_notifications_stop') }}"
+                        data-push-test-url-value="{{ path('core_user_notifications_test') }}"
+                        data-push-said-value="{{ {
+                            allowed: 'core.user.notifications.said.allowed'|trans,
+                            stopped: 'core.user.notifications.said.stopped'|trans,
+                            sent: 'core.user.notifications.said.sent'|trans,
+                            gone: 'core.user.notifications.said.gone'|trans,
+                            failed: 'core.user.notifications.said.failed'|trans,
+                            'not-set-up': 'core.user.notifications.said.failed'|trans,
+                        }|json_encode }}"
+                    >
+                        <p class="text-muted-foreground" data-push-target="state" data-state="unsupported" hidden>{{ 'core.user.notifications.unsupported'|trans }}</p>
+                        <p class="text-muted-foreground" data-push-target="state" data-state="blocked" hidden>{{ 'core.user.notifications.blocked'|trans }}</p>
+                        <div class="flex flex-wrap items-center gap-3" data-push-target="state" data-state="off" hidden>
+                            <twig:Core:Toolkit:Button type="button" data-action="push#allow">{{ 'core.user.notifications.allow'|trans }}</twig:Core:Toolkit:Button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3" data-push-target="state" data-state="on" hidden>
+                            <p class="min-w-48 flex-1 font-medium">{{ 'core.user.notifications.on'|trans }}</p>
+                            <twig:Core:Toolkit:Button type="button" variant="outline" data-action="push#test">{{ 'core.user.notifications.test.send'|trans }}</twig:Core:Toolkit:Button>
+                            <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="push#stop">{{ 'core.user.notifications.stop'|trans }}</twig:Core:Toolkit:Button>
+                        </div>
+                    </div>
+                </twig:Core:Toolkit:Card:Content>
+            </twig:Core:Toolkit:Card>
+        {% endif %}
+
         {# Shown only to someone who has one: a token is made on the server, so there is nothing to do here without. #}
         {% if tokens is not empty %}
             <twig:Core:Toolkit:Card>

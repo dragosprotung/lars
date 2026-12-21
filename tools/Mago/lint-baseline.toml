@@ -245,3 +245,15 @@ file = "src/Tasks/Mcp/StepChange.php"
 code = "excessive-parameter-list"
 message = "Parameter list is too long."
 count = 1
+
+[[issues]]
+file = "src/Core/Model/Device.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "tests/Core/User/NotificationsTest.php"
+code = "no-literal-password"
+message = "Literal passwords or sensitive data should not be stored in code."
+count = 1

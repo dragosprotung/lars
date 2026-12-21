@@ -211,6 +211,17 @@ backup) is kept in the infrastructure repository, not here.
 - The tools are tried over `/mcp` as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
 - Beyond the tests the server is tried with the protocol's own TypeScript client against the production image, as the screens are with a real browser
 
+## Notifications
+- Lares sends its notifications itself, by Web Push (`minishlink/web-push`): a notice is encrypted for the one browser it goes to, signed with Lares's own pair of keys, and posted to the address that browser has at its maker's push service. The service sees who sends, and nothing of what
+- The pair of keys and a contact for the push services are in `.env` (`PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY`, `PUSH_CONTACT`); `lares-console lares:push:keys` makes a pair. Without all three nothing about notifications is shown or sent. With another pair, every browser has to allow them anew
+- `Core\Notification` is what the rest of the app uses: a `Notice` (a title, a text, the screen a press opens, a tag under which a later one replaces an earlier), the `Sender` that takes one to a browser and says what became of it (`Outcome`), and the `Notifier`, which sends to a device and has it take none from then on when its browser is no longer known. `Infrastructure\Notification\WebPush` is the sender
+- Where a browser takes notifications (`Device\Subscription`) is kept with its remembered device and goes with it. Its address has to be at one of the browser makers' domains: Lares posts there, so it posts to nobody else, whatever a page claims. Domains and not single machines, since a maker moves its service to another name without notice
+- A device is asked in `/user/settings`, in "Notifications on this device" (`push_controller.ts`): a button to allow them, one to send a test, one to stop. Which of these shows is the browser's to say, so the page shows none until its script has asked; and when the browser and Lares disagree on whether the device takes them, Lares is told what the browser says
+- A browser's first subscription can take a while, when it has to make itself known to its push service: the card is busy until it has answered
+- So far the test from the settings is the only notice that is sent: nothing sends on a schedule yet
+- The tests send to a stand-in that keeps what it is handed (`StandInSender`). The real sender is tried against a made-up push service, with the real encryption
+- Beyond the tests it is tried in a real browser against the production image: the test notice goes out through the browser maker's real push service and comes back to the worker
+
 ## The frame
 - Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button
 - Its look is in `assets/styles/frame.css`. It sets two sizes, `--frame-rail` and `--frame-bar`, of which one is always zero: a screen reads them to reach under the frame, as Home does with its picture
@@ -228,7 +239,8 @@ backup) is kept in the infrastructure repository, not here.
 - The icons are made from the drawings in `assets/install/` by `just install-icons` and committed in `public/`; the one with room around it is for a launcher that cuts its icons round
 - A press and hold on the installed app's icon offers two shortcuts, named in the manifest in English for everyone: "Add a task", which opens Tasks with the short form up (`/tasks?add=1`), and "Tasks"
 - `public/sw.js` is the installed app's worker, in plain JavaScript because a worker is served from the root under a name that never changes. It is type-checked, linted and formatted with the rest
-- The worker has one job: a page that can not be fetched, or does not answer within 8 seconds, is answered with the "not at home" page it kept beforehand. It keeps no other page and no data, and it leaves alone every request that is not the opening of a page, a form that is sent included
+- The worker has two jobs. A page that can not be fetched, or does not answer within 8 seconds, is answered with the "not at home" page it kept beforehand. And it shows the notifications Lares sends, and opens the screen one is about when it is pressed
+- It keeps no other page and no data, and it leaves alone every request that is not the opening of a page, a form that is sent included
 - The "not at home" page is `/offline`, open to anyone and complete in itself: no stylesheet, script, font or picture from the server, since none can be fetched when it is shown. It carries all three languages and shows the one of the last page of Lares that was open on that device (`assets/install.ts` notes it), or the browser's
 - The worker is registered in production only. It is tried in a real browser against the production image
 - The manifest, the icons and the worker are plain files, which the web server in front hands out without asking the app: they need no route and no line in `access_control`

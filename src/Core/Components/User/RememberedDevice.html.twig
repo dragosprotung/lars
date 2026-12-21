@@ -5,6 +5,9 @@
             <span class="rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-white">{{ 'core.user.devices.this_one'|trans }}</span>
         {% endif %}
         <span class="font-mono text-xs text-muted-foreground tabular-nums">{{ 'core.user.devices.last_used'|trans({when: this.lastUsed}) }}</span>
+        {% if this.shown.subscription is not null %}
+            <span class="text-xs text-muted-foreground" data-device-notifies>{{ 'core.user.devices.notifies'|trans }}</span>
+        {% endif %}
     </p>
 
     {{ form_start(form, {attr: {class: 'flex flex-wrap items-end gap-3'}}) }}

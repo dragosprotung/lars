@@ -57,6 +57,7 @@ core:
             last_used: "Zuletzt benutzt: {when}"
             sign_out: Dort abmelden
             sign_out_elsewhere: Überall sonst abmelden
+            notifies: Erhält Benachrichtigungen
         tokens:
             title: Programme, die in deinem Namen handeln
             intro: "Jedes hat ein Token von dir: Was es in Lares tut, hast du getan. Widerrufst du eines, kommt sein Programm nicht mehr hinein."
@@ -65,6 +66,24 @@ core:
             never_used: Noch nie benutzt
             end: Widerrufen
             ended: Das Token wurde widerrufen.
+        notifications:
+            title: Benachrichtigungen auf diesem Gerät
+            intro: "Lares kann dich hier an Fälliges erinnern. Jedes Gerät wird einzeln gefragt, und jedes kann sie wieder abstellen."
+            unsupported: "Dieser Browser kann keine Benachrichtigungen von Lares erhalten. Auf dem Handy installiere Lares zuerst und erlaube sie in der installierten App."
+            blocked: "Benachrichtigungen von Lares sind in diesem Browser blockiert. Erlaube sie in den Einstellungen des Browsers für diese Seite und komm dann hierher zurück."
+            allow: Benachrichtigungen erlauben
+            "on": Dieses Gerät erhält Benachrichtigungen.
+            stop: Abstellen
+            test:
+                send: Test senden
+                title: Lares
+                text: "So kommt eine Erinnerung an, {name}."
+            said:
+                allowed: Dieses Gerät erhält jetzt Benachrichtigungen.
+                stopped: Dieses Gerät erhält keine Benachrichtigungen mehr.
+                sent: Gesendet. Sie sollte gleich ankommen.
+                gone: Der Browser nimmt sie nicht mehr an. Erlaube die Benachrichtigungen erneut.
+                failed: Das hat nicht geklappt. Versuch es gleich noch einmal.
     error:
         not_found: Diese Seite gibt es nicht.
         not_allowed: Das ist nicht für dich.

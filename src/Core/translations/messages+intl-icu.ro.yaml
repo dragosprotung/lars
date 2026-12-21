@@ -57,6 +57,7 @@ core:
             last_used: "Folosit ultima dată: {when}"
             sign_out: Deconectează-l
             sign_out_elsewhere: Deconectează peste tot în rest
+            notifies: Primește notificări
         tokens:
             title: Programe care lucrează în numele tău
             intro: "Fiecare are un token al tău: ce face în Lares, ai făcut tu. Dacă revoci unul, programul lui nu mai are acces."
@@ -65,6 +66,24 @@ core:
             never_used: Nefolosit încă
             end: Revocă-l
             ended: Tokenul a fost revocat.
+        notifications:
+            title: Notificări pe acest dispozitiv
+            intro: "Lares îți poate aminti aici ce ai de făcut. Fiecare dispozitiv este întrebat separat și fiecare poate renunța oricând."
+            unsupported: "Acest browser nu poate primi notificări de la Lares. Pe telefon, instalează mai întâi Lares și permite-le din aplicația instalată."
+            blocked: "Notificările de la Lares sunt blocate în acest browser. Permite-le din setările browserului pentru acest site, apoi revino aici."
+            allow: Permite notificările
+            "on": Acest dispozitiv primește notificări.
+            stop: Oprește
+            test:
+                send: Trimite un test
+                title: Lares
+                text: "Așa sosește un memento, {name}."
+            said:
+                allowed: Acest dispozitiv primește acum notificări.
+                stopped: Acest dispozitiv nu mai primește notificări.
+                sent: Trimis. Ar trebui să sosească imediat.
+                gone: Browserul nu le mai primește. Permite din nou notificările.
+                failed: Nu a mers. Încearcă din nou peste puțin timp.
     error:
         not_found: Această pagină nu există.
         not_allowed: Asta nu e pentru tine.

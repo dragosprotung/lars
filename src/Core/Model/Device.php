@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lares\Core\Model;
 
 use Lares\Core\Model\Device\Shown;
+use Lares\Core\Model\Device\Subscription;
 use Lares\Core\Model\Device\Token;
 use Psl\DateTime\Duration;
 use Psl\DateTime\Timestamp;
@@ -33,6 +34,12 @@ final class Device
     private int $createdAt;
     private int $usedAt;
     private int $renewedAt;
+
+    private ?string $pushEndpoint = null;
+
+    private ?string $pushKey = null;
+
+    private ?string $pushAuth = null;
 
     /**
      * @param non-empty-string $name
@@ -113,5 +120,29 @@ final class Device
         $this->tokenHash = $token->hash();
         $this->renewedAt = $now->getSeconds();
         $this->usedAt = $now->getSeconds();
+    }
+
+    // Where this browser takes notifications. Null when it does not.
+    public function subscription(): ?Subscription
+    {
+        if ($this->pushEndpoint === null || $this->pushKey === null || $this->pushAuth === null) {
+            return null;
+        }
+
+        return Subscription::of($this->pushEndpoint, $this->pushKey, $this->pushAuth);
+    }
+
+    public function takeNotifications(Subscription $at): void
+    {
+        $this->pushEndpoint = $at->endpoint;
+        $this->pushKey = $at->key;
+        $this->pushAuth = $at->auth;
+    }
+
+    public function stopNotifications(): void
+    {
+        $this->pushEndpoint = null;
+        $this->pushKey = null;
+        $this->pushAuth = null;
     }
 }

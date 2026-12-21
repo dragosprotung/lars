@@ -25,6 +25,14 @@ return App::config([
         'core.sign_in.provider_url' => '%env(default:core.sign_in.no_provider:OIDC_WELL_KNOWN_URL)%',
         'core.sign_in.client_id' => '%env(OIDC_CLIENT_ID)%',
         'core.sign_in.client_secret' => '%env(OIDC_CLIENT_SECRET)%',
+        // Notifications by Web Push: the pair of keys they are signed with (`lares:push:keys` makes one),
+        // and whom a push service may turn to. Without all three no device is offered notifications.
+        'env(PUSH_PUBLIC_KEY)' => '',
+        'env(PUSH_PRIVATE_KEY)' => '',
+        'env(PUSH_CONTACT)' => '',
+        'core.push.public_key' => '%env(PUSH_PUBLIC_KEY)%',
+        'core.push.private_key' => '%env(PUSH_PRIVATE_KEY)%',
+        'core.push.contact' => '%env(PUSH_CONTACT)%',
         // Where a person lands after signing in.
         'core.sign_in.landing' => '/',
     ],
@@ -64,6 +72,10 @@ return App::config([
         'services' => [
             'drenso.oidc.url_fetcher.default' => [
                 'class' => 'Lares\\Tests\\Core\\SignIn\\StandInProvider',
+            ],
+            // Notices go to a stand-in that keeps them, never to a push service.
+            'Lares\\Core\\Notification\\Sender' => [
+                'class' => 'Lares\\Tests\\Core\\Notification\\StandInSender',
             ],
             // A screen nobody has opened, to try the rule "closed unless opened" on.
             'Lares\\Tests\\Core\\SignIn\\ClosedScreenController' => [

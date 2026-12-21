@@ -57,6 +57,7 @@ core:
             last_used: "Last used {when}"
             sign_out: Sign it out
             sign_out_elsewhere: Sign out everywhere else
+            notifies: Takes notifications
         tokens:
             title: Programs that act as you
             intro: "Each holds a token of yours: what it does in Lares, you did. End one and its program is let in no more."
@@ -65,6 +66,24 @@ core:
             never_used: Never used
             end: End it
             ended: The token is ended.
+        notifications:
+            title: Notifications on this device
+            intro: "Lares can remind you here of what is due. Each device is asked by itself, and each can stop again."
+            unsupported: "This browser can not take notifications from Lares. On a phone, install Lares first and allow them from the installed app."
+            blocked: "Notifications from Lares are blocked in this browser. Allow them in the browser's settings for this site, then come back here."
+            allow: Allow notifications
+            "on": This device takes notifications.
+            stop: Stop
+            test:
+                send: Send a test
+                title: Lares
+                text: "This is how a reminder arrives, {name}."
+            said:
+                allowed: This device takes notifications now.
+                stopped: This device takes no notifications any more.
+                sent: Sent. It should arrive in a moment.
+                gone: The browser no longer takes them. Allow notifications again.
+                failed: That did not work. Try again in a moment.
     error:
         not_found: This page does not exist.
         not_allowed: This is not for you.

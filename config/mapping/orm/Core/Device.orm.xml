@@ -19,5 +19,8 @@
         <field name="createdAt" column="created_at" type="integer" nullable="false"/>
         <field name="usedAt" column="used_at" type="integer" nullable="false"/>
         <field name="renewedAt" column="renewed_at" type="integer" nullable="false"/>
+        <field name="pushEndpoint" column="push_endpoint" type="string" length="1000" nullable="true"/>
+        <field name="pushKey" column="push_key" type="string" length="200" nullable="true"/>
+        <field name="pushAuth" column="push_auth" type="string" length="100" nullable="true"/>
     </entity>
 </doctrine-mapping>

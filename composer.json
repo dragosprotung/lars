@@ -16,6 +16,7 @@
         "doctrine/orm": "^3.8.0",
         "drenso/symfony-oidc-bundle": "^4.6",
         "league/commonmark": "^2.10",
+        "minishlink/web-push": "^11.0",
         "nyholm/psr7": "^1.8",
         "pentatrion/vite-bundle": "^8.2.4",
         "php-standard-library/php-standard-library": "^6.4.2",
