@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Lares\Tasks\Mcp;
 
+use BackedEnum;
 use InvalidArgumentException;
 use Lares\Core\Model\Calendar\ClockTime;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Model\Round\State;
 use Lares\Tasks\Model\Task;
 use Mcp\Server\Exception\ToolCallException;
+use Psl\DateTime\Weekday;
+use Psl\Iter;
 use Psl\Str;
 use Psl\Vec;
 use UnexpectedValueException;
@@ -59,15 +62,45 @@ final readonly class Given
      */
     public static function states(array $states): array
     {
-        return Vec\map(
-            $states,
-            static fn(string $state): State => (
-                State::tryFrom(Str\lowercase(Str\trim($state))) ?? throw new ToolCallException(Str\format(
-                    '"%s" is no state. There are: %s.',
-                    $state,
-                    Str\join(Vec\map(State::cases(), static fn(State $one): string => $one->value), glue: ', '),
-                ))
-            ),
+        return Vec\map($states, static fn(string $state): State => self::oneOf(State::cases(), $state, 'state'));
+    }
+
+    /**
+     * The one of an enum's cases that is written so, whatever its case.
+     *
+     * @template T of BackedEnum
+     *
+     * @param list<T> $cases
+     * @param string $what What it is, for the refusal: "state", "priority".
+     *
+     * @return T
+     */
+    public static function oneOf(array $cases, string $value, string $what): BackedEnum
+    {
+        $wanted = Str\lowercase(Str\trim($value));
+
+        return (
+            Iter\search(
+                $cases,
+                static fn(BackedEnum $one): bool => $one->value === $wanted,
+            ) ?? throw new ToolCallException(Str\format(
+                '"%s" is no %s. There are: %s.',
+                $value,
+                $what,
+                Str\join(Vec\map($cases, static fn(BackedEnum $one): string => (string) $one->value), glue: ', '),
+            ))
+        );
+    }
+
+    public static function weekday(string $name): Weekday
+    {
+        $wanted = Str\lowercase(Str\trim($name));
+
+        return (
+            Iter\search(
+                Weekday::cases(),
+                static fn(Weekday $one): bool => Str\lowercase($one->name) === $wanted,
+            ) ?? throw new ToolCallException(Str\format('"%s" is no weekday: it is written as monday.', $name))
         );
     }
 }

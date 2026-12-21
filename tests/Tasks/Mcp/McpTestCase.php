@@ -6,9 +6,15 @@ namespace Lares\Tests\Tasks\Mcp;
 
 use Lares\Core\Command\MakeAccessToken\MakeAccessToken;
 use Lares\Core\Model\AccessToken;
+use Lares\Core\Model\Colour;
+use Lares\Tasks\Command\AddTag\AddTag;
+use Lares\Tasks\Model\Tag;
 use Lares\Tests\Tasks\Screen\ScreenTestCase;
+use Psl\Dict;
+use Psl\Iter;
 use Psl\Json;
 use Psl\Type;
+use Psl\Vec;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
 /**
@@ -73,6 +79,50 @@ abstract class McpTestCase extends ScreenTestCase
         self::assertTrue($result['isError'] ?? false, 'It was not refused: ' . self::text($result));
 
         return self::text($result);
+    }
+
+    /**
+     * @return list<string> The titles tasks_list gives for that person.
+     */
+    protected function titlesOf(KernelBrowser $client, string $whose): array
+    {
+        return Vec\map(
+            Type\vec(Type\dict(Type\string(), Type\mixed()))->coerce($this->call($client, 'tasks_list', [
+                'whose' => $whose,
+            ])['tasks'] ?? []),
+            static fn(array $row): string => Type\string()->coerce($row['title'] ?? ''),
+        );
+    }
+
+    /**
+     * @param non-empty-string $name
+     */
+    protected function tag(string $name, Colour $colour = Colour::Green): Tag\Id
+    {
+        $id = Tag\Id::generate();
+        $this->send(new AddTag($id, $name, $colour));
+
+        return $id;
+    }
+
+    /**
+     * @param array<string, mixed> $answer
+     *
+     * @return array<string, mixed> Those of its fields, in the answer's order.
+     */
+    protected static function only(array $answer, string ...$keys): array
+    {
+        return Dict\filter_keys($answer, static fn(string $key): bool => Iter\contains($keys, $key));
+    }
+
+    /**
+     * @param array<string, mixed> $answer
+     *
+     * @return array<string, mixed>
+     */
+    protected static function without(array $answer, string ...$keys): array
+    {
+        return Dict\filter_keys($answer, static fn(string $key): bool => !Iter\contains($keys, $key));
     }
 
     /**

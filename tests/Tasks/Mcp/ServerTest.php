@@ -64,10 +64,26 @@ final class ServerTest extends McpTestCase
             static fn(array $tool): string => Type\string()->coerce($tool['name'] ?? ''),
         );
 
-        self::assertSame(['house' => true, 'task_get' => true, 'tasks_list' => true], Dict\sort_by_key($reads));
         self::assertSame(
-            [true, true, true],
-            Vec\map($tools, static fn(array $tool): bool => Type\string()->coerce($tool['description'] ?? '') !== ''),
+            [
+                'house' => true,
+                'task_add' => false,
+                'task_copy' => false,
+                'task_delegate' => false,
+                'task_done' => false,
+                'task_edit' => false,
+                'task_get' => true,
+                'task_move' => false,
+                'tasks_list' => true,
+            ],
+            Dict\sort_by_key($reads),
+        );
+        self::assertSame(
+            [],
+            Vec\filter(
+                $tools,
+                static fn(array $tool): bool => Type\string()->coerce($tool['description'] ?? '') === '',
+            ),
         );
     }
 }

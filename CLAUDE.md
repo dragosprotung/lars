@@ -195,7 +195,16 @@ backup) is kept in the infrastructure repository, not here.
 - People and tags go in and come out by name, whatever case, and "me" is whoever the token acts as (`Mcp\Names`; `Mcp\Book` holds the names of the moment for an answer that names many). A day is written `2026-12-24` and a time `18:00`, as the house's clocks show them. Tasks and steps are named by their ids
 - What a program got wrong is answered with a `ToolCallException` that says what was expected, with the names there are when it was a name (`Mcp\Given` reads ids, days, times and states). Any other exception reaches the program as a failure without its text
 - A task is written out by `Mcp\Written`: whole, or as a line of a list with nothing empty in it. The words in it (how it repeats, its history) are English, whatever language its person reads Lares in
-- Tasks has `house` (today, who the program acts as, the people, the tags), `tasks_list` (the overview's own model with its conditions) and `task_get`
+- A tool's class is named as the tool is: `task_add` is `Mcp\TaskAdd`
+- Tasks reads with `house` (today, who the program acts as, the people, the tags), `tasks_list` (the overview's own model with its conditions) and `task_get`
+- It changes a task with `task_add` (with its steps), `task_edit`, `task_done`, `task_move` (started, put back, waiting, skipped, closed, reopened, a part taken back), `task_delegate` and `task_copy`
+- A tool that changes a task does what the screen's form does: it fills the form's own DTO (`Mcp\Drafting`), has the validator check it, sends the command the DTO makes, and answers with the task as it is stored (`Mcp\Changes`). So a rule of a form holds for a program without being written twice, and what a field holds wrong is said field by field
+- What the task itself refuses (`Task\Refused`) is said to the program in the task's words
+- Everything is read and checked before the first command is sent, a new task's steps included: each command is a transaction of its own, and a slip in the last step would leave half a task
+- In `task_edit` what is left out stays as it is, and what is given empty is taken away: an empty text for the day, the time or the notes, an empty list for the people or the tags, the kind `none` for the rule
+- A new task is the program's own person's unless it names others; an empty list makes it anyone's. It has no date unless one is given
+- `task_done` without a name follows the rule of a box in the list (`Ticking::doer`), and asks who did it when the task is several other people's
+- An argument that is an object, or a list of them, has its schema spelled out with `#[Schema]` (`Drafting::REPEAT`, `Drafting::STEP`): from a doc comment the SDK takes the type and the description, not an object's fields. The SDK checks what a program sends against the schema before the tool runs
 - The tools are tried over `/mcp` as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
 
 ## The frame

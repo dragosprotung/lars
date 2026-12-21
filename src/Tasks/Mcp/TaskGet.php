@@ -16,7 +16,7 @@ use Psl\Str;
     description: 'One task whole: what it is, its date and state, its steps with their ids, and its history, newest first. A task that comes back shows its latest round.',
     annotations: new ToolAnnotations(readOnlyHint: true),
 )]
-final readonly class GetTask
+final readonly class TaskGet
 {
     public function __construct(
         private Rounds $rounds,

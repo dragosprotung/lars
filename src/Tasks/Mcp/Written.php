@@ -147,11 +147,11 @@ final readonly class Written
                 'weekdays' => Vec\map($repeat->weekdays, self::weekday(...)),
             ],
             $repeat instanceof NthWeekday => [
-                'kind' => 'nth-weekday',
+                'kind' => Drafting::NTH_WEEKDAY,
                 'nth' => $repeat->nth->value,
                 'weekday' => self::weekday($repeat->weekday),
             ],
-            $repeat instanceof DayOfMonth => ['kind' => 'day-of-month', 'day' => $repeat->day],
+            $repeat instanceof DayOfMonth => ['kind' => Drafting::DAY_OF_MONTH, 'day' => $repeat->day],
             $repeat instanceof Yearly => ['kind' => 'yearly', 'month' => $repeat->month, 'day' => $repeat->day],
             default => [],
         };

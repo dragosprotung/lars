@@ -24,7 +24,7 @@ use Psl\Vec;
     description: 'The tasks to do, as the overview of Lares lists them: each with its id, its day and time, its group (overdue, today, tomorrow, this-week, next-week, later, no-date, in-progress, waiting), whose it is, its tags and how it repeats. A step with a day of its own is a line of its own. Every condition that is given narrows the list further.',
     annotations: new ToolAnnotations(readOnlyHint: true),
 )]
-final readonly class ListTasks
+final readonly class TasksList
 {
     private const string EVERYONE = 'everyone';
 

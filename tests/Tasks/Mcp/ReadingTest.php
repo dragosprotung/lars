@@ -8,23 +8,21 @@ use Doctrine\DBAL\Connection;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Colour;
 use Lares\Tasks\Command\AddStep\AddStep;
-use Lares\Tasks\Command\AddTag\AddTag;
 use Lares\Tasks\Command\CompleteTask\CompleteTask;
 use Lares\Tasks\Command\SetTaskWaiting\SetTaskWaiting;
 use Lares\Tasks\Command\TickStep\TickStep;
 use Lares\Tasks\Mcp\Book;
-use Lares\Tasks\Mcp\GetTask;
 use Lares\Tasks\Mcp\Given;
 use Lares\Tasks\Mcp\House;
-use Lares\Tasks\Mcp\ListTasks;
 use Lares\Tasks\Mcp\Names;
+use Lares\Tasks\Mcp\TaskGet;
+use Lares\Tasks\Mcp\TasksList;
 use Lares\Tasks\Mcp\Written;
 use Lares\Tasks\Model\Repeat\Every;
 use Lares\Tasks\Model\Repeat\Nth;
 use Lares\Tasks\Model\Repeat\NthWeekday;
 use Lares\Tasks\Model\Repeat\Unit;
 use Lares\Tasks\Model\Step;
-use Lares\Tasks\Model\Tag;
 use Lares\Tasks\Model\Task\Definition;
 use Lares\Tasks\Model\Task\Priority;
 use Lares\Tasks\Model\Task\Sharing;
@@ -36,8 +34,8 @@ use Psl\Vec;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
 #[CoversClass(House::class)]
-#[CoversClass(ListTasks::class)]
-#[CoversClass(GetTask::class)]
+#[CoversClass(TasksList::class)]
+#[CoversClass(TaskGet::class)]
 #[CoversClass(Names::class)]
 #[CoversClass(Book::class)]
 #[CoversClass(Given::class)]
@@ -320,16 +318,5 @@ final class ReadingTest extends McpTestCase
                 ->coerce($this->call($client, 'tasks_list', $arguments)['tasks']),
             static fn(array $row): string => Type\string()->coerce($row['title'] ?? ''),
         );
-    }
-
-    /**
-     * @param non-empty-string $name
-     */
-    private function tag(string $name, Colour $colour): Tag\Id
-    {
-        $id = Tag\Id::generate();
-        $this->send(new AddTag($id, $name, $colour));
-
-        return $id;
     }
 }

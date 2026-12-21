@@ -112,7 +112,7 @@ final readonly class Ticking
      *
      * @param list<Person\Id> $people Whose it is.
      */
-    private static function doer(array $people, Person\Id $me): ?Person\Id
+    public static function doer(array $people, Person\Id $me): ?Person\Id
     {
         return match (true) {
             $people === [], Iter\any($people, static fn(Person\Id $one): bool => $one->equals($me)) => $me,

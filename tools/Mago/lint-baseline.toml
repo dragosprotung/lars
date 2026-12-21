@@ -211,7 +211,31 @@ message = "Literal passwords or sensitive data should not be stored in code."
 count = 1
 
 [[issues]]
-file = "src/Tasks/Mcp/ListTasks.php"
+file = "src/Tasks/Mcp/TasksList.php"
+code = "excessive-parameter-list"
+message = "Parameter list is too long."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Mcp/Drafting.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Mcp/Drafting.php"
+code = "excessive-parameter-list"
+message = "Parameter list is too long."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Mcp/TaskAdd.php"
+code = "excessive-parameter-list"
+message = "Parameter list is too long."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Mcp/TaskEdit.php"
 code = "excessive-parameter-list"
 message = "Parameter list is too long."
 count = 1
