@@ -57,6 +57,14 @@ core:
             last_used: "Zuletzt benutzt: {when}"
             sign_out: Dort abmelden
             sign_out_elsewhere: Überall sonst abmelden
+        tokens:
+            title: Programme, die in deinem Namen handeln
+            intro: "Jedes hat ein Token von dir: Was es in Lares tut, hast du getan. Widerrufst du eines, kommt sein Programm nicht mehr hinein."
+            made: "Erstellt: {when}"
+            last_used: "Zuletzt benutzt: {when}"
+            never_used: Noch nie benutzt
+            end: Widerrufen
+            ended: Das Token wurde widerrufen.
     error:
         not_found: Diese Seite gibt es nicht.
         not_allowed: Das ist nicht für dich.

@@ -57,6 +57,14 @@ core:
             last_used: "Folosit ultima dată: {when}"
             sign_out: Deconectează-l
             sign_out_elsewhere: Deconectează peste tot în rest
+        tokens:
+            title: Programe care lucrează în numele tău
+            intro: "Fiecare are un token al tău: ce face în Lares, ai făcut tu. Dacă revoci unul, programul lui nu mai are acces."
+            made: "Creat: {when}"
+            last_used: "Folosit ultima dată: {when}"
+            never_used: Nefolosit încă
+            end: Revocă-l
+            ended: Tokenul a fost revocat.
     error:
         not_found: Această pagină nu există.
         not_allowed: Asta nu e pentru tine.

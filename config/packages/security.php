@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Lares\Core\Infrastructure\Security\AccessTokenAuthenticator;
 use Lares\Core\Infrastructure\Security\DeviceAuthenticator;
 use Lares\Core\Infrastructure\Security\ProviderConfiguration;
 use Lares\Core\Infrastructure\Security\SignedInProvider;
@@ -17,6 +18,14 @@ return App::config([
             'dev' => [
                 'pattern' => '^/(_profiler|_wdt|build|_error)/',
                 'security' => false,
+            ],
+            // What a program asks: it shows a person's token with every request and gets no session.
+            'programs' => [
+                'pattern' => '^/mcp(/|$)',
+                'stateless' => true,
+                'provider' => 'signed_in',
+                'custom_authenticators' => [AccessTokenAuthenticator::class],
+                'entry_point' => AccessTokenAuthenticator::class,
             ],
             'main' => [
                 'lazy' => true,

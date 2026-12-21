@@ -120,9 +120,13 @@ backup) is kept in the infrastructure repository, not here.
 - `DeviceAuthenticator::supports()` answers true and never null, although the firewall is lazy. A lazy sign-in can happen after the response has left: the database would have the new token and the browser the old one, and the next visit would end the device as a copy
 - Without a provider `/sign-in` says so, and the rest of the app must still run: the firewall builds the sign-in client on every request, so the client gets an address that leads nowhere. `NotSetUpTest` holds that
 - The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
-- `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, their colour, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
+- `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, their colour, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone with an access token also sees their tokens there and can end each Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
 - A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
+- A program is let in by an access token (`Core\Model\AccessToken`, table `core_access_token`), sent with every request as `Authorization: Bearer`. It acts as the token's person: whatever it does, that person did
+- Tokens count only where programs ask (the firewall `programs`, for `/mcp`), where there is no session and every request shows the token again. Without a good one the answer there is a bare 401, and a token opens no screen
+- A token is made on the server and shown once: `lares-console lares:token:make <account> <name>`. Only its hash is kept. `lares:token:list` lists them and `lares:token:end <id>` ends one
+- A token lasts until it is ended: by that command, by its person in their settings, or by itself when its person can no longer sign in. When it was last used is written down once in an hour, not with every request
 - `/sign-in/seen` exists in development only and shows what the provider sent, without the tokens. Only there can a sign-in ask for more (`scope`, `prompt`, `max_age`), to try what a provider does with them
 
 ## Tasks

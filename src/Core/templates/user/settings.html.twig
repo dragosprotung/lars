@@ -41,5 +41,35 @@
                 {% endif %}
             </twig:Core:Toolkit:Card:Content>
         </twig:Core:Toolkit:Card>
+
+        {# Shown only to someone who has one: a token is made on the server, so there is nothing to do here without. #}
+        {% if tokens is not empty %}
+            <twig:Core:Toolkit:Card>
+                <twig:Core:Toolkit:Card:Header>
+                    <twig:Core:Toolkit:Card:Title>{{ 'core.user.tokens.title'|trans }}</twig:Core:Toolkit:Card:Title>
+                    <twig:Core:Toolkit:Card:Description>{{ 'core.user.tokens.intro'|trans }}</twig:Core:Toolkit:Card:Description>
+                </twig:Core:Toolkit:Card:Header>
+                <twig:Core:Toolkit:Card:Content>
+                    <ul class="divide-y divide-border">
+                        {% for token in tokens %}
+                            <li class="flex flex-wrap items-center gap-x-3 gap-y-2 py-4 first:pt-0 last:pb-0" data-token="{{ token.id.asString }}">
+                                <p class="flex min-w-48 flex-1 flex-col gap-1">
+                                    <span class="font-medium">{{ token.name }}</span>
+                                    <span class="font-mono text-xs text-muted-foreground tabular-nums">
+                                        {{ 'core.user.tokens.made'|trans({when: dates.moment(token.createdAt)}) }}
+                                        ·
+                                        {{ token.usedAt is null ? 'core.user.tokens.never_used'|trans : 'core.user.tokens.last_used'|trans({when: dates.moment(token.usedAt)}) }}
+                                    </span>
+                                </p>
+                                <form method="post" action="{{ path('core_user_end_token', {id: token.id.asString}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('core_user_tokens') }}">
+                                    <twig:Core:Toolkit:Button type="submit" variant="outline">{{ 'core.user.tokens.end'|trans }}</twig:Core:Toolkit:Button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </twig:Core:Toolkit:Card:Content>
+            </twig:Core:Toolkit:Card>
+        {% endif %}
     </div>
 {% endblock %}

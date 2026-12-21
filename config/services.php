@@ -70,6 +70,11 @@ return App::config([
                 'autowire' => true,
                 'autoconfigure' => true,
             ],
+            // A screen behind the programs' firewall, to try a token on.
+            'Lares\\Tests\\Core\\SignIn\\ProgramScreenController' => [
+                'autowire' => true,
+                'autoconfigure' => true,
+            ],
             // Two screens that fail, to see the error pages.
             'Lares\\Tests\\Core\\Error\\BrokenScreenController' => [
                 'autowire' => true,

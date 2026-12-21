@@ -57,6 +57,14 @@ core:
             last_used: "Last used {when}"
             sign_out: Sign it out
             sign_out_elsewhere: Sign out everywhere else
+        tokens:
+            title: Programs that act as you
+            intro: "Each holds a token of yours: what it does in Lares, you did. End one and its program is let in no more."
+            made: "Made {when}"
+            last_used: "Last used {when}"
+            never_used: Never used
+            end: End it
+            ended: The token is ended.
     error:
         not_found: This page does not exist.
         not_allowed: This is not for you.
