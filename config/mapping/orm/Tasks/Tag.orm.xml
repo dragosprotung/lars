@@ -13,6 +13,6 @@
         </id>
 
         <field name="name" column="name" type="string" length="40" nullable="false"/>
-        <field name="colour" column="colour" type="string" length="10" enum-type="Lares\Tasks\Model\Tag\Colour" nullable="false"/>
+        <field name="colour" column="colour" type="string" length="10" enum-type="Lares\Core\Model\Colour" nullable="false"/>
     </entity>
 </doctrine-mapping>

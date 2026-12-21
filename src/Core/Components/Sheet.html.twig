@@ -1,0 +1,19 @@
+{#
+    What comes up over a screen to ask for something: from the bottom on the phone, as a small window on a computer.
+    It is a dialog, so the browser keeps the focus in it and closes it on Escape.
+    It is opened from anywhere in the frame by `frame#sheet` with its id. From inside, a `sheet:close` event closes it,
+    and `sheet:done` closes it and puts its form back to how the server last drew it.
+#}
+{%- props id, label -%}
+<dialog {{ attributes.defaults({
+    id: id,
+    class: 'sheet',
+    'aria-label': label,
+    'data-controller': 'sheet',
+    'data-action': 'click->sheet#dismiss sheet:close->sheet#close sheet:done->sheet#done',
+}) }}>
+    <div class="sheet-body">
+        <i class="sheet-grip" aria-hidden="true"></i>
+        {%- block content %}{% endblock -%}
+    </div>
+</dialog>

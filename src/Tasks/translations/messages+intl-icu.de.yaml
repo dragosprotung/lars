@@ -1,0 +1,56 @@
+tasks:
+    navigation: Aufgaben
+    title: Aufgaben
+    none: Nichts zu tun.
+    done_today: Heute erledigt
+    foot:
+        overview: Übersicht
+    whose:
+        label: Wessen Aufgaben
+        mine: Meine
+        everyone: Alle
+    group:
+        in-progress: In Arbeit
+        overdue: Überfällig
+        today: Heute
+        tomorrow: Morgen
+        this-week: Diese Woche
+        next-week: Nächste Woche
+        later: Später
+        no-date: Ohne Datum
+        waiting: Wartet
+    row:
+        tick: "Erledigt: {title}"
+        who: Wer hat es gemacht?
+        leave: Offen lassen
+        anyone: Egal wer
+    mark:
+        back: "Wieder am {day}"
+        in_progress: "In Arbeit · {day}"
+        start: Zeit anzufangen
+        check_again: Nochmal prüfen
+        check_again_on: "Nochmal prüfen: {day}"
+        waiting: Wartet
+        repeats: Wiederholt sich
+        steps: "{done}/{all}"
+        ticked: "{done} von {all} erledigt"
+    priority:
+        low: Niedrig
+        medium: Mittel
+        high: Hoch
+    add:
+        open: Aufgabe hinzufügen
+        title: Was ist zu tun?
+        day: Wann
+        people: Wer
+        people_help: Niemand heißt egal wer.
+        cancel: Abbrechen
+        save: Hinzufügen
+    said:
+        added: Hinzugefügt.
+        done: Erledigt.
+        done_back: "Erledigt. Wieder am {day}"
+        ticked: "Abgehakt. Noch offen für {names}."
+        step_done: Schritt erledigt.
+        steps_all_done: Schritt erledigt. Das war der letzte.
+        refused: "Das ging nicht: Die Aufgabe hat sich inzwischen geändert."

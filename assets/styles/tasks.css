@@ -1,0 +1,159 @@
+/*
+ * Tasks, in the look "Ink, with glass": hairlines in place of boxes, text in place of chips.
+ * Black does the work; orange is only the tick.
+ */
+@layer components {
+  .tasks-list {
+    @apply mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 pb-10 md:p-8;
+  }
+  .tasks-toolbar {
+    @apply flex flex-col gap-3;
+  }
+  .tasks-title {
+    @apply font-heading text-2xl font-semibold tracking-tight md:text-3xl;
+  }
+  .tasks-key {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-sm border border-current px-1 font-mono text-[0.65rem] opacity-60;
+  }
+
+  /* Whose tasks: a row of names that scrolls sideways when it has to, the chosen one underlined. */
+  .tasks-whose {
+    @apply flex gap-5 overflow-x-auto border-b border-border;
+    scrollbar-width: none;
+  }
+  .tasks-whose-one {
+    @apply -mb-px inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent pb-2 text-sm font-medium whitespace-nowrap text-muted-foreground;
+  }
+  .tasks-whose-one[aria-pressed="true"] {
+    @apply border-foreground text-foreground;
+  }
+  .tasks-switch {
+    @apply inline-flex cursor-pointer items-center gap-2 self-end text-sm text-muted-foreground select-none;
+  }
+  .tasks-switch i {
+    @apply relative h-5 w-9 rounded-full bg-input transition-colors after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-background after:shadow-sm after:transition-transform;
+  }
+  .tasks-switch:has(:checked) i {
+    @apply bg-foreground after:translate-x-4;
+  }
+  .tasks-switch:has(:focus-visible) i {
+    @apply ring-3 ring-ring/50;
+  }
+
+  .tasks-group {
+    @apply flex flex-col gap-1.5;
+  }
+  .tasks-group-head {
+    @apply flex items-baseline gap-2 border-b-2 border-foreground px-1 pb-1.5 text-xs font-medium tracking-widest uppercase;
+  }
+  .tasks-group[data-group="overdue"] .tasks-group-head {
+    @apply text-bad;
+  }
+  .tasks-count {
+    @apply text-xs font-normal tracking-normal text-muted-foreground normal-case tabular-nums;
+  }
+  .tasks-rows {
+    @apply flex flex-col;
+  }
+  .tasks-rows > li + li {
+    @apply border-t border-border;
+  }
+  .tasks-rows-inner {
+    @apply border-t border-border pl-6;
+  }
+  .tasks-row {
+    @apply flex items-start gap-3 px-1 py-3;
+  }
+  .tasks-check {
+    @apply flex size-6 shrink-0 items-center justify-center rounded-[5px] border-[1.5px] border-foreground/80 text-sm transition-colors;
+  }
+  button.tasks-check:hover {
+    @apply border-brand bg-brand/10;
+  }
+  button.tasks-check:disabled {
+    @apply opacity-40;
+  }
+  .tasks-check[data-done] {
+    @apply border-brand bg-brand text-white;
+  }
+  .tasks-row-body {
+    @apply flex min-w-0 flex-1 flex-col gap-1.5;
+  }
+  .tasks-row-title {
+    @apply text-[0.95rem] leading-snug font-medium;
+    overflow-wrap: anywhere;
+  }
+  .tasks-row-of {
+    @apply ml-1 inline-flex items-center gap-0.5 align-baseline text-sm font-normal text-muted-foreground;
+  }
+  .tasks-row-of svg {
+    @apply size-[1.15em] shrink-0;
+  }
+  .tasks-row[data-done] {
+    @apply opacity-55;
+  }
+  .tasks-row[data-done] .tasks-row-title {
+    @apply line-through;
+  }
+
+  /* The small facts under a title: plain text with a sign in front, not chips. */
+  .tasks-marks {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1;
+  }
+  .tasks-mark {
+    @apply inline-flex items-center gap-1 text-xs whitespace-nowrap text-muted-foreground;
+  }
+  .tasks-mark svg {
+    @apply size-[1.15em] shrink-0;
+  }
+  .tasks-mark[data-kind="late"] {
+    @apply font-medium text-bad;
+  }
+  .tasks-mark[data-kind="progress"] {
+    @apply font-medium text-foreground;
+  }
+  .tasks-mark[data-kind="start"] {
+    @apply font-medium whitespace-normal text-warn;
+  }
+  .tasks-mark[data-kind="urgent"] {
+    @apply text-bad;
+  }
+  .tasks-mark[data-kind="waiting"] {
+    @apply whitespace-normal;
+  }
+  .tasks-tag-dot {
+    @apply size-1.5 rounded-full;
+    background: var(--c);
+  }
+  .tasks-anyone {
+    @apply inline-flex size-6 shrink-0 items-center justify-center text-muted-foreground;
+  }
+  .tasks-anyone svg {
+    @apply size-4;
+  }
+
+  /* A tick that has to hear who did it asks right in its row. */
+  .tasks-ask {
+    @apply flex flex-wrap items-center gap-2 pt-1 text-sm;
+  }
+  .tasks-ask-leave {
+    @apply inline-flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-accent;
+  }
+  .tasks-ask-leave svg {
+    @apply size-4;
+  }
+
+  /* What lies further off: a line per month, unfolded by a press. */
+  .tasks-part {
+    @apply flex w-full items-center gap-2 px-1 py-2.5 text-left text-sm;
+  }
+  .tasks-part svg {
+    @apply size-4 text-muted-foreground transition-transform;
+  }
+  .tasks-part[aria-expanded="true"] svg {
+    @apply rotate-90;
+  }
+  .tasks-none {
+    @apply py-12 text-center text-muted-foreground;
+  }
+}

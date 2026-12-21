@@ -30,5 +30,10 @@
         <main class="frame-main">
             {% block content %}{% endblock %}
         </main>
+
+        {# On the phone a module's own actions sit in a bar at the bottom: a `nav` of the class `frame-foot`. #}
+        {% block foot %}{% endblock %}
+
+        <p class="message" role="status" hidden data-controller="message" data-action="message:show@window->message#show"></p>
     </div>
 {% endblock %}

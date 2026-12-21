@@ -9,6 +9,7 @@ use Lares\Core\Model\Person;
 use Lares\Core\Projection\People as PeopleInterface;
 use Override;
 use Psl\Type;
+use Psl\Vec;
 
 final readonly class People implements PeopleInterface
 {
@@ -36,5 +37,18 @@ final readonly class People implements PeopleInterface
     public function find(Person\Id $id): ?Person
     {
         return $this->entityManager->find(Person::class, $id->asString());
+    }
+
+    #[Override]
+    public function all(): array
+    {
+        $people = Type\vec(Type\instance_of(Person::class))
+            ->coerce(
+                $this->entityManager
+                    ->createQuery('SELECT person FROM ' . Person::class . ' person ORDER BY person.name')
+                    ->getResult(),
+            );
+
+        return Vec\sort_by($people, static fn(Person $person): int => $person->account() === null ? 1 : 0);
     }
 }

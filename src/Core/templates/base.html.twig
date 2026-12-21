@@ -2,7 +2,8 @@
 <html lang="{{ app.locale }}">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {# The page gives way to the phone's keyboard, so what sits at the bottom of the screen stays above it. #}
+        <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
         <meta name="color-scheme" content="light dark">
         <title>{% block title %}Lares{% endblock %}</title>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg">

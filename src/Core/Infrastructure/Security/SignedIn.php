@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Core\Infrastructure\Security;
 
+use Lares\Core\Model\Colour;
 use Lares\Core\Model\Person;
 use Lares\Core\Model\Person\Language;
 use Lares\Core\Model\Person\Role;
@@ -24,6 +25,7 @@ final readonly class SignedIn implements UserInterface
         public string $name,
         public Role $role,
         public ?Language $language,
+        public Colour $colour,
     ) {}
 
     /**
@@ -31,7 +33,14 @@ final readonly class SignedIn implements UserInterface
      */
     public static function as(Person $person, string $account): self
     {
-        return new self($person->id()->asString(), $account, $person->name(), $person->role(), $person->language());
+        return new self(
+            $person->id()->asString(),
+            $account,
+            $person->name(),
+            $person->role(),
+            $person->language(),
+            $person->colour(),
+        );
     }
 
     public function person(): Person\Id

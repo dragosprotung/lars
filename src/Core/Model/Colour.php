@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Lares\Tasks\Model\Tag;
+namespace Lares\Core\Model;
 
-// A tag has one of these, by name: the look draws each of them for light and for dark.
+// What a person or a tag is told apart by, by name: the look draws each of them for light and for dark.
 enum Colour: string
 {
     case Slate = 'slate';

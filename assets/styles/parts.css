@@ -1,0 +1,257 @@
+/*
+ * What every module draws the same way: the ten colours, a person's avatar, things to press on or off,
+ * the day picker, the sheet and the message.
+ */
+
+/* The ten colours a person or a tag is told apart by. Each is dark enough for white letters on it. */
+:root {
+  --colour-slate: #64748b;
+  --colour-red: #dc2626;
+  --colour-orange: #ea580c;
+  --colour-amber: #c2710c;
+  --colour-green: #16a34a;
+  --colour-teal: #0d9488;
+  --colour-sky: #0284c7;
+  --colour-blue: #2563eb;
+  --colour-violet: #7c3aed;
+  --colour-rose: #e11d48;
+}
+[data-colour="slate"] {
+  --c: var(--colour-slate);
+}
+[data-colour="red"] {
+  --c: var(--colour-red);
+}
+[data-colour="orange"] {
+  --c: var(--colour-orange);
+}
+[data-colour="amber"] {
+  --c: var(--colour-amber);
+}
+[data-colour="green"] {
+  --c: var(--colour-green);
+}
+[data-colour="teal"] {
+  --c: var(--colour-teal);
+}
+[data-colour="sky"] {
+  --c: var(--colour-sky);
+}
+[data-colour="blue"] {
+  --c: var(--colour-blue);
+}
+[data-colour="violet"] {
+  --c: var(--colour-violet);
+}
+[data-colour="rose"] {
+  --c: var(--colour-rose);
+}
+
+/* In a layer, so a class from the caller (a size, a margin) wins over these. */
+@layer components {
+  .avatar {
+    @apply inline-flex size-6 shrink-0 items-center justify-center rounded-full text-[0.6rem] font-semibold text-white select-none;
+    background: var(--c);
+  }
+  .avatars {
+    @apply inline-flex;
+  }
+  .avatars > .avatar {
+    box-shadow: 0 0 0 2px var(--background);
+  }
+  .avatars > .avatar + .avatar {
+    @apply -ml-1.5;
+  }
+
+  /* Things to press on or off: people, colours. The field itself is hidden and its label is the button. */
+  .pick {
+    @apply flex flex-wrap gap-2;
+  }
+  .pick-one {
+    @apply inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-border pr-3 pl-1.5 text-sm select-none;
+  }
+  .pick-one:has(:checked) {
+    @apply border-foreground bg-foreground text-background;
+  }
+  .pick-one:has(:focus-visible) {
+    @apply ring-3 ring-ring/50;
+  }
+  .pick-swatch {
+    @apply size-9 justify-center p-0;
+  }
+  .pick-swatch i {
+    @apply size-5 rounded-full;
+    background: var(--c);
+  }
+  .pick-swatch:has(:checked) {
+    @apply border-2 border-foreground bg-transparent;
+  }
+
+  /* The day picker: a few near days to press, and a calendar that unfolds under them. */
+  .day {
+    @apply flex flex-col gap-2;
+  }
+  .day-choices {
+    @apply flex flex-wrap gap-2;
+  }
+  .day-choice {
+    @apply inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-sm whitespace-nowrap select-none;
+  }
+  .day-choice[aria-pressed="true"] {
+    @apply border-foreground bg-foreground text-background;
+  }
+  .day-choice svg {
+    @apply size-4;
+  }
+  .day-calendar {
+    @apply rounded-xl border border-border p-2;
+  }
+  .day-calendar-head {
+    @apply flex items-center justify-between pb-1;
+  }
+  .day-calendar-month {
+    @apply font-heading text-sm font-semibold;
+  }
+  .day-calendar-move {
+    @apply inline-flex size-9 items-center justify-center rounded-lg text-xl hover:bg-accent;
+  }
+  .day-calendar-days {
+    @apply grid grid-cols-7 gap-y-0.5 text-center;
+  }
+  .day-calendar-weekday {
+    @apply py-1 text-xs text-muted-foreground;
+  }
+  .day-calendar-day {
+    @apply mx-auto flex size-9 items-center justify-center rounded-full font-mono text-sm tabular-nums hover:bg-accent;
+  }
+  .day-calendar-day[data-today] {
+    box-shadow: inset 0 0 0 2px var(--brand);
+  }
+  .day-calendar-day[aria-pressed="true"] {
+    @apply bg-foreground text-background;
+  }
+}
+
+/*
+ * The sheet: glass, from the bottom on the phone and a small window on a computer.
+ * It has no padding of its own, so a press on the dialog itself is always a press beside what it holds.
+ */
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 92dvh;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  border-top: 1px solid var(--glass-line);
+  border-radius: 1.5rem 1.5rem 0 0;
+  padding: 0;
+  background: color-mix(in oklab, var(--popover) 80%, transparent);
+  backdrop-filter: blur(26px) saturate(1.6);
+  box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.5);
+  color: var(--popover-foreground);
+  transform: translateY(100%);
+  transition:
+    transform 0.22s ease-out,
+    opacity 0.22s ease-out,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+}
+.sheet[open] {
+  transform: none;
+}
+@starting-style {
+  .sheet[open] {
+    transform: translateY(100%);
+  }
+}
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.3);
+  backdrop-filter: blur(2px);
+}
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+.sheet-grip {
+  align-self: center;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+}
+@media (min-width: 48rem) {
+  .sheet {
+    inset: 0;
+    width: 30rem;
+    max-width: calc(100vw - 2rem);
+    height: fit-content;
+    margin: auto;
+    border: 1px solid var(--glass-line);
+    border-radius: 1rem;
+    box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.55);
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  .sheet[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .sheet[open] {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+  .sheet-body {
+    padding: 1.25rem;
+  }
+  .sheet-grip {
+    display: none;
+  }
+}
+
+/* The message: what just happened, in a line that floats above the page's foot and goes by itself. */
+.message {
+  position: fixed;
+  z-index: 60;
+  right: 1rem;
+  bottom: calc(var(--frame-foot) + 1rem + env(safe-area-inset-bottom));
+  left: calc(var(--frame-rail) + 1rem);
+  width: fit-content;
+  max-width: min(28rem, calc(100vw - var(--frame-rail) - 2rem));
+  margin: 0 auto;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in oklab, var(--foreground) 80%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 16px 36px -20px rgb(0 0 0 / 0.6);
+  color: var(--background);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    display 0.2s allow-discrete;
+}
+.message[hidden] {
+  display: none;
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+@starting-style {
+  .message {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .message {
+    transition: none;
+  }
+}

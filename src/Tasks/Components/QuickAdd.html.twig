@@ -1,0 +1,17 @@
+<div {{ attributes }}>
+    {{ form_start(form) }}
+        <twig:Core:Toolkit:Field:Group>
+            {{ form_row(form.title) }}
+            {{ form_row(form.day) }}
+            {{ form_row(form.people) }}
+            <div class="flex justify-end gap-2">
+                <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">
+                    {{ 'tasks.add.cancel'|trans }}
+                </twig:Core:Toolkit:Button>
+                <twig:Core:Toolkit:Button type="submit" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+                    {{ 'tasks.add.save'|trans }}
+                </twig:Core:Toolkit:Button>
+            </div>
+        </twig:Core:Toolkit:Field:Group>
+    {{ form_end(form) }}
+</div>

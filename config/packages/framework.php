@@ -45,6 +45,7 @@ return App::config([
             'paths' => [
                 '%kernel.project_dir%/src/Core/translations',
                 '%kernel.project_dir%/src/Home/translations',
+                '%kernel.project_dir%/src/Tasks/translations',
             ],
         ],
     ],

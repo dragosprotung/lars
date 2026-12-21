@@ -1,0 +1,68 @@
+{# One line of the overview. It is drawn inside the overview's live component, whose actions its buttons call. #}
+{%- props row, marks = [], tags = [], faces = [], askable = [] -%}
+<li class="tasks-row"{% if row.done %} data-done{% endif %}{% if row.late %} data-late{% endif %}>
+    {% if row.done %}
+        <i class="tasks-check" data-done aria-hidden="true"><twig:ux:icon name="lucide:check" /></i>
+    {% else %}
+        <button
+            class="tasks-check"
+            type="button"
+            aria-label="{{ 'tasks.row.tick'|trans({title: row.title}) }}"
+            data-action="live#action"
+            data-live-action-param="tick"
+            data-live-task-param="{{ row.task.id.asString }}"
+            {% if row.step is not null %}data-live-step-param="{{ row.step.id.asString }}"{% endif %}
+            data-loading="action(tick)|addAttribute(disabled)"
+        ></button>
+    {% endif %}
+
+    <div class="tasks-row-body">
+        <p class="tasks-row-title">
+            {{- row.title -}}
+            {% if row.step is not null %}
+                <span class="tasks-row-of"><twig:ux:icon name="lucide:chevron-right" />{{ row.task.definition.title }}</span>
+            {% endif %}
+        </p>
+
+        {% if marks is not empty or tags is not empty %}
+            <p class="tasks-marks">
+                {% for mark in marks %}
+                    <span class="tasks-mark" data-kind="{{ mark.kind }}">
+                        {% if mark.icon != '' %}<twig:ux:icon :name="mark.icon" />{% endif %}
+                        {% if mark.kind == 'repeat' %}<span class="sr-only">{{ mark.text }}</span>{% else %}{{ mark.text }}{% endif %}
+                    </span>
+                {% endfor %}
+                {% for tag in tags %}
+                    <span class="tasks-mark" data-kind="tag"><i class="tasks-tag-dot" data-colour="{{ tag.colour.value }}"></i>{{ tag.name }}</span>
+                {% endfor %}
+            </p>
+        {% endif %}
+
+        {% if askable is not empty %}
+            <div class="tasks-ask">
+                <span>{{ 'tasks.row.who'|trans }}</span>
+                {% for person in askable %}
+                    <button class="pick-one" type="button" data-action="live#action" data-live-action-param="tick" data-live-task-param="{{ row.task.id.asString }}" data-live-who-param="{{ person.id.asString }}">
+                        <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" aria-hidden="true" />
+                        {{ person.name }}
+                    </button>
+                {% endfor %}
+                <button class="tasks-ask-leave" type="button" aria-label="{{ 'tasks.row.leave'|trans }}" data-action="live#action" data-live-action-param="leave">
+                    <twig:ux:icon name="lucide:x" />
+                </button>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if not row.done %}
+        {% if row.people is empty %}
+            <span class="tasks-anyone" title="{{ 'tasks.row.anyone'|trans }}"><twig:ux:icon name="lucide:users" /><span class="sr-only">{{ 'tasks.row.anyone'|trans }}</span></span>
+        {% elseif faces is not empty %}
+            <span class="avatars">
+                {% for person in faces %}
+                    <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" />
+                {% endfor %}
+            </span>
+        {% endif %}
+    {% endif %}
+</li>

@@ -1,0 +1,56 @@
+tasks:
+    navigation: Tasks
+    title: Tasks
+    none: Nothing to do.
+    done_today: Done today
+    foot:
+        overview: Overview
+    whose:
+        label: Whose tasks
+        mine: Mine
+        everyone: Everyone
+    group:
+        in-progress: In progress
+        overdue: Overdue
+        today: Today
+        tomorrow: Tomorrow
+        this-week: This week
+        next-week: Next week
+        later: Later
+        no-date: No date
+        waiting: Waiting
+    row:
+        tick: "Done: {title}"
+        who: Who did it?
+        leave: Leave it open
+        anyone: Anyone
+    mark:
+        back: "Back on {day}"
+        in_progress: "In progress · {day}"
+        start: Time to start
+        check_again: Check again
+        check_again_on: "Check again: {day}"
+        waiting: Waiting
+        repeats: Repeats
+        steps: "{done}/{all}"
+        ticked: "{done} of {all} done"
+    priority:
+        low: Low
+        medium: Medium
+        high: High
+    add:
+        open: Add a task
+        title: What is to do?
+        day: When
+        people: Who
+        people_help: Nobody means anyone.
+        cancel: Cancel
+        save: Add
+    said:
+        added: Added.
+        done: Done.
+        done_back: "Done. Back on {day}"
+        ticked: "Ticked. Still open for {names}."
+        step_done: Step done.
+        steps_all_done: Step done. That was the last one.
+        refused: "That did not work: the task has changed in the meantime."

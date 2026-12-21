@@ -4,8 +4,10 @@
 @import "shadcn/tailwind.css";
 
 /* What a module draws that classes in a template cannot say: animations, layers, effects. */
+@import "./parts.css";
 @import "./frame.css";
 @import "./home.css";
+@import "./tasks.css";
 
 @source "../../src";
 @source "../controllers";

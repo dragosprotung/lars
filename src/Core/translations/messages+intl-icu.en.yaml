@@ -4,6 +4,26 @@ core:
         close: Close
         sign_in: Sign in
         sign_out: Sign out
+    day:
+        today: Today
+        tomorrow: Tomorrow
+        yesterday: Yesterday
+        next_week: Next week
+        none: No date
+        other: Another day
+        earlier: The month before
+        later: The month after
+    colour:
+        slate: Slate
+        red: Red
+        orange: Orange
+        amber: Amber
+        green: Green
+        teal: Teal
+        sky: Sky
+        blue: Blue
+        violet: Violet
+        rose: Rose
     sign_in:
         needed: This part of Lares needs you to sign in.
         not_set_up: Signing in is not set up here.
@@ -20,6 +40,8 @@ core:
             name: Your name
             language: Language
             language_of_the_browser: As the browser says
+            colour: Your colour
+            colour_help: The colour of your initials, wherever people are shown.
             save: Save
         devices:
             title: Your devices

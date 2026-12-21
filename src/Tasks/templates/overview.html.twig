@@ -1,0 +1,24 @@
+{% extends '@Core/frame.html.twig' %}
+
+{% block title %}{{ 'tasks.title'|trans }} · Lares{% endblock %}
+
+{% block content %}
+    <twig:Tasks:Components:Overview />
+
+    <twig:Core:Components:Sheet id="tasks-add" label="{{ 'tasks.add.open'|trans }}">
+        <h2 class="font-heading text-lg font-semibold">{{ 'tasks.add.open'|trans }}</h2>
+        <twig:Tasks:Components:QuickAdd />
+    </twig:Core:Components:Sheet>
+{% endblock %}
+
+{% block foot %}
+    <nav class="frame-foot" aria-label="{{ 'tasks.title'|trans }}">
+        <a class="frame-foot-item" href="{{ path('tasks') }}" aria-current="page">
+            <twig:ux:icon name="lucide:list-checks" />
+            <span>{{ 'tasks.foot.overview'|trans }}</span>
+        </a>
+        <button class="frame-foot-main" type="button" aria-label="{{ 'tasks.add.open'|trans }}" data-action="frame#sheet" data-frame-sheet-param="tasks-add">
+            <twig:ux:icon name="lucide:plus" />
+        </button>
+    </nav>
+{% endblock %}

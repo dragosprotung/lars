@@ -24,6 +24,15 @@ export default class extends Controller<HTMLElement> {
     this.menuTarget.close();
   }
 
+  // Opens the sheet named by the button that was pressed, wherever in the frame that button is.
+  sheet(event: Event & { params: { sheet?: string } }): void {
+    const sheet = document.getElementById(event.params.sheet ?? "");
+
+    if (sheet instanceof HTMLDialogElement && !sheet.open) {
+      sheet.showModal();
+    }
+  }
+
   // A click on the shade beside the menu lands on the dialog itself; one inside the menu lands on its sheet.
   dismiss(event: MouseEvent): void {
     if (event.target === this.menuTarget) {

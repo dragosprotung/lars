@@ -23,5 +23,6 @@ final readonly class ChangeProfileHandler implements CommandHandler
 
         $person->rename($command->name);
         $person->speak($command->language);
+        $person->paint($command->colour);
     }
 }

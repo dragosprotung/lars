@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lares\Core\Form\User;
 
 use Lares\Core\Command\ChangeProfile\ChangeProfile;
+use Lares\Core\Model\Colour;
 use Lares\Core\Model\Person;
 use Psl\Str;
 use Psl\Type;
@@ -20,11 +21,14 @@ final class Profile
     // Null: whatever the browser asks for.
     public ?Person\Language $language = null;
 
+    public Colour $colour = Colour::Slate;
+
     public static function from(Person $person): self
     {
         $profile = new self();
         $profile->name = $person->name();
         $profile->language = $person->language();
+        $profile->colour = $person->colour();
 
         return $profile;
     }
@@ -35,6 +39,7 @@ final class Profile
             $person,
             Type\non_empty_string()->coerce(Str\trim($this->name ?? '')),
             $this->language,
+            $this->colour,
         );
     }
 }

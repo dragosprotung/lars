@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Lares\Core\Components;
 
 use Lares\Core\Infrastructure\Security\SignedIn;
-use Psl\Str;
-use Psl\Vec;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
@@ -32,17 +30,5 @@ final readonly class Account
     public function canSignIn(): bool
     {
         return $this->wellKnownUrl !== '';
-    }
-
-    // Up to two letters, the first of each of the name's first two words.
-    public function initials(string $name): string
-    {
-        $words = Vec\filter(Str\split($name, delimiter: ' '), static fn(string $word): bool => $word !== '');
-
-        return Str\uppercase(Str\join(Vec\map(Vec\take($words, n: 2), static fn(string $word): string => Str\slice(
-            $word,
-            offset: 0,
-            length: 1,
-        )), glue: ''));
     }
 }

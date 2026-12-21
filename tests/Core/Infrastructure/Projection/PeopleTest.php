@@ -9,6 +9,8 @@ use Lares\Core\Model\Person;
 use Lares\Core\Model\Person\Role;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Psl\Dict;
+use Psl\Vec;
 use Speicher210\FunctionalTestBundle\Test\KernelTestCase;
 
 #[CoversClass(People::class)]
@@ -34,5 +36,22 @@ final class PeopleTest extends KernelTestCase
 
         self::assertSame($name, $person?->name());
         self::assertSame($name === null ? null : Role::Admin, $person?->role());
+    }
+
+    public function testEveryoneIsListedThoseWhoSignInFirstAndEachWithTheirColour(): void
+    {
+        $people = $this->getContainerService(People::class)->all();
+
+        self::assertSame(
+            ['Dragos' => 'blue', 'Oana' => 'rose', 'Adara' => 'violet', 'Astrid' => 'teal', 'Claude' => 'orange'],
+            Dict\map(
+                Dict\reindex($people, static fn(Person $person): string => $person->name()),
+                static fn(Person $person): string => $person->colour()->value,
+            ),
+        );
+        self::assertSame(
+            [true, true, false, false, false],
+            Vec\map($people, static fn(Person $person): bool => $person->account() !== null),
+        );
     }
 }

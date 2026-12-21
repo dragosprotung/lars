@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Tasks\Model;
 
-use Lares\Tasks\Model\Tag\Colour;
+use Lares\Core\Model\Colour;
 
 // A word tasks are found by. Tags are the same for everyone, and a task has any number of them.
 final class Tag

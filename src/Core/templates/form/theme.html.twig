@@ -61,3 +61,61 @@
         <twig:Core:Toolkit:Field:Description id="{{ id }}_help">{{ content }}</twig:Core:Toolkit:Field:Description>
     {%- endif -%}
 {%- endblock form_help -%}
+
+{# A day or none: a few near days to press, and a calendar that the script draws (day_controller.ts). #}
+{%- block day_widget -%}
+    {%- set near = [today, tomorrow, next_week, ''] -%}
+    <div class="day" data-controller="day" data-day-chosen-value="{{ value }}" data-day-start-value="{{ value }}" data-day-today-value="{{ today }}" data-day-other-value="{{ 'core.day.other'|trans }}" data-day-earlier-value="{{ 'core.day.earlier'|trans }}" data-day-later-value="{{ 'core.day.later'|trans }}">
+        <input type="hidden" id="{{ id }}" name="{{ full_name }}" value="{{ value }}" data-day-target="input">
+        <div class="day-choices">
+            <button class="day-choice" type="button" aria-pressed="{{ value == today ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ today }}" data-day-target="choice">{{ 'core.day.today'|trans }}</button>
+            <button class="day-choice" type="button" aria-pressed="{{ value == tomorrow ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ tomorrow }}" data-day-target="choice">{{ 'core.day.tomorrow'|trans }}</button>
+            <button class="day-choice" type="button" aria-pressed="{{ value == next_week and next_week != tomorrow ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="{{ next_week }}" data-day-target="choice">{{ 'core.day.next_week'|trans }}</button>
+            <button class="day-choice" type="button" aria-pressed="{{ value == '' ? 'true' : 'false' }}" data-action="day#pick" data-day-day-param="" data-day-target="choice">{{ 'core.day.none'|trans }}</button>
+            <button class="day-choice" type="button" aria-pressed="{{ value in near ? 'false' : 'true' }}" aria-expanded="false" data-action="day#toggle" data-day-target="other">
+                <twig:ux:icon name="lucide:calendar-days" />
+                <span data-day-target="label" data-live-ignore>{{ 'core.day.other'|trans }}</span>
+            </button>
+        </div>
+        <div class="day-calendar" data-day-target="calendar" data-live-ignore hidden></div>
+    </div>
+{%- endblock day_widget -%}
+
+{# People to press on or off, each drawn with their avatar. #}
+{%- block people_widget -%}
+    <div class="pick" role="group" aria-labelledby="{{ id }}_label">
+        {%- for child in form -%}
+            <label class="pick-one">
+                <input class="sr-only" type="checkbox" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}" value="{{ child.vars.value }}"{% if child.vars.checked %} checked{% endif %}>
+                <span class="avatar" data-colour="{{ child.vars.attr['data-colour'] }}" aria-hidden="true">{{ child.vars.attr['data-initials'] }}</span>
+                <span>{{ child.vars.label }}</span>
+            </label>
+            {%- do child.setRendered() -%}
+        {%- endfor -%}
+    </div>
+{%- endblock people_widget -%}
+
+{# One of the ten colours, each a swatch to press. #}
+{%- block colour_widget -%}
+    <div class="pick" role="radiogroup" aria-labelledby="{{ id }}_label">
+        {%- for child in form -%}
+            <label class="pick-one pick-swatch" title="{{ child.vars.label|trans }}">
+                <input class="sr-only" type="radio" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}" value="{{ child.vars.value }}"{% if child.vars.checked %} checked{% endif %}>
+                <i data-colour="{{ child.vars.value }}" aria-hidden="true"></i>
+                <span class="sr-only">{{ child.vars.label|trans }}</span>
+            </label>
+            {%- do child.setRendered() -%}
+        {%- endfor -%}
+    </div>
+{%- endblock colour_widget -%}
+
+{# A group of things to press has no one field its label could point at: it names the group instead. #}
+{%- block people_label -%}
+    {%- if label is not same as(false) -%}
+        <twig:Core:Toolkit:Field:Label id="{{ id }}_label">{{ field_label(form) }}</twig:Core:Toolkit:Field:Label>
+    {%- endif -%}
+{%- endblock people_label -%}
+
+{%- block colour_label -%}
+    {{- block('people_label') -}}
+{%- endblock colour_label -%}

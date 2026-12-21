@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Lares\Tasks\Command\AddTag;
 
 use Lares\Core\Command\Command;
+use Lares\Core\Model\Colour;
 use Lares\Tasks\Model\Tag;
-use Lares\Tasks\Model\Tag\Colour;
 
 // Someone added a tag, for everyone.
 final readonly class AddTag implements Command

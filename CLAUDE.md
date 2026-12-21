@@ -49,7 +49,7 @@ backup) is kept in the infrastructure repository, not here.
   - `Projection/`: the read side, as interfaces. A projection returns the models themselves when one model has what the screen needs, read with DQL
   - A read model of its own (a `final readonly` value in a folder of the projection's name) only when the data comes from several models or has no model's shape. Never one that repeats a model, or nearly does
   - `Infrastructure/`: everything concrete, mirroring the folders above: Doctrine repositories, the projections' queries, HTTP clients
-  - `Controller/`, `Components/`, `Form/`, `templates/`, `translations/`: the screens
+  - `Controller/`, `Components/`, `Form/`, `templates/`, `translations/`: the screens. What a component needs beyond drawing (the words of a row, what a press does) is a class of its own in a folder of the component's name
 - Interfaces sit at the top of a module and their implementations under `Infrastructure/`, under the same short name (`Projection\Tiles` and `Infrastructure\Projection\Tiles`)
 - Writes go through the command bus, reads ask a projection; there is no query bus
 - The bus is `Core\Command\CommandBus`, over Symfony Messenger: a command is done at once and in one database transaction, and what its handler throws comes out as it was thrown
@@ -71,13 +71,17 @@ backup) is kept in the infrastructure repository, not here.
 - A form is Symfony's Form component on a DTO, checked by Symfony's validator. The DTO is a `final class` with public fields and their constraints; it is filled from the model (`from()`) and makes the command (`changeProfile()`). The form type sits beside it: `Core\Form\User\Profile` and `ProfileType`
 - A form is submitted by a Live Component with `ComponentWithFormTrait`: its action calls `submitForm()`, which answers 422 with the messages when a rule fails, and then sends the DTO's command
 - Every form is drawn by `@Core/form/theme.html.twig`, with the Toolkit's field, input and select
+- Three fields are our own, in `Core\Form`, each drawn by a block of the theme: `DayType` (a day or none, picked from near days or from a calendar that `day_controller.ts` draws, since a browser's date field writes the day its own way), `PeopleType` (any of the house's people, by id) and `ColourType`
+- What a script changes on the page (an attribute, a field's value) stays as it is when the server draws a Live Component again. A script that has to follow the server reads a value it never writes itself, as the day picker does with `start`
 - `instantiateForm()` stays protected in a final component, with a note for the linter: the trait declares it so, and `just fix` would otherwise make it private and break the class
 
 ## Tests
 - The helpers are `speicher210/functional-test-bundle`'s: its `KernelTestCase` and `WebTestCase` as base classes, `getContainerService()` for a service, its attributes for fixtures once a test needs data of its own
 - Every test runs in a transaction that is rolled back (`dama/doctrine-test-bundle`), on a database the migrations built, so a test sees what a fresh install has
 - The tests run without debug, which is why `just test` clears their cache first
-- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed (`SettingsTestCase::press()`). The library's own test helper builds a component outside any request, where a form has no session for its token
+- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed and what the button says (`SettingsTestCase::press()`). The library's own test helper builds a component outside any request, where a form has no session for its token
+- A screen of Tasks is tried as Dragos on a set day (`ScreenTestCase`), and what it shows is read from its markup by `Shown`
+- A test signs in by the real clock and sets the time afterwards: the provider's tokens are checked against the real one
 
 ## UI
 - The Toolkit's components are in `src/Core/Toolkit/`, pulled and never edited: `just toolkit-add <recipe>`, and `just toolkit-pull` after each `symfony/ux-toolkit` update. Use them as `<twig:Core:Toolkit:Button />` and adjust them from the caller with `class="…"`
@@ -85,6 +89,9 @@ backup) is kept in the infrastructure repository, not here.
 - The look is the tokens in `assets/styles/app.css` (`:root` and `.dark`), never a change to a component
 - The look is orange, black and white. `primary` is black and does the work: buttons, rules, the frame around the app. `brand` is the orange and only a signal: the one main action of a screen, a tick, where you are. Text on `brand` is white and large; its contrast is too low for small text
 - `good`, `bad` and `warn` (green, red, amber) only ever mean up, down or overdue, and soon. No colour comes from the daily photo
+- A person and a tag are told apart by one of ten named colours (`Core\Model\Colour`). An element that carries `data-colour` gets it as `--c`; each is dark enough for white letters
+- What every module draws the same way is in `assets/styles/parts.css`: the colours, the avatar (`Core:Components:Avatar`, a person's initials on their colour), things to press on or off, the day picker, the sheet, the message
+- Tasks is drawn as the sketches of the look have it (`assets/styles/tasks.css`): hairlines in place of boxes, plain words with a sign in place of chips, and orange only for the tick
 - Geist is the text face, Bricolage Grotesque the one for headings (`font-heading`), Geist Mono the one for dates and counts (`font-mono tabular-nums`); all three are bundled from their packages
 - Glass (`glass`, `glass-ink`) is for what floats over the content and lets it show through: a bar, a sheet, a menu, a message. Nothing that sits in the page itself is glass
 - Dark follows the device
@@ -100,7 +107,8 @@ backup) is kept in the infrastructure repository, not here.
 - Closed unless opened: every address needs a signed-in person unless `access_control` in `config/packages/security.php` lists it as open. Open are Home's page, its icons and the refresh of its status, `/health`, the sign-in's own addresses, and `/offline`, the page the installed app shows when Lares can not be reached. A module with a screen for everyone adds its addresses there; any other new screen needs no line and is closed
 - Someone not signed in gets a page of Lares on a closed address that says so, with the way in (`SignInFirst`), and is taken back to that address after signing in
 - Only the people Lares knows get in: rows of `core_person` (`Core\Model\Person`), each with a name, a role (admin or member) and the account at the provider, which is empty for someone without a login. An account the provider lets through but Lares does not know is told so on a plain page
-- Until there is a settings screen for people, a person is added by a migration, as the first two were
+- Until there is a settings screen for people, a person is added by a migration, as the first two were. Three more are of the house without a login (Claude, Adara, Astrid): a task can be theirs, and whoever is signed in ticks for them
+- Each person has a colour, which they pick in their settings; `Core\Model\Household` is everyone together, to look a person up by an id
 - The provider in use never asks for a password again while it knows the browser, stamps `auth_time` with the current time, and has no sign-out address. So Lares can not ask for a fresh sign-in, and does not pretend to: a sensitive change needs an admin on a signed-in device, nothing more
 - The provider's `sub` is the account's name. A person's account is kept in lower case and compared that way, since the provider takes the name in any case
 - Someone signed in is looked up again on every request that asks who they are, so a person who was removed or changed is so at once
@@ -109,7 +117,7 @@ backup) is kept in the infrastructure repository, not here.
 - `DeviceAuthenticator::supports()` answers true and never null, although the firewall is lazy. A lazy sign-in can happen after the response has left: the database would have the new token and the browser the old one, and the next visit would end the device as a copy
 - Without a provider `/sign-in` says so, and the rest of the app must still run: the firewall builds the sign-in client on every request, so the client gets an address that leads nowhere. `NotSetUpTest` holds that
 - The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
-- `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
+- `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, their colour, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
 - A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
 - `/sign-in/seen` exists in development only and shows what the provider sent, without the tokens. Only there can a sign-in ask for more (`scope`, `prompt`, `max_age`), to try what a provider does with them
@@ -125,13 +133,29 @@ backup) is kept in the infrastructure repository, not here.
 - A tick keeps who did it and who ticked it, the moment of the tick and the day it was done, which differ when one ticks for another or afterwards
 - A round's steps are the task's list: the next round starts with copies of them, all open. A step's day is kept as days before the round's date on a repeating task, and as the day that was picked on a one-off
 - When a task reminds (`Task\Reminders`) is only kept: nothing sends a reminder yet
-- Tasks has no screen yet: no entry in the frame, no route, no translations
+- Tasks is for someone signed in: every one of its addresses is closed, and its entry in the frame is not shown to anyone else
+- `/tasks` is the overview (`Tasks:Components:Overview`, a Live Component): what is to do, grouped by when. `Model\Overview` makes the groups from the open rounds, the day and whose tasks are asked for; each rule sits with the value it is about (`Overview\Kind`, `Row`, `Part`, `Whose`)
+- A round is listed once: under "in progress" or "waiting" by its state, and by its day otherwise. A week runs from Monday to Sunday. Overdue is for earlier days: a time that has passed today stays under today, in red
+- Under today are also a task that takes long, from the day it should be started, and a waiting round whose day to check it again has come
+- A step with a day of its own is a row on that day, for its own person or else its round's; its box ticks the step
+- Whose: one's own with what is anyone's, everyone's, or one other person's alone. It is in the address (`?whose=`), like the switch for what was done today (`?done=1`)
+- A round that each of its people has to do leaves the list of whoever has done their part, and stays for the others
+- What lies further off is a line per month for twelve months and per year beyond, each unfolded by a press
+- A box in the overview says who did it by itself (`Overview\Ticking`): whoever ticks, when it is theirs or anyone's; its one person, when it is someone else's alone. When it is several other people's, the row asks first
+- The words under a row's title are written by `Overview\Wording`, one small method per mark
+- The overview draws itself again once a minute, when someone comes back to the page, and when another part of the page says `tasks:changed`
+- "+" (N on a computer) opens the quick form in a sheet (`Tasks:Components:QuickAdd`): a title, a day and people, starting as today and as whoever writes. It sends its fields with the form and not one by one
+- `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## The frame
 - Every screen extends `@Core/frame.html.twig` and fills its `content` block. The frame is a black rail that floats at the left on a computer; on the phone it is a bar, with the modules in a menu behind its button
 - Its look is in `assets/styles/frame.css`. It sets two sizes, `--frame-rail` and `--frame-bar`, of which one is always zero: a screen reads them to reach under the frame, as Home does with its picture
 - The phone bar's glass is a layer of its own under what the bar holds (`.frame-bar::before`). A screen that wants the bar clear fades that layer out; it never switches the blur off, which flickers. The frame marks the page as scrolled past 12 pixels and as back at the top under 2, so a page resting at one mark does not switch back and forth
 - Where you are is the one orange thing in it
+- An entry is listed for someone signed in only, unless it says it is open (`Entry::$open`), as Home's does: an open entry needs an open screen
+- On the phone a module's own actions sit in a bar at the bottom: a `nav` of the class `frame-foot` in the frame's `foot` block, with up to three places and the middle one, orange, for its main action. `--frame-foot` is its height and zero without one
+- The frame holds the one message (`.message`): anything on the page says what just happened by sending `message:show` with a text, and a Live Component does so with `dispatchBrowserEvent`. It goes by itself after a few seconds
+- A sheet (`Core:Components:Sheet`) is what comes up to ask for something: a dialog, from the bottom on the phone and a small window on a computer. Any button in the frame opens it with `frame#sheet` and its id; from inside, `sheet:close` closes it and `sheet:done` also puts its form back
 - At the foot of the rail and of the phone's menu is the person's corner (`Core:Components:Account`): the way in for someone not signed in, the name and the way out for someone who is. Without a provider it shows nothing
 - An address that does not exist, a refusal and a failure are Lares's own pages, inside the frame and in the reader's language: one template, `src/Core/templates/error/Exception/error.html.twig`, which Symfony finds because that folder is also registered under Twig's own name. In development an error still shows Symfony's page with the trace; `/_error/404`, `/_error/403` and `/_error/500` show ours there
 

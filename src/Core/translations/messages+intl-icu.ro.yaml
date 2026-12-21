@@ -4,6 +4,26 @@ core:
         close: Închide
         sign_in: Autentificare
         sign_out: Deconectare
+    day:
+        today: Azi
+        tomorrow: Mâine
+        yesterday: Ieri
+        next_week: Săptămâna viitoare
+        none: Fără dată
+        other: Altă zi
+        earlier: Luna dinainte
+        later: Luna următoare
+    colour:
+        slate: Gri
+        red: Roșu
+        orange: Portocaliu
+        amber: Chihlimbar
+        green: Verde
+        teal: Turcoaz
+        sky: Azuriu
+        blue: Albastru
+        violet: Violet
+        rose: Roz
     sign_in:
         needed: Această parte din Lares cere să te autentifici.
         not_set_up: Autentificarea nu este configurată aici.
@@ -20,6 +40,8 @@ core:
             name: Numele tău
             language: Limba
             language_of_the_browser: Cum spune browserul
+            colour: Culoarea ta
+            colour_help: Culoarea inițialelor tale, oriunde apar oamenii.
             save: Salvează
         devices:
             title: Dispozitivele tale

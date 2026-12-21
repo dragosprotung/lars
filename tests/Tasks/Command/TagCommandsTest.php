@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Tests\Tasks\Command;
 
+use Lares\Core\Model\Colour;
 use Lares\Tasks\Command\AddTag\AddTag;
 use Lares\Tasks\Command\AddTag\AddTagHandler;
 use Lares\Tasks\Command\ChangeTag\ChangeTag;
@@ -13,7 +14,6 @@ use Lares\Tasks\Command\RemoveTag\RemoveTag;
 use Lares\Tasks\Command\RemoveTag\RemoveTagHandler;
 use Lares\Tasks\Infrastructure\Repository\Tasks as TasksRepository;
 use Lares\Tasks\Model\Tag;
-use Lares\Tasks\Model\Tag\Colour;
 use Lares\Tasks\Model\Task;
 use Lares\Tasks\Model\Task\Definition;
 use Lares\Tasks\Repository\Tags;

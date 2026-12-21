@@ -1,0 +1,56 @@
+tasks:
+    navigation: Sarcini
+    title: Sarcini
+    none: Nimic de făcut.
+    done_today: Făcute azi
+    foot:
+        overview: Listă
+    whose:
+        label: Ale cui sarcini
+        mine: Ale mele
+        everyone: Toți
+    group:
+        in-progress: În lucru
+        overdue: Întârziate
+        today: Azi
+        tomorrow: Mâine
+        this-week: Săptămâna aceasta
+        next-week: Săptămâna viitoare
+        later: Mai târziu
+        no-date: Fără dată
+        waiting: În așteptare
+    row:
+        tick: "Gata: {title}"
+        who: Cine a făcut-o?
+        leave: Las-o deschisă
+        anyone: Oricine
+    mark:
+        back: "Revine {day}"
+        in_progress: "În lucru · {day}"
+        start: E timpul să începi
+        check_again: Verifică din nou
+        check_again_on: "Verifică din nou: {day}"
+        waiting: În așteptare
+        repeats: Se repetă
+        steps: "{done}/{all}"
+        ticked: "{done} din {all} gata"
+    priority:
+        low: Mică
+        medium: Medie
+        high: Mare
+    add:
+        open: Adaugă o sarcină
+        title: Ce e de făcut?
+        day: Când
+        people: Cine
+        people_help: Nimeni înseamnă oricine.
+        cancel: Renunță
+        save: Adaugă
+    said:
+        added: Adăugată.
+        done: Gata.
+        done_back: "Gata. Revine {day}"
+        ticked: "Bifat. Încă deschisă pentru {names}."
+        step_done: Pas făcut.
+        steps_all_done: Pas făcut. Acesta a fost ultimul.
+        refused: "Nu a mers: sarcina s-a schimbat între timp."

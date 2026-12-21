@@ -349,7 +349,7 @@ final class Round
     }
 
     // Shared as all, each of its people has to do it. Handed to one person, it is that person's alone.
-    private function needsEveryone(): bool
+    public function needsEveryone(): bool
     {
         return (
             $this->delegate === null
@@ -358,7 +358,7 @@ final class Round
         );
     }
 
-    private function tickOf(Person\Id $person): ?Tick
+    public function tickOf(Person\Id $person): ?Tick
     {
         foreach ($this->ticks as $tick) {
             if ($tick->person()->equals($person)) {

@@ -18,6 +18,7 @@ return App::config([
             // Symfony looks for its error pages under this name, and finds ours first.
             '%kernel.project_dir%/src/Core/templates/error' => 'Twig',
             '%kernel.project_dir%/src/Home/templates' => 'Home',
+            '%kernel.project_dir%/src/Tasks/templates' => 'Tasks',
         ],
     ],
     // A component's template sits next to its class.

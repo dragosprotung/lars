@@ -3,6 +3,7 @@
         <twig:Core:Toolkit:Field:Group>
             {{ form_row(form.name) }}
             {{ form_row(form.language) }}
+            {{ form_row(form.colour) }}
             <div>
                 <twig:Core:Toolkit:Button type="submit" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
                     {{ 'core.user.profile.save'|trans }}

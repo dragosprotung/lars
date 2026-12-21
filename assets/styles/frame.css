@@ -2,10 +2,12 @@
  * The frame around every screen: a black rail that floats at the left on a computer,
  * and on the phone a bar with the modules' menu behind its button.
  * A screen reads the two sizes to reach under the frame or to keep clear of it.
+ * A third, `--frame-foot`, is the height of the bar a module puts at the bottom of the phone, and zero without one.
  */
 .frame {
   --frame-rail: 0rem;
   --frame-bar: 3.5rem;
+  --frame-foot: 0rem;
   --frame-ink: #0a0a0a;
   --frame-line: transparent;
 }
@@ -19,7 +21,13 @@
     --frame-bar: 0rem;
   }
 }
+@media (max-width: 47.99rem) {
+  .frame:has(.frame-foot) {
+    --frame-foot: 4rem;
+  }
+}
 .frame-main {
+  padding-bottom: calc(var(--frame-foot) + env(safe-area-inset-bottom));
   padding-left: var(--frame-rail);
 }
 
@@ -82,6 +90,62 @@
   background: rgb(255 255 255 / 0.1);
   color: #ffffff;
 }
+/*
+ * A module's own bar at the bottom of the phone: up to three places, the middle one for its main action.
+ * It is black glass like the bar at the top, and is not drawn on a computer, where the page has room for those actions.
+ */
+.frame-foot {
+  position: fixed;
+  z-index: 30;
+  inset: auto 0 0 0;
+  display: none;
+  height: calc(var(--frame-foot) + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 0 1.5rem env(safe-area-inset-bottom);
+  background: var(--glass-ink);
+  backdrop-filter: blur(18px) saturate(1.6);
+  color: #ffffff;
+}
+@media (max-width: 47.99rem) {
+  .frame-foot {
+    display: grid;
+  }
+}
+.frame-foot-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+.frame-foot-item[aria-current] {
+  color: #ffffff;
+}
+.frame-foot-item svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.frame-foot-main {
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  margin-top: -1.5rem;
+  border-radius: 0.9rem;
+  background: var(--brand);
+  box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.7);
+  color: #ffffff;
+}
+.frame-foot-main svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
 /* The person's corner, at the foot of the rail and of the menu. */
 .frame-account {
   display: flex;
@@ -92,18 +156,6 @@
 }
 .frame-person {
   color: #ffffff;
-}
-.frame-avatar {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-  place-items: center;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.16);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
 }
 .frame-person > span:last-child {
   max-width: 100%;

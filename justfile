@@ -97,6 +97,11 @@ migrate:
 migration:
     {{ php }} bin/console doctrine:migrations:diff
 
+# Fill a development database that has no open task with tasks of every kind, to see Tasks with something in it
+[group('dev')]
+tasks-sample:
+    {{ php }} bin/console tasks:sample
+
 # What is behind upstream, for the monthly upgrade
 [group('dev')]
 outdated:

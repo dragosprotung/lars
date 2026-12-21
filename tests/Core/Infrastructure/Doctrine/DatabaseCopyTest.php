@@ -43,7 +43,7 @@ final class DatabaseCopyTest extends KernelTestCase
         $this->getContainerService(DatabaseCopy::class)->to($file);
 
         self::assertSame(13, $this->rows($file, 'home_tile'));
-        self::assertSame(2, $this->rows($file, 'core_person'));
+        self::assertSame(5, $this->rows($file, 'core_person'));
         self::assertFalse(Filesystem\exists($file . '.unfinished'));
     }
 

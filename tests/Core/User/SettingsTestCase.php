@@ -93,16 +93,23 @@ abstract class SettingsTestCase extends SignInTestCase
      * Does what the page's script does when a button of a live component is pressed:
      * sends the component as the page holds it, the fields that were changed, and the action.
      *
-     * @param array<string, string> $changed
+     * @param array<string, mixed> $changed
+     * @param array<string, string> $with What the button itself says: which row, which person.
      */
-    protected function press(KernelBrowser $client, Crawler $component, string $action, array $changed = []): Response
-    {
+    protected function press(
+        KernelBrowser $client,
+        Crawler $component,
+        string $action,
+        array $changed = [],
+        array $with = [],
+    ): Response {
         $client->request(
             'POST',
             (string) $component->attr('data-live-url-value') . '/' . $action,
             ['data' => Json\encode([
                 'props' => Json\decode((string) $component->attr('data-live-props-value')),
                 'updated' => (object) $changed,
+                'args' => (object) $with,
             ])],
             server: [
                 'HTTP_ACCEPT' => 'application/vnd.live-component+html',

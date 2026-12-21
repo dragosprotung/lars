@@ -1,0 +1,78 @@
+{% set overview = this.overview %}
+
+<div {{ attributes.defaults({
+    class: 'tasks-list',
+    'data-controller': 'tasks',
+    'data-action': 'visibilitychange@document->tasks#seen keydown@window->tasks#key',
+    'data-poll': 'delay(60000)|$render',
+}) }}>
+    <header class="tasks-toolbar">
+        <div class="flex items-center justify-between gap-3">
+            <h1 class="tasks-title">{{ 'tasks.title'|trans }}</h1>
+            <twig:Core:Toolkit:Button class="hidden md:inline-flex" type="button" data-action="frame#sheet" data-frame-sheet-param="tasks-add">
+                <twig:ux:icon name="lucide:plus" />
+                {{ 'tasks.add.open'|trans }}
+                <kbd class="tasks-key">N</kbd>
+            </twig:Core:Toolkit:Button>
+        </div>
+
+        <div class="tasks-whose" role="group" aria-label="{{ 'tasks.whose.label'|trans }}">
+            <button class="tasks-whose-one" type="button" aria-pressed="{{ this.isMine ? 'true' : 'false' }}" data-action="live#update" data-model="whose" data-value="">
+                {{ 'tasks.whose.mine'|trans }}
+            </button>
+            <button class="tasks-whose-one" type="button" aria-pressed="{{ whose == 'everyone' ? 'true' : 'false' }}" data-action="live#update" data-model="whose" data-value="everyone">
+                {{ 'tasks.whose.everyone'|trans }}
+            </button>
+            {% for person in this.others %}
+                <button class="tasks-whose-one" type="button" aria-pressed="{{ whose == person.id.asString ? 'true' : 'false' }}" data-action="live#update" data-model="whose" data-value="{{ person.id.asString }}">
+                    <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" class="size-5" aria-hidden="true" />
+                    {{ person.name }}
+                </button>
+            {% endfor %}
+        </div>
+
+        <label class="tasks-switch">
+            <input class="sr-only" type="checkbox" data-model="done"{% if done %} checked{% endif %}>
+            <i aria-hidden="true"></i>
+            {{ 'tasks.done_today'|trans }}
+        </label>
+    </header>
+
+    {% for group in overview.groups %}
+        <section class="tasks-group" data-group="{{ group.kind.value }}">
+            <h2 class="tasks-group-head">
+                <span>{{ ('tasks.group.' ~ group.kind.value)|trans }}</span>
+                <span class="tasks-count">{{ group.toDo }}</span>
+            </h2>
+
+            {% if group.parts is empty %}
+                <ul class="tasks-rows">
+                    {% for row in group.rows %}
+                        <twig:Tasks:Components:Row :row="row" :marks="this.words.marks(row)" :tags="this.words.tags(row)" :faces="this.faces(row)" :askable="this.askable(row)" />
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <ul class="tasks-rows">
+                    {% for part in group.parts %}
+                        <li>
+                            <button class="tasks-part" type="button" aria-expanded="{{ this.isUnfolded(part) ? 'true' : 'false' }}" data-action="live#action" data-live-action-param="unfold" data-live-part-param="{{ part.key }}">
+                                <twig:ux:icon name="lucide:chevron-right" />
+                                <span class="flex-1">{{ this.words.part(part) }}</span>
+                                <span class="tasks-count">{{ part.rows|length }}</span>
+                            </button>
+                            {% if this.isUnfolded(part) %}
+                                <ul class="tasks-rows tasks-rows-inner">
+                                    {% for row in part.rows %}
+                                        <twig:Tasks:Components:Row :row="row" :marks="this.words.marks(row)" :tags="this.words.tags(row)" :faces="this.faces(row)" :askable="this.askable(row)" />
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% else %}
+        <p class="tasks-none">{{ 'tasks.none'|trans }}</p>
+    {% endfor %}
+</div>

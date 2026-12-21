@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Core\Form\User;
 
+use Lares\Core\Form\ColourType;
 use Lares\Core\Model\Person;
 use Override;
 use Symfony\Component\Form\AbstractType;
@@ -32,6 +33,9 @@ final class ProfileType extends AbstractType
                 Person\Language::German => 'Deutsch',
             },
             'choice_translation_domain' => false,
+        ])->add('colour', ColourType::class, [
+            'label' => 'core.user.profile.colour',
+            'help' => 'core.user.profile.colour_help',
         ]);
     }
 

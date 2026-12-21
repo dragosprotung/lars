@@ -4,6 +4,26 @@ core:
         close: Schließen
         sign_in: Anmelden
         sign_out: Abmelden
+    day:
+        today: Heute
+        tomorrow: Morgen
+        yesterday: Gestern
+        next_week: Nächste Woche
+        none: Kein Datum
+        other: Anderer Tag
+        earlier: Der Monat davor
+        later: Der Monat danach
+    colour:
+        slate: Schiefer
+        red: Rot
+        orange: Orange
+        amber: Bernstein
+        green: Grün
+        teal: Türkis
+        sky: Himmelblau
+        blue: Blau
+        violet: Violett
+        rose: Rosa
     sign_in:
         needed: Für diesen Teil von Lares musst du dich anmelden.
         not_set_up: Die Anmeldung ist hier nicht eingerichtet.
@@ -20,6 +40,8 @@ core:
             name: Dein Name
             language: Sprache
             language_of_the_browser: Wie der Browser sagt
+            colour: Deine Farbe
+            colour_help: Die Farbe deiner Initialen, überall wo Personen gezeigt werden.
             save: Speichern
         devices:
             title: Deine Geräte

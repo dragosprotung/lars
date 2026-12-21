@@ -13,6 +13,6 @@ final readonly class Navigation implements Provider
     #[Override]
     public function entry(): Entry
     {
-        return new Entry(route: 'home', label: 'home.navigation', icon: 'lucide:house', position: 0);
+        return new Entry(route: 'home', label: 'home.navigation', icon: 'lucide:house', position: 0, open: true);
     }
 }
