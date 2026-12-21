@@ -208,6 +208,22 @@ final class Task
         $this->recordOfTheTask(Action::Edited, $by, $now);
     }
 
+    /**
+     * What its round has to say now and has not said yet.
+     *
+     * @return list<Reminder>
+     */
+    public function remindersOwed(Timestamp $now): array
+    {
+        return $this->round->remindersOwed($now);
+    }
+
+    // Its reminders up to that moment were sent: none of them is owed again.
+    public function reminded(Timestamp $until): void
+    {
+        $this->round->reminded($until);
+    }
+
     public function remind(Reminders $reminders): void
     {
         $this->reminders = $reminders;

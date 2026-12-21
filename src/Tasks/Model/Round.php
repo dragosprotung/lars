@@ -13,8 +13,10 @@ use Lares\Tasks\Model\Round\State;
 use Lares\Tasks\Model\Round\Tick;
 use Lares\Tasks\Model\Task\Refused;
 use Lares\Tasks\Model\Task\Sharing;
+use Psl\DateTime\Duration;
 use Psl\DateTime\Timestamp;
 use Psl\Iter;
+use Psl\Math;
 use Psl\Vec;
 
 /**
@@ -23,6 +25,8 @@ use Psl\Vec;
  */
 final class Round
 {
+    private const int HOURS_A_REMINDER_IS_WORTH = 12;
+
     private string $id;
     private State $state = State::Open;
     private ?int $startedAt = null;
@@ -31,6 +35,8 @@ final class Round
     private ?string $delegate = null;
     private ?int $endedAt = null;
     private int $createdAt;
+
+    private int $remindedUntil;
 
     /** @var Collection<int, Step> */
     private Collection $steps;
@@ -47,6 +53,7 @@ final class Round
     ) {
         $this->id = $id->asString();
         $this->createdAt = $now->getSeconds();
+        $this->remindedUntil = $now->getSeconds();
         $this->steps = new ArrayCollection();
         $this->ticks = new ArrayCollection();
     }
@@ -92,6 +99,26 @@ final class Round
     }
 
     // Since when it is in progress.
+    /**
+     * What it has to say now and has not said yet. What it should have said long ago is let go:
+     * a reminder that comes half a day late, after the server was away, says nothing useful any more.
+     *
+     * @return list<Reminder>
+     */
+    public function remindersOwed(Timestamp $now): array
+    {
+        $said = Timestamp::fromParts($this->remindedUntil);
+        $worth = $now->minus(Duration::hours(self::HOURS_A_REMINDER_IS_WORTH));
+
+        return Reminder::of($this, $said->after($worth) ? $said : $worth, $now);
+    }
+
+    // Everything up to that moment is said.
+    public function reminded(Timestamp $until): void
+    {
+        $this->remindedUntil = Math\maxva($this->remindedUntil, $until->getSeconds());
+    }
+
     public function startedAt(): ?Timestamp
     {
         return $this->startedAt === null ? null : Timestamp::fromParts($this->startedAt);

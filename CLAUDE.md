@@ -140,7 +140,13 @@ backup) is kept in the infrastructure repository, not here.
 - People and tags are on a task as ordered lists of ids. Nobody means anyone. Shared as any, one tick ends the round; shared as all, each person's does, and the last one ends it. A delegated round is one person's alone, whoever the task's people are
 - A tick keeps who did it and who ticked it, the moment of the tick and the day it was done, which differ when one ticks for another or afterwards
 - A round's steps are the task's list: the next round starts with copies of them, all open. A step's day is kept as days before the round's date on a repeating task, and as the day that was picked on a one-off
-- When a task reminds (`Task\Reminders`) is only kept: nothing sends a reminder yet
+- When a task reminds is its `Task\Reminders`: one switch, and then at its due time, some days before, some days after while it is still not done, and on the day a task that takes long should be started
+- A reminder (`Model\Reminder`) is one thing a round has to say to its people at one moment. It is worked out from the round as it is and never kept (`Reminder::of()`), so a round that is moved owes other ones
+- The rules of a reminder: a day without a time speaks at the house's hour for that (`House::remindsAt()`, 09:00). A waiting round is silent but for the morning of the day it is to be looked at again. A step with a day of its own speaks that morning, to its own person or else the round's. A round that has ended says nothing
+- A reminder is for the people of the round, or its delegate; of a round that each has to do, only for those who have not yet. Nobody means everyone who can be reached
+- A round remembers up to when it has said its reminders (`reminded_until`), starting at the moment it was made. What it owes (`Task::remindersOwed()`) lies after that, and not more than twelve hours back: one that comes half a day late, after the server was away, is let go
+- `NoteReminders` notes that they were sent, with the moment they were worked out for and not the one they left at: what became due in between is still owed
+- Nothing sends a reminder yet
 - Tasks is for someone signed in: every one of its addresses is closed, and its entry in the frame is not shown to anyone else
 - `/tasks` is the overview (`Tasks:Components:Overview`, a Live Component): what is to do, grouped by when. `Model\Overview` makes the groups from the open rounds, the day and whose tasks are asked for; each rule sits with the value it is about (`Overview\Kind`, `Row`, `Part`, `Whose`)
 - A round is listed once: under "in progress" or "waiting" by its state, and by its day otherwise. A week runs from Monday to Sunday. Overdue is for earlier days: a time that has passed today stays under today, in red

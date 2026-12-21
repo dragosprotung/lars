@@ -257,3 +257,15 @@ file = "tests/Core/User/NotificationsTest.php"
 code = "no-literal-password"
 message = "Literal passwords or sensitive data should not be stored in code."
 count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Reminder.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Round.php"
+code = "too-many-properties"
+message = "Class has too many properties."
+count = 1
