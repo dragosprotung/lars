@@ -13,6 +13,10 @@ core:
         other: Anderer Tag
         earlier: Der Monat davor
         later: Der Monat danach
+    person:
+        nobody: Niemand Bestimmtes
+    time:
+        invalid: "Das ist keine Uhrzeit: Schreib sie als 18:00."
     colour:
         slate: Schiefer
         red: Rot

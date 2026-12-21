@@ -39,15 +39,19 @@ export default class extends Controller<HTMLElement> {
   declare readonly startValue: string;
   declare readonly todayValue: string;
 
+  private form: HTMLFormElement | null = null;
+
   // The first day of the month the calendar shows.
   private shown = new Date(0);
 
   override connect(): void {
-    this.inputTarget.form?.addEventListener("reset", this.restore);
+    this.form = this.inputTarget.form;
+    this.form?.addEventListener("reset", this.restore);
   }
 
+  // By now the field may be gone from the page with the form around it, so the form is the one that was found before.
   override disconnect(): void {
-    this.inputTarget.form?.removeEventListener("reset", this.restore);
+    this.form?.removeEventListener("reset", this.restore);
   }
 
   chosenValueChanged(): void {

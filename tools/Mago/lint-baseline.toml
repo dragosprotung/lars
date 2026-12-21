@@ -19,6 +19,12 @@ message = "Class has too many methods."
 count = 1
 
 [[issues]]
+file = "src/Tasks/Components/Menu/StepForm.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
 file = "src/Tasks/Components/Overview.php"
 code = "cyclomatic-complexity"
 message = "Class has high complexity."
@@ -38,6 +44,12 @@ count = 1
 
 [[issues]]
 file = "src/Tasks/Components/Overview/Wording.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Tasks/Components/TaskMenu.php"
 code = "too-many-methods"
 message = "Class has too many methods."
 count = 1

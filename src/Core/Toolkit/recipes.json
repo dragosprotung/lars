@@ -3,5 +3,6 @@
     "card",
     "field",
     "input",
-    "native-select"
+    "native-select",
+    "textarea"
 ]

@@ -306,6 +306,37 @@
     @apply block text-xs text-muted-foreground;
   }
 
+  .task-step-edit {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent;
+  }
+  .task-step-edit svg {
+    @apply size-4;
+  }
+  .task-step-add {
+    @apply inline-flex h-9 items-center gap-1.5 self-start rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-accent;
+  }
+  .task-step-add svg {
+    @apply size-4;
+  }
+
+  /* The task's menu: a list of what can be done, or one small form in its place. */
+  .tasks-menu-title {
+    @apply font-heading text-lg font-semibold;
+  }
+  .tasks-menu-items {
+    @apply flex flex-col;
+  }
+  .tasks-menu-item {
+    @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[0.95rem] hover:bg-accent;
+  }
+  .tasks-menu-item svg {
+    @apply size-[1.15em] shrink-0 text-muted-foreground;
+  }
+  .tasks-menu-item[data-danger],
+  .tasks-menu-item[data-danger] svg {
+    @apply text-destructive;
+  }
+
   .task-history {
     @apply flex flex-col;
   }
@@ -380,6 +411,29 @@
 @media (min-width: 80rem) {
   .tasks:has(.tasks-frame > .task) {
     --tasks-panel: 31rem;
+  }
+}
+
+/*
+ * Beside the list, the menu's list is drawn as a menu: small, under the button that opened it, with nothing dimmed.
+ * One of its forms is the small window every sheet is on a computer.
+ */
+@media (min-width: 64rem) {
+  .tasks-menu[data-part=""] {
+    inset: 3.75rem 1rem auto auto;
+    width: 17rem;
+    margin: 0;
+    border-radius: 0.75rem;
+  }
+  .tasks-menu[data-part=""]::backdrop {
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .tasks-menu[data-part=""] .sheet-body {
+    padding: 0.375rem;
+  }
+  .tasks-menu[data-part=""] .tasks-menu-item {
+    @apply py-2 text-sm;
   }
 }
 

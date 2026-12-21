@@ -1,0 +1,83 @@
+{% set round = this.round %}
+{% set part = this.part %}
+
+{#
+    The sheet is a dialog inside the component, which the page's script opens after it has had the component drawn again.
+    It can not be the component's own element: that one is drawn anew each time and would lose that it is open.
+    From 64rem the list is drawn as a menu under the task's head.
+#}
+<div {{ attributes }}>
+<dialog class="sheet tasks-menu" aria-label="{{ 'tasks.menu.more'|trans }}" data-controller="sheet" data-action="click->sheet#dismiss sheet:close->sheet#close sheet:done->sheet#done" data-part="{{ part }}">
+    <div class="sheet-body">
+        <i class="sheet-grip" aria-hidden="true"></i>
+
+        {% if round is null %}
+            <p class="text-sm text-muted-foreground">{{ 'tasks.said.refused'|trans }}</p>
+        {% elseif part == 'waiting' %}
+            <h2 class="tasks-menu-title">{{ 'tasks.menu.waiting'|trans }}</h2>
+            <twig:Tasks:Components:Menu:WaitingForm :task="task" key="{{ 'waiting-' ~ opened }}" />
+        {% elseif part == 'details' %}
+            <h2 class="tasks-menu-title">{{ 'tasks.menu.details'|trans }}</h2>
+            <twig:Tasks:Components:Menu:DetailsForm :task="task" key="{{ 'details-' ~ opened }}" />
+        {% elseif part == 'date' %}
+            <h2 class="tasks-menu-title">{{ 'tasks.menu.date'|trans }}</h2>
+            <twig:Tasks:Components:Menu:DateForm :task="task" key="{{ 'date-' ~ opened }}" />
+        {% elseif part == 'step' %}
+            <h2 class="tasks-menu-title">{{ (step == '' ? 'tasks.menu.step_new' : 'tasks.menu.step')|trans }}</h2>
+            <twig:Tasks:Components:Menu:StepForm :task="task" :step="step" key="{{ 'step-' ~ step ~ '-' ~ opened }}" />
+        {% elseif part == 'delegate' %}
+            <h2 class="tasks-menu-title">{{ 'tasks.menu.delegate'|trans }}</h2>
+            <p class="text-sm text-muted-foreground">{{ 'tasks.menu.delegate_help'|trans }}</p>
+            <div class="pick">
+                {% for person in this.hands(round) %}
+                    <button class="pick-one" type="button" data-action="live#action" data-live-action-param="delegate" data-live-to-param="{{ person.id.asString }}">
+                        <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" aria-hidden="true" />
+                        {{ person.name }}
+                    </button>
+                {% endfor %}
+            </div>
+            <div class="flex flex-wrap justify-end gap-2">
+                {% if round.delegate is not null %}
+                    <twig:Core:Toolkit:Button class="mr-auto" type="button" variant="outline" data-action="live#action" data-live-action-param="delegate">
+                        {{ 'tasks.menu.give_back'|trans }}
+                    </twig:Core:Toolkit:Button>
+                {% endif %}
+                <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">{{ 'tasks.add.cancel'|trans }}</twig:Core:Toolkit:Button>
+            </div>
+        {% elseif part == 'delete' %}
+            <h2 class="tasks-menu-title">{{ 'tasks.menu.delete'|trans }}</h2>
+            <p class="text-sm">{{ 'tasks.menu.delete_sure'|trans({title: round.task.definition.title}) }}</p>
+            <div class="flex justify-end gap-2">
+                <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">{{ 'tasks.add.cancel'|trans }}</twig:Core:Toolkit:Button>
+                <twig:Core:Toolkit:Button type="button" variant="destructive" data-action="live#action" data-live-action-param="delete" data-loading="action(delete)|addAttribute(disabled)">
+                    <twig:ux:icon name="lucide:trash-2" />
+                    {{ 'tasks.menu.delete_now'|trans }}
+                </twig:Core:Toolkit:Button>
+            </div>
+        {% else %}
+            <ul class="tasks-menu-items">
+                {% if round.isEnded %}
+                    <li><button class="tasks-menu-item" type="button" data-action="live#action" data-live-action-param="reopen"><twig:ux:icon name="lucide:rotate-ccw" />{{ 'tasks.menu.reopen'|trans }}</button></li>
+                {% else %}
+                    {% if round.state.value == 'waiting' %}
+                        <li><button class="tasks-menu-item" type="button" data-action="live#action" data-live-action-param="notWaiting"><twig:ux:icon name="lucide:hourglass" />{{ 'tasks.menu.not_waiting'|trans }}</button></li>
+                    {% else %}
+                        <li><button class="tasks-menu-item" type="button" data-action="live#update" data-model="showing" data-value="waiting"><twig:ux:icon name="lucide:hourglass" />{{ 'tasks.menu.waiting'|trans }}</button></li>
+                    {% endif %}
+                    {% if round.repeats %}
+                        <li><button class="tasks-menu-item" type="button" data-action="live#action" data-live-action-param="skip"><twig:ux:icon name="lucide:skip-forward" />{{ 'tasks.menu.skip'|trans }}</button></li>
+                    {% endif %}
+                    <li><button class="tasks-menu-item" type="button" data-action="live#update" data-model="showing" data-value="delegate"><twig:ux:icon name="lucide:user-round-plus" />{{ 'tasks.menu.delegate'|trans }}</button></li>
+                    <li><button class="tasks-menu-item" type="button" data-action="live#update" data-model="showing" data-value="details"><twig:ux:icon name="lucide:calendar-check" />{{ 'tasks.menu.details'|trans }}</button></li>
+                    <li><button class="tasks-menu-item" type="button" data-action="live#update" data-model="showing" data-value="date"><twig:ux:icon name="lucide:calendar-clock" />{{ 'tasks.menu.date'|trans }}</button></li>
+                {% endif %}
+                <li><button class="tasks-menu-item" type="button" data-action="live#action" data-live-action-param="copy"><twig:ux:icon name="lucide:copy" />{{ 'tasks.menu.clone'|trans }}</button></li>
+                {% if not round.isEnded %}
+                    <li><button class="tasks-menu-item" type="button" data-action="live#action" data-live-action-param="close"><twig:ux:icon name="lucide:ban" />{{ 'tasks.menu.close'|trans }}</button></li>
+                {% endif %}
+                <li><button class="tasks-menu-item" type="button" data-danger data-action="live#update" data-model="showing" data-value="delete"><twig:ux:icon name="lucide:trash-2" />{{ 'tasks.menu.delete'|trans }}</button></li>
+            </ul>
+        {% endif %}
+    </div>
+</dialog>
+</div>

@@ -47,6 +47,20 @@ tasks:
         cancel: Cancel
         save: Add
     said:
+        waiting: Set to waiting.
+        not_waiting: No longer waiting.
+        skipped: "Skipped. Back on {day}"
+        delegated: Handed over.
+        given_back: Given back to its people.
+        rescheduled: Date changed.
+        cloned: Copied. This is the copy.
+        closed: Closed.
+        reopened: Open again.
+        deleted: Deleted.
+        step_added: Step added.
+        step_changed: Step changed.
+        step_removed: Step removed.
+        step_moved: Step moved.
         open: Open
         added: Added.
         done: Done.
@@ -56,6 +70,7 @@ tasks:
         steps_all_done: Step done. That was the last one.
         refused: "That did not work: the task has changed in the meantime."
     task:
+        step_edit: "Change the step: {title}"
         title: Task
         close: Close
         no_date: No date
@@ -129,3 +144,42 @@ tasks:
         reopened: "{who} opened it again."
         step-done: "{for, select, another {{who} ticked the step “{step}” for {person}.} other {{who} did the step “{step}”.}}"
         step-taken-back: "{who} took back the step “{step}”."
+    menu:
+        more: More
+        waiting: Waiting
+        not_waiting: No longer waiting
+        skip: Skip to the next due date
+        delegate: Hand to someone
+        delegate_help: This one time it is theirs alone. The next time it is its own people's again.
+        give_back: Give it back to its people
+        details: Done, with details
+        date: Change the date
+        clone: Make a copy
+        close: Not needed any more
+        reopen: Open again
+        delete: Delete
+        delete_sure: "“{title}” goes for good, with its steps and its history."
+        delete_now: Delete it
+        step: Step
+        step_new: New step
+        step_add: Add a step
+        step_save: Save
+        step_up: Move up
+        step_down: Move down
+        step_remove: Remove
+    form:
+        reason: What is it waiting for?
+        check_again: Check again on
+        who: Who did it
+        done_on: On which day
+        note: Note
+        day: Day
+        day_repeats_help: "The task repeats: its next dates are counted from this one."
+        time: Time
+        step: Step
+        step_person: Whose
+        step_follows_people: As the task
+        step_day: Its own day
+        step_day_help: Without one the step follows the date of the task.
+        repeating_needs_a_date: A task that repeats needs a date.
+        time_needs_a_date: A time needs a day.

@@ -1,0 +1,35 @@
+{# Set here, since inside another component's tag `this` is that component. #}
+{% set button = this.button %}
+{% set existing = not this.isNew %}
+{% set up = this.canMove(-1) %}
+{% set down = this.canMove(1) %}
+
+<div {{ attributes }}>
+    {{ form_start(form) }}
+        <twig:Core:Toolkit:Field:Group>
+            {% for field in form %}
+                {{ form_row(field) }}
+            {% endfor %}
+            <div class="flex flex-wrap items-center justify-end gap-2">
+                {% if existing %}
+                    <twig:Core:Toolkit:Button type="button" variant="outline" size="icon" aria-label="{{ 'tasks.menu.step_up'|trans }}" data-action="live#action" data-live-action-param="up" :disabled="not up">
+                        <twig:ux:icon name="lucide:arrow-up" />
+                    </twig:Core:Toolkit:Button>
+                    <twig:Core:Toolkit:Button type="button" variant="outline" size="icon" aria-label="{{ 'tasks.menu.step_down'|trans }}" data-action="live#action" data-live-action-param="down" :disabled="not down">
+                        <twig:ux:icon name="lucide:arrow-down" />
+                    </twig:Core:Toolkit:Button>
+                    <twig:Core:Toolkit:Button class="mr-auto" type="button" variant="ghost" data-action="live#action" data-live-action-param="remove">
+                        <twig:ux:icon name="lucide:trash-2" />
+                        {{ 'tasks.menu.step_remove'|trans }}
+                    </twig:Core:Toolkit:Button>
+                {% endif %}
+                <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">
+                    {{ 'tasks.add.cancel'|trans }}
+                </twig:Core:Toolkit:Button>
+                <twig:Core:Toolkit:Button type="submit" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+                    {{ button|trans }}
+                </twig:Core:Toolkit:Button>
+            </div>
+        </twig:Core:Toolkit:Field:Group>
+    {{ form_end(form) }}
+</div>

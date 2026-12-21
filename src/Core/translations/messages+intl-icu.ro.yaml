@@ -13,6 +13,10 @@ core:
         other: Altă zi
         earlier: Luna dinainte
         later: Luna următoare
+    person:
+        nobody: Nimeni anume
+    time:
+        invalid: "Aceasta nu este o oră: scrie-o ca 18:00."
     colour:
         slate: Gri
         red: Roșu

@@ -47,6 +47,20 @@ tasks:
         cancel: Renunță
         save: Adaugă
     said:
+        waiting: Pusă în așteptare.
+        not_waiting: Nu mai așteaptă.
+        skipped: "Sărită. Revine {day}"
+        delegated: Dată mai departe.
+        given_back: Dată înapoi oamenilor ei.
+        rescheduled: Data a fost schimbată.
+        cloned: Copiată. Aceasta este copia.
+        closed: Închisă.
+        reopened: Deschisă din nou.
+        deleted: Ștearsă.
+        step_added: Pas adăugat.
+        step_changed: Pas schimbat.
+        step_removed: Pas eliminat.
+        step_moved: Pas mutat.
         open: Deschide
         added: Adăugată.
         done: Gata.
@@ -56,6 +70,7 @@ tasks:
         steps_all_done: Pas făcut. Acesta a fost ultimul.
         refused: "Nu a mers: sarcina s-a schimbat între timp."
     task:
+        step_edit: "Schimbă pasul: {title}"
         title: Sarcină
         close: Închide
         no_date: Fără dată
@@ -129,3 +144,42 @@ tasks:
         reopened: "{who} a deschis-o din nou."
         step-done: "{for, select, another {{who} a bifat pasul „{step}” pentru {person}.} other {{who} a făcut pasul „{step}”.}}"
         step-taken-back: "{who} a retras pasul „{step}”."
+    menu:
+        more: Mai mult
+        waiting: În așteptare
+        not_waiting: Nu mai așteaptă
+        skip: Sari la următorul termen
+        delegate: Dă-o cuiva
+        delegate_help: De data aceasta este doar a acelei persoane. Data viitoare este din nou a oamenilor ei.
+        give_back: Dă-o înapoi oamenilor ei
+        details: Gata, cu detalii
+        date: Schimbă data
+        clone: Fă o copie
+        close: Nu mai e nevoie
+        reopen: Deschide din nou
+        delete: Șterge
+        delete_sure: "„{title}” dispare definitiv, cu pașii și istoricul ei."
+        delete_now: Șterge-o
+        step: Pas
+        step_new: Pas nou
+        step_add: Adaugă un pas
+        step_save: Salvează
+        step_up: Mută în sus
+        step_down: Mută în jos
+        step_remove: Elimină
+    form:
+        reason: Ce așteaptă?
+        check_again: Verifică din nou pe
+        who: Cine a făcut-o
+        done_on: În ce zi
+        note: Notă
+        day: Ziua
+        day_repeats_help: "Sarcina se repetă: următoarele date se socotesc de la aceasta."
+        time: Ora
+        step: Pas
+        step_person: Al cui
+        step_follows_people: Ca sarcina
+        step_day: Ziua lui
+        step_day_help: Fără una, pasul urmează data sarcinii.
+        repeating_needs_a_date: O sarcină care se repetă are nevoie de o dată.
+        time_needs_a_date: O oră are nevoie de o zi.

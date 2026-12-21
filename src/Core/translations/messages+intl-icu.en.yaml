@@ -13,6 +13,10 @@ core:
         other: Another day
         earlier: The month before
         later: The month after
+    person:
+        nobody: Nobody in particular
+    time:
+        invalid: "That is not a time of day: write it as 18:00."
     colour:
         slate: Slate
         red: Red

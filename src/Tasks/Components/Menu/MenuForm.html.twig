@@ -1,0 +1,21 @@
+{# A small form of a task's menu: its fields, and the two buttons under them. #}
+{# Set here, since inside another component's tag `this` is that component. #}
+{% set button = this.button %}
+
+<div {{ attributes }}>
+    {{ form_start(form) }}
+        <twig:Core:Toolkit:Field:Group>
+            {% for field in form %}
+                {{ form_row(field) }}
+            {% endfor %}
+            <div class="flex justify-end gap-2">
+                <twig:Core:Toolkit:Button type="button" variant="ghost" data-action="sheet#close">
+                    {{ 'tasks.add.cancel'|trans }}
+                </twig:Core:Toolkit:Button>
+                <twig:Core:Toolkit:Button type="submit" data-action="live#action:prevent" data-live-action-param="save" data-loading="action(save)|addAttribute(disabled)">
+                    {{ button|trans }}
+                </twig:Core:Toolkit:Button>
+            </div>
+        </twig:Core:Toolkit:Field:Group>
+    {{ form_end(form) }}
+</div>

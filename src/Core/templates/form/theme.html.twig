@@ -14,6 +14,17 @@
     />
 {%- endblock form_widget_simple -%}
 
+{%- block textarea_widget -%}
+    <twig:Core:Toolkit:Textarea
+        id="{{ id }}"
+        name="{{ full_name }}"
+        :required="required"
+        :disabled="disabled"
+        aria-invalid="{{ errors|length > 0 ? 'true' : 'false' }}"
+        {{ ...attr }}
+    >{{ value }}</twig:Core:Toolkit:Textarea>
+{%- endblock textarea_widget -%}
+
 {%- block choice_widget_collapsed -%}
     {%- if required and placeholder is none and not placeholder_in_choices and not multiple -%}
         {%- set required = false -%}
@@ -119,3 +130,25 @@
 {%- block colour_label -%}
     {{- block('people_label') -}}
 {%- endblock colour_label -%}
+
+{# One person to press, or "nobody" when the field need not be filled. #}
+{%- block person_widget -%}
+    <div class="pick" role="radiogroup" aria-labelledby="{{ id }}_label">
+        {%- for child in form -%}
+            <label class="pick-one{% if child.vars.attr['data-colour'] is not defined %} pl-3{% endif %}">
+                <input class="sr-only" type="radio" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}" value="{{ child.vars.value }}"{% if child.vars.checked %} checked{% endif %}>
+                {%- if child.vars.attr['data-colour'] is defined -%}
+                    <span class="avatar" data-colour="{{ child.vars.attr['data-colour'] }}" aria-hidden="true">{{ child.vars.attr['data-initials'] }}</span>
+                    <span>{{ child.vars.label }}</span>
+                {%- else -%}
+                    <span>{{ child.vars.label|trans }}</span>
+                {%- endif -%}
+            </label>
+            {%- do child.setRendered() -%}
+        {%- endfor -%}
+    </div>
+{%- endblock person_widget -%}
+
+{%- block person_label -%}
+    {{- block('people_label') -}}
+{%- endblock person_label -%}

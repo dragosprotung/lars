@@ -24,6 +24,17 @@ final readonly class Shown
         return $page->filter('[data-live-name-value="Tasks:Components:TaskView"]');
     }
 
+    public static function menu(Crawler $page): Crawler
+    {
+        return $page->filter('[data-live-name-value="Tasks:Components:TaskMenu"]');
+    }
+
+    // One of the small forms the menu shows in place of its list.
+    public static function form(Crawler $menu, string $name): Crawler
+    {
+        return $menu->filter('[data-live-name-value="Tasks:Components:Menu:' . $name . '"]');
+    }
+
     /**
      * @return array<string, string> What the task view says under each of its facts' names.
      */

@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { visit } from "@hotwired/turbo";
 import { getComponent } from "@symfony/ux-live-component";
 
 const TYPING = "input, textarea, select, [contenteditable]";
@@ -38,6 +39,50 @@ export default class extends Controller<HTMLElement> {
 
     for (const row of this.listTarget.querySelectorAll<HTMLElement>(".tasks-row")) {
       row.toggleAttribute("data-selected", open !== "" && row.dataset["task"] === open);
+    }
+  }
+
+  /*
+   * Opens the task's menu, on its list or on one of its parts (a step's form, say).
+   * The menu is drawn again first, so what it offers is what the task allows right now.
+   */
+  async menu(event: Event & { params: { showing?: string; step?: string } }): Promise<void> {
+    const menu = this.frameTarget.querySelector<HTMLDialogElement>("dialog.tasks-menu");
+
+    if (menu === null) {
+      return;
+    }
+
+    const root = menu.parentElement;
+
+    if (root === null) {
+      return;
+    }
+
+    const component = await getComponent(root);
+    // Each of these answers only once the component has been drawn again, which the line after them asks for.
+    void component.set("showing", event.params.showing ?? "");
+    void component.set("step", event.params.step ?? "");
+    // A form in the menu is a new one each time: what was typed into the last one, or sent with it, is not kept.
+    void component.set("opened", String(Date.now()));
+    await component.render();
+
+    if (!menu.open) {
+      menu.showModal();
+    }
+  }
+
+  // The menu has done what was pressed in its list. It says so from outside its own sheet, so the sheet is closed here.
+  shut(): void {
+    this.frameTarget.querySelector<HTMLDialogElement>("dialog.tasks-menu")?.close();
+  }
+
+  // Another task takes the open one's place, or none does: a copy was made, or the task is gone.
+  open(event: CustomEvent<{ href?: string }>): void {
+    const href = event.detail.href ?? "";
+
+    if (href !== "") {
+      visit(href + window.location.search, { action: "advance", frame: "tasks-task" });
     }
   }
 

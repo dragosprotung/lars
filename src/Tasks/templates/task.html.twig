@@ -2,5 +2,6 @@
 <turbo-frame id="tasks-task" class="tasks-frame" data-tasks-target="frame">
     {%- if task is not null -%}
         <twig:Tasks:Components:TaskView :task="task" />
+        <twig:Tasks:Components:TaskMenu :task="task" />
     {%- endif -%}
 </turbo-frame>

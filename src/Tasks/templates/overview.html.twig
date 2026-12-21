@@ -3,7 +3,7 @@
 {% block title %}{{ 'tasks.title'|trans }} · Lares{% endblock %}
 
 {% block content %}
-    <div class="tasks" data-controller="tasks" data-action="visibilitychange@document->tasks#seen keydown@window->tasks#key turbo:frame-load->tasks#mark">
+    <div class="tasks" data-controller="tasks" data-action="visibilitychange@document->tasks#seen keydown@window->tasks#key turbo:frame-load->tasks#mark tasks:open->tasks#open tasks:shut->tasks#shut">
         <twig:Tasks:Components:Overview data-tasks-target="list" />
         {{ include('@Tasks/task.html.twig') }}
     </div>

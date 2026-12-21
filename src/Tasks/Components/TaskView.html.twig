@@ -18,6 +18,9 @@
             <twig:ux:icon name="lucide:x" class="hidden lg:block" />
         </a>
         <span class="task-head-title">{{ 'tasks.task.title'|trans }}</span>
+        <button class="task-close ml-auto" type="button" aria-label="{{ 'tasks.menu.more'|trans }}" aria-haspopup="dialog" data-action="tasks#menu">
+            <twig:ux:icon name="lucide:ellipsis" />
+        </button>
     </header>
 
     <div class="task-body">
@@ -149,10 +152,21 @@
                                 {% if person is not null %}
                                     <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" />
                                 {% endif %}
+                                {% if not round.isEnded %}
+                                    <button class="task-step-edit" type="button" aria-label="{{ 'tasks.task.step_edit'|trans({title: step.title}) }}" data-action="tasks#menu" data-tasks-showing-param="step" data-tasks-step-param="{{ step.id.asString }}">
+                                        <twig:ux:icon name="lucide:pencil" />
+                                    </button>
+                                {% endif %}
                             </li>
                         {% endfor %}
                     </ul>
                 </section>
+            {% endif %}
+
+            {% if not round.isEnded %}
+                <button class="task-step-add" type="button" data-action="tasks#menu" data-tasks-showing-param="step">
+                    <twig:ux:icon name="lucide:plus" />{{ 'tasks.menu.step_add'|trans }}
+                </button>
             {% endif %}
         {% endif %}
     </div>

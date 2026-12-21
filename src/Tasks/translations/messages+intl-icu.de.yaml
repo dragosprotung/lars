@@ -47,6 +47,20 @@ tasks:
         cancel: Abbrechen
         save: Hinzufügen
     said:
+        waiting: Auf Warten gesetzt.
+        not_waiting: Wartet nicht mehr.
+        skipped: "Übersprungen. Wieder am {day}"
+        delegated: Übergeben.
+        given_back: Ihren Personen zurückgegeben.
+        rescheduled: Datum geändert.
+        cloned: Kopiert. Das ist die Kopie.
+        closed: Geschlossen.
+        reopened: Wieder offen.
+        deleted: Gelöscht.
+        step_added: Schritt hinzugefügt.
+        step_changed: Schritt geändert.
+        step_removed: Schritt entfernt.
+        step_moved: Schritt verschoben.
         open: Öffnen
         added: Hinzugefügt.
         done: Erledigt.
@@ -56,6 +70,7 @@ tasks:
         steps_all_done: Schritt erledigt. Das war der letzte.
         refused: "Das ging nicht: Die Aufgabe hat sich inzwischen geändert."
     task:
+        step_edit: "Schritt ändern: {title}"
         title: Aufgabe
         close: Schließen
         no_date: Kein Datum
@@ -129,3 +144,42 @@ tasks:
         reopened: "{who} hat sie wieder geöffnet."
         step-done: "{for, select, another {{who} hat den Schritt „{step}“ für {person} abgehakt.} other {{who} hat den Schritt „{step}“ erledigt.}}"
         step-taken-back: "{who} hat den Schritt „{step}“ zurückgenommen."
+    menu:
+        more: Mehr
+        waiting: Warten
+        not_waiting: Wartet nicht mehr
+        skip: Zum nächsten Termin springen
+        delegate: Jemandem übergeben
+        delegate_help: Dieses eine Mal gehört sie nur dieser Person. Beim nächsten Mal wieder ihren eigenen Personen.
+        give_back: Ihren Personen zurückgeben
+        details: Erledigt, mit Details
+        date: Datum ändern
+        clone: Kopie anlegen
+        close: Nicht mehr nötig
+        reopen: Wieder öffnen
+        delete: Löschen
+        delete_sure: "„{title}“ verschwindet endgültig, mit Schritten und Verlauf."
+        delete_now: Löschen
+        step: Schritt
+        step_new: Neuer Schritt
+        step_add: Schritt hinzufügen
+        step_save: Speichern
+        step_up: Nach oben
+        step_down: Nach unten
+        step_remove: Entfernen
+    form:
+        reason: Worauf wartet sie?
+        check_again: Nochmal prüfen am
+        who: Wer hat es gemacht
+        done_on: An welchem Tag
+        note: Notiz
+        day: Tag
+        day_repeats_help: "Die Aufgabe wiederholt sich: Die nächsten Termine werden ab diesem gezählt."
+        time: Uhrzeit
+        step: Schritt
+        step_person: Wessen
+        step_follows_people: Wie die Aufgabe
+        step_day: Eigener Tag
+        step_day_help: Ohne einen folgt der Schritt dem Datum der Aufgabe.
+        repeating_needs_a_date: Eine Aufgabe, die sich wiederholt, braucht ein Datum.
+        time_needs_a_date: Eine Uhrzeit braucht einen Tag.
