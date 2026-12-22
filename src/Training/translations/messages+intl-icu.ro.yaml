@@ -153,3 +153,116 @@ training:
             not_connected: Garmin nu este conectat.
             not_understood: Garmin a răspuns ceva ce Lares nu înțelege. Detalii în jurnal.
             workouts_missing: "sesiuni planificate folosesc antrenamente care nu sunt în Garmin ({detail})."
+    head:
+        week: "săptămâna {week}/{weeks}"
+        goals: Obiective
+        over: "{percent}% din sezon a trecut"
+    sign_ups:
+        title: E timpul pentru înscriere
+    figures:
+        title: Sezonul în cifre
+        done: Făcut
+        compliance: Sesiuni făcute
+        this_week: Săptămâna aceasta
+        next_race: Următoarea cursă
+        next_a_race: Următoarea cursă A
+        of_planned_to_date: "din {hours} planificate până azi"
+        of_planned: "din {hours} planificate"
+        of_sessions: "{done}/{all} sesiuni planificate"
+        none: niciuna
+        days_left: "{days, plural, =0 {astăzi} one {# zi} few {# zile} other {# de zile}}"
+    wellness:
+        title: Garmin
+        as_of: "{day}, citit la {when}"
+        none: "Încă nicio valoare: sincronizează Garmin sus."
+        from: "Încă lipsește pentru ultima zi: din {day}"
+        status: Starea antrenamentului
+        readiness: Pregătire pentru antrenament
+        body_battery: Body battery
+        hrv: HRV
+        sleep: Scor somn
+        load: "încărcare {number}"
+        ratio: "raport {ratio}"
+        recovery: "recuperare {number} h"
+        high: "maxim {number}"
+        low: "minim {number}"
+        weekly: "7 zile {number} ms"
+        weight: Greutate
+        no_weight: noteaz-o în Garmin Connect
+        weighed_on: "{day}"
+        weight_change: "{kg} kg în {weeks, plural, one {# săptămână} few {# săptămâni} other {# de săptămâni}}"
+        weight_line: Greutatea din ultimele trei luni
+    garmin_words:
+        productive: Productiv
+        maintaining: Menținere
+        recovery: Recuperare
+        peaking: Formă maximă
+        unproductive: Neproductiv
+        overreaching: Suprasolicitare
+        strained: Tensionat
+        detraining: Pierdere de formă
+        no_status: Fără stare
+        paused: În pauză
+        prime: Excelent
+        very_high: Foarte ridicat
+        high: Ridicat
+        optimal: Optim
+        moderate: Moderat
+        low: Scăzut
+        poor: Slab
+        balanced: Echilibrat
+        unbalanced: Dezechilibrat
+        excellent: Excelent
+        good: Bun
+        fair: Acceptabil
+    volume:
+        title: Ore pe săptămână
+        none: Încă nu există săptămâni.
+        series: Ce arată graficul
+        target: Țintă
+        planned: Planificat
+        done: Făcut
+    share:
+        title: Făcut pe sporturi
+        none: Încă nu s-a făcut nimic.
+    races:
+        title: Curse
+        none: Încă nu există curse.
+        date: Data
+        type: Tip
+        race: Cursa
+        distance: Distanța
+        priority: Prioritate
+        signed_up: Înscris
+        stands: Stare
+        not_yet: încă nu
+        over: încheiată
+        in_days: "{days, plural, =0 {astăzi} one {peste # zi} few {peste # zile} other {peste # de zile}}"
+    timeline:
+        title: Sezonul
+        none: Încă nu există faze.
+        now: acum
+        weeks: "{weeks, plural, one {# săptămână} few {# săptămâni} other {# de săptămâni}}"
+    calculator:
+        open: Calculator de cursă
+        title: Cât durează cursa?
+        intro: Scrie ritmurile tale. Tranzițiile sunt ale cursei și pot fi schimbate.
+        which: Cursă sau distanță
+        standard: Distanțe uzuale
+        rough: "O distanță uzuală, cu tranziții aproximative"
+        leg: Etapă
+        estimate: Ritm
+        time: Timp
+        elapsed: Total
+        finish: Sosire
+        under: "{time} sub obiectiv"
+        over: "{time} peste obiectiv"
+        distance:
+            sprint: "Sprint · 0,5 / 20 / 5"
+            olympic: "Olimpic · 1,5 / 40 / 10"
+            '70_3': "70.3 · 1,9 / 90 / 21,1"
+            ironman: "Ironman · 3,8 / 180 / 42,2"
+            '5k': Alergare 5 km
+            '10k': Alergare 10 km
+            half: Semimaraton
+            marathon: Maraton

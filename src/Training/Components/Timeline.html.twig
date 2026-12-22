@@ -1,0 +1,61 @@
+{% set line = this %}
+{% set phases = this.phases %}
+<twig:Core:Toolkit:Card>
+    <twig:Core:Toolkit:Card:Header>
+        <twig:Core:Toolkit:Card:Title>{{ 'training.timeline.title'|trans }}</twig:Core:Toolkit:Card:Title>
+    </twig:Core:Toolkit:Card:Header>
+    <twig:Core:Toolkit:Card:Content>
+        {% if overview.weeks is empty or phases is empty %}
+            <p class="text-muted-foreground">{{ 'training.timeline.none'|trans }}</p>
+        {% else %}
+            <div class="overflow-x-auto">
+                <div class="training-line" style="--weeks: {{ overview.weeks|length }}">
+                    {% for one in line.races %}
+                        <div class="training-line-race" data-side="{{ one.side }}" data-row="{{ one.row }}" style="left: {{ one.left|number_format(2, '.', '') }}%" title="{{ one.race.event.name }} · {{ line.dates.day(one.race.event.day) }} · {{ one.race.aim.priority.value }}">
+                            <span class="training-priority" data-on-card data-priority="{{ one.race.aim.priority.value }}">{{ one.race.aim.priority.value }} · {{ one.race.event.name }}</span>
+                            <i></i>
+                        </div>
+                    {% endfor %}
+                    {% if line.today is not null %}
+                        <i class="training-line-today" style="left: {{ line.today|number_format(2, '.', '') }}%" title="{{ 'training.calendar.today'|trans }}"></i>
+                    {% endif %}
+                    <div class="training-line-weeks">
+                        {% for one in phases %}
+                            <div class="training-line-phase"{% if one.now %} data-now{% endif %}{% if one.shade > 45 %} data-dark{% endif %} style="grid-column: {{ one.columns }}; --shade: {{ one.shade }}%" title="{{ one.phase.name }} · {{ line.dates.day(one.phase.span.start) }} - {{ line.dates.day(one.phase.span.end) }}">{{ one.phase.name }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="training-line-weeks">
+                        {% for one in line.batches %}
+                            <div class="training-line-batch" data-status="{{ one.batch.status.value }}" style="grid-column: {{ one.columns }}" title="{{ one.batch.name }} · {{ line.dates.day(one.batch.span.start) }} - {{ line.dates.day(one.batch.span.end) }}">{{ one.label }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="training-line-months" aria-hidden="true">
+                        {% for month in line.months %}<span style="left: {{ month.left|number_format(2, '.', '') }}%">{{ month.name }}</span>{% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="training-phases">
+                {% for one in phases %}
+                    <div class="training-phase"{% if one.now %} data-now{% endif %}>
+                        <p class="flex items-baseline justify-between gap-2">
+                            <b>{{ one.phase.name }}</b>
+                            {% if one.now %}<small class="training-now">{{ 'training.timeline.now'|trans }}</small>{% endif %}
+                        </p>
+                        <p class="training-small tabular-nums">
+                            {{ line.dates.yearly(one.phase.span.start.month, one.phase.span.start.day) }} - {{ line.dates.yearly(one.phase.span.end.month, one.phase.span.end.day) }}
+                            · {{ 'training.timeline.weeks'|trans({weeks: one.weeks}) }}{% if one.hours %} · {{ one.hours }}{% endif %}
+                        </p>
+                        <div class="training-split" aria-hidden="true">
+                            {% for sport in line.sports %}<i data-colour="{{ line.signs.colour(sport).value }}" style="width: {{ one.phase.split.(sport.value) ?? 0 }}%"></i>{% endfor %}
+                        </div>
+                        <p class="training-small flex flex-wrap gap-x-2 tabular-nums">
+                            {% for sport in line.sports %}<span>{{ ('training.sport.' ~ sport.value)|trans }} {{ one.phase.split.(sport.value) ?? 0 }}%</span>{% endfor %}
+                        </p>
+                        {% if one.phase.focus %}<p class="training-small">{{ one.phase.focus }}</p>{% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </twig:Core:Toolkit:Card:Content>
+</twig:Core:Toolkit:Card>

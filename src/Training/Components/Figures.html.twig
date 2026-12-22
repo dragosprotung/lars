@@ -1,0 +1,22 @@
+<section class="training-figures" aria-label="{{ 'training.figures.title'|trans }}">
+    <div class="training-tiles">
+        {% for tile in this.tiles %}
+            <div class="training-figure">
+                <p>{{ tile.label }}</p>
+                <strong>{{ tile.value }}</strong>
+                <small>{{ tile.sub }}</small>
+            </div>
+        {% endfor %}
+    </div>
+    {% set sports = this.sports %}
+    {% if sports %}
+        <ul class="training-by-sport">
+            {% for one in sports %}
+                <li data-colour="{{ this.signs.colour(one.sport).value }}">
+                    <twig:ux:icon name="{{ this.signs.sport(one.sport) }}" aria-label="{{ ('training.sport.' ~ one.sport.value)|trans }}" />
+                    {{ this.measures.time(one.minutes) }}{% if one.km %} · {{ this.measures.distance(one.km, one.sport) }}{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>

@@ -1,0 +1,13 @@
+{% set races = this.races %}
+{% if races %}
+    <div class="training-alert" role="status">
+        <p class="font-medium text-warn"><twig:ux:icon name="lucide:bell" class="inline size-4 align-[-0.15em]" /> {{ 'training.sign_ups.title'|trans }}</p>
+        <ul class="flex w-full flex-col gap-1">
+            {% for race in races %}
+                <li>
+                    {%- if race.event.url %}<a href="{{ race.event.url }}" target="_blank" rel="noopener">{{ race.event.name }}</a>{% else %}{{ race.event.name }}{% endif %} · {{ this.dates.long(race.event.day) -}}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}

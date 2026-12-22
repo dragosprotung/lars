@@ -3,6 +3,7 @@
     <twig:Core:Toolkit:Card:Content
         class="training-calendar"
         data-controller="calendar"
+        data-action="volume:week@window->calendar#week"
         data-calendar-items-value="{{ path('training_calendar', {season: overview.season.name}|merge(query)) }}"
         data-calendar-today-value="{{ overview.today.asString() }}"
         data-calendar-locale-value="{{ app.locale }}"

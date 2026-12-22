@@ -1,0 +1,46 @@
+{% set calculator = this %}
+{% set races = this.races %}
+{% set standard = this.standard %}
+{% set next = this.next %}
+<twig:Core:Components:Sheet id="training-calculator" class="sheet training-sheet" label="{{ 'training.calculator.title'|trans }}">
+    <div
+        class="flex flex-col gap-4 text-sm"
+        data-controller="calculator"
+        data-calculator-under-value="{{ 'training.calculator.under'|trans({time: 'TIME'}) }}"
+        data-calculator-over-value="{{ 'training.calculator.over'|trans({time: 'TIME'}) }}"
+    >
+        <header>
+            <h2 class="font-heading text-lg font-semibold">{{ 'training.calculator.title'|trans }}</h2>
+            <p class="text-muted-foreground">{{ 'training.calculator.intro'|trans }}</p>
+        </header>
+        <twig:Core:Toolkit:NativeSelect aria-label="{{ 'training.calculator.which'|trans }}" data-calculator-target="which" data-action="calculator#choose">
+            {% if races %}
+                <optgroup label="{{ 'training.season'|trans({name: overview.season.name}) }}">
+                    {% for race in races %}
+                        <option value="{{ race.id.asString }}"{% if next and race.id.asString == next.id.asString %} selected{% endif %}>{{ race.event.name }} · {{ calculator.dates.day(race.event.day) }}</option>
+                    {% endfor %}
+                </optgroup>
+            {% endif %}
+            <optgroup label="{{ 'training.calculator.standard'|trans }}">
+                {% for name in standard|keys %}
+                    <option value="{{ name }}">{{ ('training.calculator.distance.' ~ name|replace({'.': '_'}))|trans }}</option>
+                {% endfor %}
+            </optgroup>
+        </twig:Core:Toolkit:NativeSelect>
+
+        {% for race in races %}
+            {{ include('@Training/course.html.twig', {
+                id: race.id.asString,
+                course: race.course,
+                start: race.event.start ? race.event.start.asString : '',
+                goal: race.aim.seconds,
+                about: calculator.dates.long(race.event.day)
+                    ~ (race.event.start ? ' · ' ~ 'training.race.start'|trans({time: race.event.start.asString}))
+                    ~ (race.aim.seconds ? ' · ' ~ 'training.race.goal'|trans({goal: calculator.measures.long(race.aim.seconds)})),
+            }) }}
+        {% endfor %}
+        {% for name, course in standard %}
+            {{ include('@Training/course.html.twig', {id: name, course: course, start: '', goal: null, about: 'training.calculator.rough'|trans}) }}
+        {% endfor %}
+    </div>
+</twig:Core:Components:Sheet>

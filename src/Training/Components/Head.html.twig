@@ -1,0 +1,39 @@
+<header class="training-head">
+    <div class="training-head-words">
+        <h1 class="training-title">{{ 'training.season'|trans({name: overview.season.name}) }}</h1>
+        <p class="training-when">
+            {%- if overview.start and overview.end %}{{ this.dates.day(overview.start) }} - {{ this.dates.day(overview.end) }}{% endif -%}
+            {%- if this.week %} · {{ 'training.head.week'|trans({week: this.week, weeks: overview.weeks|length}) }}{% endif -%}
+            {%- set phase = overview.phaseOn(overview.today) -%}
+            {%- if phase %} · {{ phase.name }}{% endif -%}
+            {%- if query.today is defined %} · {{ 'training.as_on'|trans({day: this.dates.long(overview.today)}) }}{% endif -%}
+        </p>
+        {% if overview.season.goals %}
+            <p class="training-goals">
+                <span>{{ 'training.head.goals'|trans }}</span>
+                {% for goal in overview.season.goals %}
+                    <span>{{ goal.goal }}{% if goal.metric %} <small>({{ goal.metric }})</small>{% endif %}</span>
+                {% endfor %}
+            </p>
+        {% endif %}
+    </div>
+    <div class="training-head-tools">
+        {% if seasons|length > 1 %}
+            <nav class="training-seasons" aria-label="{{ 'training.seasons'|trans }}">
+                {% for name in seasons %}
+                    <a class="day-choice" href="{{ path('training_season', {season: name}|merge(query)) }}"{% if name == overview.season.name %} aria-current="page"{% endif %}>{{ name }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+        <button class="day-choice" type="button" data-action="frame#sheet" data-frame-sheet-param="training-calculator">
+            <twig:ux:icon name="lucide:calculator" />
+            {{ 'training.calculator.open'|trans }}
+        </button>
+    </div>
+    {% set over = this.over %}
+    {% if over is not null %}
+        <div class="training-over" role="progressbar" aria-valuenow="{{ over }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ 'training.head.over'|trans({percent: over}) }}" title="{{ 'training.head.over'|trans({percent: over}) }}">
+            <i style="width: {{ over }}%"></i>
+        </div>
+    {% endif %}
+</header>

@@ -33,6 +33,23 @@ final readonly class Measures
         };
     }
 
+    // "12.5 h".
+    public function hours(float $minutes): string
+    {
+        return $this->number($minutes / 60, decimals: 1, atLeast: 1) . ' h';
+    }
+
+    // "5:00:00", or "4:30" under an hour.
+    public function long(int $seconds): string
+    {
+        $rest = Str\format('%02d', $seconds % 60);
+        $minutes = Math\div($seconds, denominator: 60);
+
+        return $minutes < 60
+            ? $minutes . ':' . $rest
+            : Str\format('%d:%02d:', Math\div($minutes, denominator: 60), $minutes % 60) . $rest;
+    }
+
     // "4:30".
     public function clock(float $seconds): string
     {

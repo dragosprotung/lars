@@ -1,0 +1,29 @@
+{% set sports = this.sports %}
+{% set signs = this.signs %}
+{% set measures = this.measures %}
+<twig:Core:Toolkit:Card>
+    <twig:Core:Toolkit:Card:Header>
+        <twig:Core:Toolkit:Card:Title>{{ 'training.share.title'|trans }}</twig:Core:Toolkit:Card:Title>
+    </twig:Core:Toolkit:Card:Header>
+    <twig:Core:Toolkit:Card:Content>
+        {% if sports is empty %}
+            <p class="text-muted-foreground">{{ 'training.share.none'|trans }}</p>
+        {% else %}
+            <div
+                class="training-share"
+                data-controller="share"
+                data-share-values-value="{{ sports|map(one => one.minutes)|json_encode }}"
+                data-share-colours-value="{{ sports|map(one => signs.colour(one.sport).value)|json_encode }}"
+                data-share-label-value="{{ measures.time(overview.toDate.done) }}"
+                data-share-below-value="{{ 'training.volume.done'|trans }}"
+            >
+                <div class="training-donut" data-share-target="chart" aria-hidden="true"></div>
+                <ul>
+                    {% for one in sports %}
+                        <li data-colour="{{ signs.colour(one.sport).value }}"><i></i><span>{{ ('training.sport.' ~ one.sport.value)|trans }}</span><span>{{ measures.time(one.minutes) }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </twig:Core:Toolkit:Card:Content>
+</twig:Core:Toolkit:Card>

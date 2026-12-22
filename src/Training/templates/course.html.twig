@@ -1,0 +1,49 @@
+{# One course of the calculator. The script shows it when it is chosen. #}
+<div data-calculator-target="course" data-id="{{ id }}" data-start="{{ start }}" data-goal="{{ goal }}" hidden>
+    <p class="training-small">{{ about }}</p>
+    <table class="training-table training-course">
+        <thead>
+            <tr>
+                <th scope="col">{{ 'training.calculator.leg'|trans }}</th>
+                <th scope="col">{{ 'training.calculator.estimate'|trans }}</th>
+                <th scope="col">{{ 'training.calculator.time'|trans }}</th>
+                <th scope="col">{{ 'training.calculator.elapsed'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for part in course %}
+                {% if part.sport is defined %}
+                    {% set sport = part.sport %}
+                    {% set unit = {swim: '/100 m', bike: 'km/h', run: '/km'}[sport.value] %}
+                    <tr data-sport="{{ sport.value }}" data-km="{{ part.km }}">
+                        <th scope="row" data-colour="{{ calculator.signs.colour(sport).value }}">
+                            <twig:ux:icon name="{{ calculator.signs.sport(sport) }}" aria-hidden="true" />
+                            {{ ('training.sport.' ~ sport.value)|trans }}
+                            <small>{{ calculator.measures.distance(part.km, sport) }}</small>
+                        </th>
+                        <td>
+                            <twig:Core:Toolkit:Input class="h-8 w-18 tabular-nums" inputmode="numeric" autocomplete="off" placeholder="{{ {swim: '1:55', bike: '34', run: '4:50'}[sport.value] }}" aria-label="{{ ('training.sport.' ~ sport.value)|trans }} {{ unit }}" data-kind="{{ sport.value == 'bike' ? 'speed' : 'clock' }}" data-sport="{{ sport.value }}" data-action="input->calculator#typed" />
+                            <small>{{ unit }}</small>
+                        </td>
+                        <td data-time>-</td>
+                        <td data-elapsed>-</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <th scope="row">{{ part.name }}</th>
+                        <td><twig:Core:Toolkit:Input class="h-8 w-18 tabular-nums" inputmode="numeric" autocomplete="off" placeholder="2:00" value="{{ calculator.measures.clock(part.seconds) }}" aria-label="{{ part.name }}" data-kind="clock" data-action="input->calculator#typed" /></td>
+                        <td data-time>-</td>
+                        <td data-elapsed>-</td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th scope="row">{{ 'training.calculator.finish'|trans }} <small>{{ calculator.km(course) }}</small></th>
+                <td colspan="2" data-against></td>
+                <td data-total>-</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

@@ -95,7 +95,7 @@ backup) is kept in the infrastructure repository, not here.
 - Our own components sit next to their class: `<twig:Home:Components:Tile />`
 - The look is the tokens in `assets/styles/app.css` (`:root` and `.dark`), never a change to a component
 - The look is orange, black and white. `primary` is black and does the work: buttons, rules, the frame around the app. `brand` is the orange and only a signal: the one main action of a screen, a tick, where you are. Text on `brand` is white and large; its contrast is too low for small text
-- `good`, `bad` and `warn` (green, red, amber) only ever mean up, down or overdue, and soon. No colour comes from the daily photo
+- `good`, `bad` and `warn` (green, red, amber) only ever mean up, down or overdue, and soon; in Training also good, bad and middling news of the body or against a goal. No colour comes from the daily photo
 - A person and a tag are told apart by one of ten named colours (`Core\Model\Colour`). An element that carries `data-colour` gets it as `--c`; each is dark enough for white letters
 - What every module draws the same way is in `assets/styles/parts.css`: the colours, the avatar (`Core:Components:Avatar`, a person's initials on their colour), things to press on or off, the day picker, the sheet, the message
 - Tasks has a way of its own to be drawn (`assets/styles/tasks.css`): hairlines in place of boxes, plain words with a sign in place of chips, and orange only for the tick
@@ -200,13 +200,17 @@ backup) is kept in the infrastructure repository, not here.
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## Training
-- So far the module has its season page with the calendar, over the models, their rules, their tables and the import that fills them. Garmin is copied; the plan itself is not changed here yet
+- So far the module has its season page, over the models, their rules, their tables and the import that fills them. Garmin is copied; the plan itself is not changed here yet
 - Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
 - JSON from outside is read by `Infrastructure\Fields`, which takes an object's fields one by one and fails on one that is left: a shape of PSL drops what it does not know without a word
 - `/training` is the latest season and `/training/<name>` one of them, for its athlete only: anyone else gets a 404 and has no entry in the frame. `?today=2027-03-01` shows it as on another day, and every link of the page carries that along (`Controller\Asked`)
 - The calendar is FullCalendar, without its Vue part. `assets/training/calendar.ts` holds the library and is loaded by `calendar_controller.ts` only where there is a calendar. It lays out what `/training/<season>/calendar` sends: the items between two days, each drawn by the server (`Calendar\Items`)
 - A wide screen has two weeks, the month and the month as a list; a phone has the week as a list and the month, in icons alone
 - A session is a link to its own address, which the page's script opens in a sheet (`training_controller.ts`, the Turbo Frame `training-shown`). Opened by itself, the address is the season with that session over it. An activity nobody planned has one too, by Garmin's id
+- The page is made of blocks, each a Twig component that is handed the season as it stands (`Components\`, with `:overview`): the head, races to sign up for, the numbers, wellness, the calendar, the hours of each week, the shares of the sports, the races, the timeline and the calculator. What a block works out is in its class
+- The two charts are Unovis, in `assets/training/charts.ts`, loaded only where there is one. The server hands them their numbers and each week's tip as HTML. Pressing a week says `volume:week`, and the calendar goes there
+- The calculator's courses are drawn by the server, one table each; the script (`calculator_controller.ts`, the sums in `assets/training/race.ts`) shows the chosen one and reckons. What is typed in goes nowhere
+- Garmin fills a day little by little, so each value of wellness is the newest there is, with its day when that is an earlier one. Garmin's words for a value are translated by `Words\GarminWords`, and `Words\Tone` says which are good news
 - Sports are coloured as in Garmin: swimming blue, cycling green, running red; strength is amber and the rest slate (`Words\Signs`). Filled is done, tinted has a workout, a dashed line is a draft
 - What Garmin names by a key is put into words by `Words\Steps`; what it has no word for, as an exercise, stays in Garmin's English
 - An athlete (`Model\Athlete`) is a person of the house and is known by that person's id, which is also how everything else names them. It holds every threshold that was measured, of which the latest per metric holds, and the zones

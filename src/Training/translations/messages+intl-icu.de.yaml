@@ -153,3 +153,116 @@ training:
             not_connected: Garmin ist nicht verbunden.
             not_understood: "Garmin hat etwas geantwortet, das Lares nicht versteht. Im Log steht, was."
             workouts_missing: "geplante Einheiten nutzen Workouts, die nicht in Garmin sind ({detail})."
+    head:
+        week: "Woche {week}/{weeks}"
+        goals: Ziele
+        over: "{percent} % der Saison sind vorbei"
+    sign_ups:
+        title: "Zeit, sich anzumelden"
+    figures:
+        title: Die Saison in Zahlen
+        done: Erledigt
+        compliance: Erledigte Einheiten
+        this_week: Diese Woche
+        next_race: Nächster Wettkampf
+        next_a_race: Nächster A-Wettkampf
+        of_planned_to_date: "von {hours} geplant bis heute"
+        of_planned: "von {hours} geplant"
+        of_sessions: "{done}/{all} geplante Einheiten"
+        none: keiner
+        days_left: "{days, plural, =0 {heute} one {# Tag} other {# Tage}}"
+    wellness:
+        title: Garmin
+        as_of: "{day}, gelesen am {when}"
+        none: "Noch keine Werte: oben Garmin abgleichen."
+        from: "Für den letzten Tag noch nicht da: vom {day}"
+        status: Trainingszustand
+        readiness: Trainingsbereitschaft
+        body_battery: Body Battery
+        hrv: HFV
+        sleep: Schlafwert
+        load: "Belastung {number}"
+        ratio: "Verhältnis {ratio}"
+        recovery: "Erholung {number} h"
+        high: "Hoch {number}"
+        low: "Tief {number}"
+        weekly: "7 Tage {number} ms"
+        weight: Gewicht
+        no_weight: in Garmin Connect eintragen
+        weighed_on: "am {day}"
+        weight_change: "{kg} kg in {weeks, plural, one {# Woche} other {# Wochen}}"
+        weight_line: Das Gewicht der letzten drei Monate
+    garmin_words:
+        productive: Produktiv
+        maintaining: Formerhalt
+        recovery: Erholung
+        peaking: Höchstform
+        unproductive: Unproduktiv
+        overreaching: Überbelastung
+        strained: Angespannt
+        detraining: Formverlust
+        no_status: Kein Status
+        paused: Pausiert
+        prime: Bestens
+        very_high: Sehr hoch
+        high: Hoch
+        optimal: Optimal
+        moderate: Mittel
+        low: Niedrig
+        poor: Schlecht
+        balanced: Ausgeglichen
+        unbalanced: Unausgeglichen
+        excellent: Ausgezeichnet
+        good: Gut
+        fair: Mäßig
+    volume:
+        title: Stunden pro Woche
+        none: Es gibt noch keine Wochen.
+        series: Was das Diagramm zeigt
+        target: Ziel
+        planned: Geplant
+        done: Erledigt
+    share:
+        title: Erledigt nach Sportart
+        none: Noch nichts erledigt.
+    races:
+        title: Wettkämpfe
+        none: Es gibt noch keine Wettkämpfe.
+        date: Datum
+        type: Art
+        race: Wettkampf
+        distance: Distanz
+        priority: Priorität
+        signed_up: Angemeldet
+        stands: Stand
+        not_yet: noch nicht
+        over: vorbei
+        in_days: "{days, plural, =0 {heute} one {in # Tag} other {in # Tagen}}"
+    timeline:
+        title: Die Saison
+        none: Es gibt noch keine Phasen.
+        now: jetzt
+        weeks: "{weeks, plural, one {# Woche} other {# Wochen}}"
+    calculator:
+        open: Wettkampfrechner
+        title: Wie lange dauert der Wettkampf?
+        intro: Gib deine Tempi ein. Die Wechselzeiten sind die des Wettkampfs und lassen sich ändern.
+        which: Wettkampf oder Distanz
+        standard: Übliche Distanzen
+        rough: Eine übliche Distanz mit groben Wechselzeiten
+        leg: Abschnitt
+        estimate: Tempo
+        time: Zeit
+        elapsed: Gesamt
+        finish: Ziel
+        under: "{time} unter dem Ziel"
+        over: "{time} über dem Ziel"
+        distance:
+            sprint: "Sprint · 0,5 / 20 / 5"
+            olympic: "Olympisch · 1,5 / 40 / 10"
+            '70_3': "70.3 · 1,9 / 90 / 21,1"
+            ironman: "Ironman · 3,8 / 180 / 42,2"
+            '5k': Lauf 5 km
+            '10k': Lauf 10 km
+            half: Halbmarathon
+            marathon: Marathon

@@ -153,3 +153,116 @@ training:
             not_connected: Garmin is not connected.
             not_understood: Garmin answered with something Lares does not understand. The log says what.
             workouts_missing: "planned sessions use workouts that are not in Garmin ({detail})."
+    head:
+        week: "week {week}/{weeks}"
+        goals: Goals
+        over: "{percent}% of the season is over"
+    sign_ups:
+        title: Time to sign up
+    figures:
+        title: The season in numbers
+        done: Done
+        compliance: Sessions done
+        this_week: This week
+        next_race: Next race
+        next_a_race: Next A race
+        of_planned_to_date: "of {hours} planned to date"
+        of_planned: "of {hours} planned"
+        of_sessions: "{done}/{all} planned sessions"
+        none: none
+        days_left: "{days, plural, =0 {today} one {# day} other {# days}}"
+    wellness:
+        title: Garmin
+        as_of: "{day}, read on {when}"
+        none: "No values yet: sync Garmin at the top."
+        from: "Not there yet for the latest day: from {day}"
+        status: Training status
+        readiness: Training readiness
+        body_battery: Body battery
+        hrv: HRV
+        sleep: Sleep score
+        load: "load {number}"
+        ratio: "ratio {ratio}"
+        recovery: "recovery {number} h"
+        high: "high {number}"
+        low: "low {number}"
+        weekly: "7 days {number} ms"
+        weight: Weight
+        no_weight: log it in Garmin Connect
+        weighed_on: "on {day}"
+        weight_change: "{kg} kg in {weeks, plural, one {# week} other {# weeks}}"
+        weight_line: The weight of the last three months
+    garmin_words:
+        productive: Productive
+        maintaining: Maintaining
+        recovery: Recovery
+        peaking: Peaking
+        unproductive: Unproductive
+        overreaching: Overreaching
+        strained: Strained
+        detraining: Detraining
+        no_status: No status
+        paused: Paused
+        prime: Prime
+        very_high: Very high
+        high: High
+        optimal: Optimal
+        moderate: Moderate
+        low: Low
+        poor: Poor
+        balanced: Balanced
+        unbalanced: Unbalanced
+        excellent: Excellent
+        good: Good
+        fair: Fair
+    volume:
+        title: Hours per week
+        none: There are no weeks yet.
+        series: What the chart shows
+        target: Target
+        planned: Planned
+        done: Done
+    share:
+        title: Done by sport
+        none: Nothing was done yet.
+    races:
+        title: Races
+        none: There are no races yet.
+        date: Date
+        type: Type
+        race: Race
+        distance: Distance
+        priority: Priority
+        signed_up: Signed up
+        stands: Status
+        not_yet: not yet
+        over: done
+        in_days: "{days, plural, =0 {today} one {in # day} other {in # days}}"
+    timeline:
+        title: The season
+        none: There are no phases yet.
+        now: now
+        weeks: "{weeks, plural, one {# week} other {# weeks}}"
+    calculator:
+        open: Race calculator
+        title: How long will the race take?
+        intro: Type in your paces. The transitions are the race's and can be changed.
+        which: Race or distance
+        standard: Usual distances
+        rough: "A usual distance, with rough transitions"
+        leg: Leg
+        estimate: Pace
+        time: Time
+        elapsed: Elapsed
+        finish: Finish
+        under: "{time} under the goal"
+        over: "{time} over the goal"
+        distance:
+            sprint: Sprint · 0.5 / 20 / 5
+            olympic: Olympic · 1.5 / 40 / 10
+            '70_3': 70.3 · 1.9 / 90 / 21.1
+            ironman: Ironman · 3.8 / 180 / 42.2
+            '5k': Run 5 km
+            '10k': Run 10 km
+            half: Half marathon
+            marathon: Marathon

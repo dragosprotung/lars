@@ -38,7 +38,7 @@ final class SeasonTest extends ScreenTestCase
         $page = $client->request('GET', '/training');
 
         self::assertSame('Season 2027', $page->filter('h1')->text());
-        self::assertSame('21.12.2026 - 20.06.2027', $page->filter('.training-when')->text());
+        self::assertSame('21.12.2026 - 20.06.2027 · week 1/26', $page->filter('.training-when')->text());
         self::assertSame(['2026', '2027'], $page->filter('.training-seasons a')->extract(['_text']));
         self::assertSame('Season 2026', $client->request('GET', '/training/2026')->filter('h1')->text());
     }

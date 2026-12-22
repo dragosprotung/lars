@@ -1,0 +1,44 @@
+{% set latest = this.latest %}
+{% set tiles = this.tiles %}
+{% set dates = this.dates %}
+{% set weight = this.weight %}
+<twig:Core:Toolkit:Card>
+    <twig:Core:Toolkit:Card:Header>
+        <twig:Core:Toolkit:Card:Title>{{ 'training.wellness.title'|trans }}</twig:Core:Toolkit:Card:Title>
+        <twig:Core:Toolkit:Card:Description>
+            {{- latest ? 'training.wellness.as_of'|trans({day: dates.long(latest.day), when: dates.moment(latest.readAt)}) : 'training.wellness.none'|trans -}}
+        </twig:Core:Toolkit:Card:Description>
+    </twig:Core:Toolkit:Card:Header>
+    <twig:Core:Toolkit:Card:Content>
+        <div class="training-tiles training-tiles-small">
+            {% for tile in tiles %}
+                <div class="training-value">
+                    <p>
+                        <span>{{ tile.label }}</span>
+                        {% if tile.from %}<span title="{{ 'training.wellness.from'|trans({day: dates.long(tile.from)}) }}">{{ dates.short(tile.from, overview.today) }}</span>{% endif %}
+                    </p>
+                    <strong data-tone="{{ tile.tone.value }}">{{ tile.value }}</strong>
+                    <small data-tone="{{ tile.subTone.value }}">{{ tile.sub }}</small>
+                </div>
+            {% endfor %}
+            <div class="training-value">
+                <p><span>{{ 'training.wellness.weight'|trans }}</span></p>
+                <div class="flex items-end justify-between gap-2">
+                    <strong>{{ weight.value }}</strong>
+                    {% if weight.line %}
+                        <svg class="training-weight" viewBox="0 0 96 32" role="img" aria-label="{{ 'training.wellness.weight_line'|trans }}"><polyline points="{{ weight.line }}" /></svg>
+                    {% endif %}
+                </div>
+                <small>
+                    {%- if weight.before -%}
+                        {{ 'training.wellness.weight_change'|trans({kg: weight.change, weeks: weight.weeks}) }}
+                    {%- elseif weight.last -%}
+                        {{ 'training.wellness.weighed_on'|trans({day: dates.short(weight.last.day, overview.today)}) }}
+                    {%- else -%}
+                        {{ 'training.wellness.no_weight'|trans }}
+                    {%- endif -%}
+                </small>
+            </div>
+        </div>
+    </twig:Core:Toolkit:Card:Content>
+</twig:Core:Toolkit:Card>

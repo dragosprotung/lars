@@ -60,6 +60,12 @@ export default class extends Controller<HTMLElement> {
     this.calendar?.gotoDate(this.todayValue);
   }
 
+  // The weeks that begin on that day: the chart of the weeks asks for them when one is pressed.
+  week(event: CustomEvent<{ day: string }>): void {
+    this.calendar?.changeView(window.matchMedia(WIDE).matches ? "twoWeeks" : "listWeek", event.detail.day);
+    this.element.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   show(event: Event): void {
     const view = event.currentTarget instanceof HTMLElement ? event.currentTarget.dataset["view"] : undefined;
 

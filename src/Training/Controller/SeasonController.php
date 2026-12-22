@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Lares\Training\Controller;
 
-use Lares\Core\Calendar\Dates;
 use Lares\Core\Infrastructure\Security\SignedIn;
 use Lares\Training\Model\Season;
 use Lares\Training\Projection\Athletes;
@@ -30,7 +29,6 @@ final readonly class SeasonController
         private Seasons $seasons,
         private Asked $asked,
         private GarminConnections $garmin,
-        private Dates $dates,
     ) {}
 
     #[Route('/training', name: 'training', methods: ['GET'])]
@@ -60,7 +58,6 @@ final readonly class SeasonController
                 static fn(Season $season): string => $season->name(),
             ),
             'query' => $this->asked->query($request),
-            'dates' => $this->dates,
             'garmin_ended' => $this->garmin->of($signedIn->person())?->hasEnded() ?? false,
             'shown' => null,
         ];

@@ -4,23 +4,7 @@
 
 {% block content %}
     <div class="training" data-controller="training" data-action="calendar:open->training#open" data-training-open-value="{{ shown is null ? 'false' : 'true' }}">
-        <header class="training-head">
-            <h1 class="training-title">{{ 'training.season'|trans({name: overview.season.name}) }}</h1>
-            <p class="training-when">
-                {%- if overview.start and overview.end -%}
-                    {{ dates.day(overview.start) }} - {{ dates.day(overview.end) }}
-                {%- endif -%}
-                {%- if query.today is defined %} · {{ 'training.as_on'|trans({day: dates.long(overview.today)}) }}{% endif -%}
-            </p>
-            {% if seasons|length > 1 %}
-                <nav class="training-seasons" aria-label="{{ 'training.seasons'|trans }}">
-                    {% for name in seasons %}
-                        <a class="day-choice" href="{{ path('training_season', {season: name}|merge(query)) }}"{% if name == overview.season.name %} aria-current="page"{% endif %}>{{ name }}</a>
-                    {% endfor %}
-                </nav>
-            {% endif %}
-        </header>
-
+        <twig:Training:Components:Head :overview="overview" :query="query" :seasons="seasons" />
         <twig:Training:Components:Sync />
 
         {% if garmin_ended %}
@@ -30,7 +14,19 @@
             </p>
         {% endif %}
 
+        <twig:Training:Components:SignUps :overview="overview" />
+        <twig:Training:Components:Figures :overview="overview" />
+        <twig:Training:Components:Wellness :overview="overview" />
+
         {{ include('@Training/calendar.html.twig') }}
+
+        <div class="grid gap-4 lg:grid-cols-3">
+            <twig:Training:Components:Volume :overview="overview" />
+            <twig:Training:Components:Share :overview="overview" />
+        </div>
+        <twig:Training:Components:Races :overview="overview" />
+        <twig:Training:Components:Timeline :overview="overview" />
+        <twig:Training:Components:Calculator :overview="overview" />
 
         <twig:Core:Components:Sheet id="training-session" class="sheet training-sheet" label="{{ 'training.session.label'|trans }}" data-training-target="sheet">
             <div class="training-sheet-close">

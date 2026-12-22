@@ -1,0 +1,12 @@
+<div class="training-tip">
+    <b>{{ dates.yearly(week.start.month, week.start.day) }} - {{ dates.yearly(until.month, until.day) }}</b>
+    {% if week.target %}
+        <p><span>{{ 'training.volume.target'|trans }} ({{ ('training.week.type.' ~ week.target.type.value)|trans }})</span><span>{{ measures.number(week.target.hours) }} h</span></p>
+        {% if week.target.focus %}<small>{{ week.target.focus }}</small>{% endif %}
+    {% endif %}
+    <p><span>{{ 'training.volume.planned'|trans }}</span><span>{{ measures.time(week.totals.planned) }}</span></p>
+    <p><span>{{ 'training.volume.done'|trans }}</span><span>{{ measures.time(week.totals.done) }}</span></p>
+    {% for sport in sports %}
+        <p data-colour="{{ signs.colour(sport).value }}"><span><i></i>{{ ('training.sport.' ~ sport.value)|trans }}</span><span>{{ measures.time(week.totals.minutes[sport.value]) }}</span></p>
+    {% endfor %}
+</div>

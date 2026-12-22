@@ -7,7 +7,26 @@
     @apply mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 pb-10 md:p-8;
   }
   .training-head {
-    @apply flex flex-wrap items-baseline gap-x-4 gap-y-2;
+    @apply flex flex-wrap items-start justify-between gap-x-4 gap-y-3;
+  }
+  .training-head-words {
+    @apply flex min-w-64 flex-1 flex-col gap-1;
+  }
+  .training-head-tools {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .training-goals {
+    @apply flex flex-wrap gap-x-3 text-sm;
+  }
+  .training-goals > :first-child,
+  .training-goals small {
+    @apply text-muted-foreground;
+  }
+  .training-over {
+    @apply h-1.5 w-full overflow-hidden rounded-full bg-muted;
+  }
+  .training-over i {
+    @apply block h-full rounded-full bg-brand;
   }
   .training-title {
     @apply font-heading text-2xl font-semibold tracking-tight md:text-3xl;
@@ -34,7 +53,7 @@
     @apply font-medium underline underline-offset-4;
   }
   .training-seasons {
-    @apply ml-auto flex flex-wrap gap-2;
+    @apply flex flex-wrap gap-2;
   }
   .training-seasons [aria-current="page"] {
     @apply border-foreground bg-foreground text-background;
@@ -139,6 +158,243 @@
   }
   .training-legend i[data-kind="done"] {
     @apply bg-foreground/60;
+  }
+
+  /* The numbers at the top, and those of the body. */
+  .training-figures {
+    @apply flex flex-col gap-2;
+  }
+  .training-tiles {
+    @apply grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5;
+  }
+  .training-tiles-small {
+    @apply xl:grid-cols-6;
+  }
+  .training-figure {
+    @apply flex flex-col gap-1 rounded-xl bg-card p-3 ring-1 ring-foreground/10;
+  }
+  .training-value {
+    @apply flex flex-col rounded-lg bg-muted/60 px-3 py-2.5;
+  }
+  .training-figure p,
+  .training-value p {
+    @apply flex justify-between gap-2 text-xs text-muted-foreground;
+  }
+  .training-figure strong {
+    @apply text-2xl font-semibold tabular-nums;
+  }
+  .training-value strong {
+    @apply text-xl font-semibold tabular-nums;
+  }
+  .training-figure small,
+  .training-value small {
+    @apply text-xs text-muted-foreground;
+  }
+  .training [data-tone="good"] {
+    @apply text-good;
+  }
+  .training [data-tone="warn"] {
+    @apply text-warn;
+  }
+  .training [data-tone="bad"] {
+    @apply text-bad;
+  }
+  .training-weight {
+    @apply h-8 w-24 shrink-0 fill-none stroke-foreground;
+    stroke-width: 1.5;
+  }
+  .training-by-sport {
+    @apply flex flex-wrap gap-2 text-xs;
+  }
+  .training-by-sport li {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 tabular-nums;
+  }
+  .training-by-sport svg {
+    @apply size-3.5;
+    color: var(--c);
+  }
+
+  /* The charts. */
+  .training-chart {
+    @apply h-80 cursor-pointer sm:h-72;
+    --vis-font-family: var(--font-sans);
+    --vis-axis-tick-label-color: var(--muted-foreground);
+    --vis-axis-grid-color: var(--border);
+    --vis-tooltip-padding: 0;
+    --vis-tooltip-background-color: transparent;
+    --vis-tooltip-border-color: transparent;
+    --vis-tooltip-shadow-color: transparent;
+    --vis-tooltip-backdrop-filter: none;
+    --vis-crosshair-line-stroke-width: 0;
+  }
+  .training-tip {
+    @apply grid min-w-40 gap-1 rounded-lg border border-border bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-xl;
+  }
+  .training-tip p {
+    @apply flex justify-between gap-4 tabular-nums;
+  }
+  .training-tip small {
+    @apply max-w-56 whitespace-normal text-muted-foreground;
+  }
+  .training-series,
+  .training-share ul {
+    @apply flex flex-wrap justify-center gap-x-4 gap-y-1 pt-3 text-xs;
+  }
+  .training-series button {
+    @apply inline-flex items-center gap-1.5 py-1;
+  }
+  .training-series button[aria-pressed="false"] {
+    @apply line-through opacity-50;
+  }
+  .training-tip i,
+  .training-series i,
+  .training-share i {
+    @apply mr-1 inline-block size-2.5 rounded-xs;
+    background: var(--c);
+  }
+  .training-series [data-line] i {
+    @apply mr-0 h-0 w-4 rounded-none border-t-2 border-foreground bg-transparent;
+  }
+  .training-series [data-line="planned"] i {
+    @apply border-dashed border-muted-foreground;
+  }
+  .training-donut {
+    @apply h-60;
+    --vis-font-family: var(--font-sans);
+    --vis-donut-central-label-text-color: var(--foreground);
+    --vis-donut-central-sub-label-text-color: var(--muted-foreground);
+    --vis-donut-background-color: transparent;
+  }
+  .training-share li {
+    @apply inline-flex items-center gap-1 tabular-nums;
+  }
+  .training-share li span:last-child {
+    @apply text-muted-foreground;
+  }
+
+  /* The races, and the calculator's courses. */
+  .training-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .training-table th,
+  .training-table td {
+    @apply border-b border-border px-2 py-2 text-left align-top font-normal;
+  }
+  .training-table thead th {
+    @apply text-xs whitespace-nowrap text-muted-foreground;
+  }
+  .training-table tr:last-child > * {
+    @apply border-b-0;
+  }
+  .training-table tr[data-over] {
+    @apply opacity-50;
+  }
+  .training-table tr[data-open] {
+    @apply bg-warn/10;
+  }
+  .training-priority[data-on-card][data-priority="A"] {
+    @apply bg-foreground text-background;
+  }
+  .training-course td:nth-last-child(-n + 2),
+  .training-course th:nth-last-child(-n + 2) {
+    @apply text-right tabular-nums;
+  }
+  .training-course td:first-of-type {
+    @apply text-left whitespace-nowrap;
+  }
+  .training-course th svg {
+    @apply inline size-4 align-[-0.2em];
+    color: var(--c);
+  }
+  .training-course small {
+    @apply text-xs text-muted-foreground;
+  }
+  .training-course [data-elapsed] small,
+  .training-course [data-total] small {
+    @apply block;
+  }
+  .training-course tbody th small {
+    @apply block;
+  }
+  .training-course tfoot > tr > * {
+    @apply border-t border-border font-medium;
+  }
+  .training-course [data-total] {
+    @apply text-base font-semibold;
+  }
+
+  /* The season on one line: a grid with a column for each week, and over it what lies on a day. */
+  .training-line {
+    @apply relative min-w-[56rem] pt-13 pb-6;
+  }
+  .training-line-weeks {
+    @apply mt-1 grid gap-0.5;
+    grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  }
+  .training-line-phase {
+    @apply truncate rounded-md px-1.5 py-2 text-xs font-medium;
+    background: color-mix(in oklch, var(--foreground) var(--shade), var(--background));
+  }
+  .training-line-phase[data-dark] {
+    @apply text-background;
+  }
+  .training-line-phase[data-now],
+  .training-phase[data-now] {
+    @apply ring-2 ring-brand;
+  }
+  .training-line-batch {
+    @apply truncate rounded-sm border border-foreground/40 text-center text-[0.7rem] leading-5 text-muted-foreground;
+  }
+  .training-line-batch[data-status="draft"] {
+    @apply border-dashed border-border;
+  }
+  .training-line-batch[data-status="done"] {
+    @apply opacity-50;
+  }
+  .training-line-race {
+    @apply absolute top-0 bottom-6 flex -translate-x-1/2 flex-col items-center;
+  }
+  .training-line-race[data-row="1"] {
+    @apply top-6;
+  }
+  .training-line-race[data-side="start"] {
+    @apply translate-x-0 items-start;
+  }
+  .training-line-race[data-side="end"] {
+    @apply -translate-x-full items-end;
+  }
+  .training-line-race .training-priority {
+    @apply h-5 bg-card px-1.5 text-[0.7rem] whitespace-nowrap;
+  }
+  .training-line-race .training-priority[data-priority="A"] {
+    @apply bg-foreground;
+  }
+  .training-line-race i {
+    @apply w-px flex-1 bg-foreground/40;
+  }
+  .training-line-today {
+    @apply absolute top-12 bottom-6 w-0.5 bg-brand;
+  }
+  .training-line-months {
+    @apply absolute inset-x-0 bottom-0 h-5 text-[0.7rem] text-muted-foreground;
+  }
+  .training-line-months span {
+    @apply absolute -translate-x-1/2;
+  }
+  .training-phases {
+    @apply mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5;
+  }
+  .training-phase {
+    @apply flex flex-col gap-2 rounded-lg bg-muted/60 p-3;
+  }
+  .training-now {
+    @apply rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-white;
+  }
+  .training-split {
+    @apply flex h-2 overflow-hidden rounded-full;
+  }
+  .training-split i {
+    background: var(--c);
   }
 
   .training-sheet-close {

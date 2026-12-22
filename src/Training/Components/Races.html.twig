@@ -1,0 +1,55 @@
+{% set races = this %}
+<twig:Core:Toolkit:Card>
+    <twig:Core:Toolkit:Card:Header>
+        <twig:Core:Toolkit:Card:Title>{{ 'training.races.title'|trans }}</twig:Core:Toolkit:Card:Title>
+    </twig:Core:Toolkit:Card:Header>
+    <twig:Core:Toolkit:Card:Content>
+        {% if overview.races is empty %}
+            <p class="text-muted-foreground">{{ 'training.races.none'|trans }}</p>
+        {% else %}
+            <div class="overflow-x-auto">
+                <table class="training-table">
+                    <thead>
+                        <tr>
+                            {% for column in ['date', 'type', 'race', 'distance', 'priority', 'signed_up', 'stands'] %}
+                                <th scope="col">{{ ('training.races.' ~ column)|trans }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for race in overview.races %}
+                            {% set over = races.isOver(race) %}
+                            {% set goal = races.goal(race) %}
+                            <tr{% if over %} data-over{% elseif not race.signedUp %} data-open{% endif %}>
+                                <td class="whitespace-nowrap">
+                                    {{ races.dates.day(race.event.day) }}
+                                    {% if not race.event.confirmed %}<small class="block text-warn">{{ 'training.race.unconfirmed_short'|trans }}</small>{% endif %}
+                                </td>
+                                <td class="whitespace-nowrap" title="{{ ('training.discipline.' ~ race.event.discipline.value)|trans }}">
+                                    {% for icon in races.signs.discipline(race.event.discipline) %}<twig:ux:icon name="{{ icon }}" class="inline size-4" aria-hidden="true" />{% endfor %}
+                                    <span class="sr-only">{{ ('training.discipline.' ~ race.event.discipline.value)|trans }}</span>
+                                </td>
+                                <td class="min-w-56">
+                                    {% if race.event.url %}<a class="font-medium underline-offset-4 hover:underline" href="{{ race.event.url }}" target="_blank" rel="noopener">{{ race.event.name }}</a>{% else %}<span class="font-medium">{{ race.event.name }}</span>{% endif %}
+                                    {% if race.event.location %}<span class="text-muted-foreground"> · {{ race.event.location }}</span>{% endif %}
+                                    {% if race.notes %}<p class="training-small max-w-xl">{{ race.notes }}</p>{% endif %}
+                                </td>
+                                <td>{{ race.event.distance }}{% if goal %}<span class="text-muted-foreground"> · {{ 'training.race.goal'|trans({goal: goal}) }}</span>{% endif %}</td>
+                                <td><b class="training-priority" data-on-card data-priority="{{ race.aim.priority.value }}">{{ race.aim.priority.value }}</b></td>
+                                <td class="whitespace-nowrap">
+                                    {% if race.signedUp %}
+                                        <twig:ux:icon name="lucide:check" class="size-4 text-good" aria-label="{{ 'training.race.signed_up'|trans }}" />
+                                    {% else %}
+                                        <span class="text-warn">{{ 'training.races.not_yet'|trans }}</span>
+                                        {% if race.signUpFrom and not over %}<small class="block text-warn"><twig:ux:icon name="lucide:bell" class="inline size-3" aria-hidden="true" /> {{ races.dates.short(race.signUpFrom, overview.today) }}</small>{% endif %}
+                                    {% endif %}
+                                </td>
+                                <td class="whitespace-nowrap">{{ races.stands(race) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </twig:Core:Toolkit:Card:Content>
+</twig:Core:Toolkit:Card>
