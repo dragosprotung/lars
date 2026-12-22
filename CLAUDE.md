@@ -202,8 +202,6 @@ backup) is kept in the infrastructure repository, not here.
 
 ## Training
 - The module has the season page, which only shows the plan, and the tools a program changes it with (`Mcp/`). Garmin is copied and never written to
-- Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It leaves the planning rules alone. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
-- JSON from outside is read by `Infrastructure\Fields`, which takes an object's fields one by one and fails on one that is left: a shape of PSL drops what it does not know without a word
 - `/training` is the latest season and `/training/<name>` one of them, for its athlete only: anyone else gets a 404 and has no entry in the frame. `?today=2027-03-01` shows it as on another day, and every link of the page carries that along (`Controller\Asked`)
 - The calendar is FullCalendar, without its Vue part. `assets/training/calendar.ts` holds the library and is loaded by `calendar_controller.ts` only where there is a calendar. It lays out what `/training/<season>/calendar` sends: the items between two days, each drawn by the server (`Calendar\Items`)
 - A wide screen has two weeks, the month and the month as a list; a phone has the week as a list and the month, in icons alone
@@ -237,7 +235,7 @@ backup) is kept in the infrastructure repository, not here.
 - An athlete's Garmin is copied by `Garmin\Syncing` in four parts (`Model\Garmin\Part`): wellness, weight, workouts, activities. A part asks Garmin first and then sends one command with everything it said, so it is copied whole or not at all, and no transaction waits. How each stands is kept (`Model\Garmin\Sync`), for the page to say
 - What is asked for: the days of wellness since the last there is, yesterday always among them; weight of 90 days; activities from two weeks before the last one, where one that is gone from Garmin goes here too; and only the workouts that sessions are done by, again as long as the session is not two weeks past
 - It is copied at 08:30 and 23:00 on the house's clocks (`Model\Garmin\Timetable`, `Schedule\SyncGarmin`), what failed again after half an hour, and when the button on the season's page is pressed (`sync_controller.ts`, one request a part). `just garmin-sync` does it by hand
-- `Garmin\Source` is what is read of Garmin, as models. The answers of the server's tools are read by the `*Answers` classes beside its implementation: a sentence that starts with "No" is nothing, another sentence is trouble, and JSON of another shape is `not_understood`, with the reason in the log. They were compared with the copies of the old training platform, value by value
+- `Garmin\Source` is what is read of Garmin, as models. The answers of the server's tools are read by the `*Answers` classes beside its implementation: a sentence that starts with "No" is nothing, another sentence is trouble, and JSON of another shape is `not_understood`, with the reason in the log
 - A multisport activity comes without its legs: the server does not name them. Until it does, the sessions of a race are said to be done by hand
 - Without `GARMIN_URL`, as when the container is not there, nothing about Garmin is shown. The tests have a stand-in (`StandInGarmin`)
 - `login_ended` is said only when Garmin refuses to renew the login; Garmin being away is `unreachable`, and then the login may well be good
