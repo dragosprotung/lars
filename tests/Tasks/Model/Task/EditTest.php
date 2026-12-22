@@ -11,6 +11,7 @@ use Lares\Tasks\Model\Repeat\Unit;
 use Lares\Tasks\Model\Round;
 use Lares\Tasks\Model\Tag;
 use Lares\Tasks\Model\Task;
+use Lares\Tasks\Model\Task\Action;
 use Lares\Tasks\Model\Task\Definition;
 use Lares\Tasks\Model\Task\Priority;
 use Lares\Tasks\Model\Task\Refused;
@@ -93,5 +94,64 @@ final class EditTest extends TaskTestCase
         $this->expectExceptionObject(Refused::repeatingNeedsADate());
 
         $task->edit(new Definition('Descale', repeat: self::everySaturday()), $this->dragos, self::at('2026-12-02'));
+    }
+
+    public function testAnEditThatChangesNothingWritesNoLine(): void
+    {
+        $tag = Tag\Id::generate();
+        $task = $this->task('2026-12-12', repeat: self::every(2, Unit::Weeks));
+        $task->edit(
+            new Definition(
+                'Descale',
+                'With citric acid.',
+                people: [$this->dragos],
+                tags: [$tag],
+                repeat: self::every(2, Unit::Weeks),
+            ),
+            $this->dragos,
+            self::at('2026-12-02'),
+        );
+        $lines = self::actions($task);
+
+        // The same again, by someone else and with the rule counting from another day: still the same task.
+        $task->edit(
+            new Definition(
+                'Descale',
+                'With citric acid.',
+                people: [$this->dragos],
+                tags: [$tag],
+                repeat: new Every(2, Unit::Weeks, Day::of(2020, 1, 1)),
+            ),
+            $this->oana,
+            self::at('2026-12-03'),
+        );
+
+        self::assertSame($lines, self::actions($task));
+
+        // One thing different, be it only the order of its people, and it is an edit.
+        $task->edit(
+            new Definition(
+                'Descale',
+                'With citric acid.',
+                people: [$this->dragos, $this->oana],
+                tags: [$tag],
+                repeat: self::every(2, Unit::Weeks),
+            ),
+            $this->oana,
+            self::at('2026-12-03'),
+        );
+        $task->edit(
+            new Definition(
+                'Descale',
+                'With citric acid.',
+                people: [$this->oana, $this->dragos],
+                tags: [$tag],
+                repeat: self::every(2, Unit::Weeks),
+            ),
+            $this->oana,
+            self::at('2026-12-04'),
+        );
+
+        self::assertSame([...$lines, Action::Edited, Action::Edited], self::actions($task));
     }
 }

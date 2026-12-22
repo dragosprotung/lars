@@ -281,3 +281,9 @@ file = "src/Tasks/Form/TaskDraft.php"
 code = "too-many-properties"
 message = "Class has too many properties."
 count = 1
+
+[[issues]]
+file = "src/Tasks/Model/Task.php"
+code = "kan-defect"
+message = "Class has a high kan defect score."
+count = 1

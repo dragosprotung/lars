@@ -186,6 +186,11 @@ final class Task
         $day = $this->round->day();
         self::fits($definition->repeat, $day, $this->round->time());
 
+        // Saved as it was: nothing happened, and the history says nothing.
+        if ($this->definition()->isSameAs($definition)) {
+            return;
+        }
+
         $repeated = $this->repeats();
 
         $this->title = $definition->title;

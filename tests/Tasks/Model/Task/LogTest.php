@@ -24,7 +24,7 @@ final class LogTest extends TaskTestCase
         $step = Step\Id::generate();
         $task->addStep($step, 'Buy the tablets');
 
-        $task->edit($task->definition(), $this->oana, self::at('2026-12-02'));
+        $task->edit(self::withNotes($task->definition()), $this->oana, self::at('2026-12-02'));
         $task->reschedule(self::day('2026-12-13'), null, $this->oana, self::at('2026-12-03'));
         $task->start($this->dragos, self::at('2026-12-04'));
         $task->wait($this->dragos, self::at('2026-12-05'), 'No tablets left', self::day('2026-12-08'));
@@ -125,5 +125,19 @@ final class LogTest extends TaskTestCase
         $task->edit(new Definition('Another title'), $this->oana, self::at('2026-12-02'));
 
         self::assertSame(2, Iter\count($task->log()));
+    }
+
+    // The same task with something changed, so that saving it is an edit.
+    private static function withNotes(Definition $was): Definition
+    {
+        return new Definition(
+            $was->title,
+            'Two tablets.',
+            $was->priority,
+            $was->people,
+            $was->sharing,
+            $was->tags,
+            $was->repeat,
+        );
     }
 }
