@@ -14,7 +14,7 @@ use Symfony\Component\Form\Attribute\FormField;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
-#[AsFormType(options: ['csrf_token_id' => 'core_user_device'])]
+#[AsFormType]
 final class DeviceName
 {
     #[Constraint\NotBlank]

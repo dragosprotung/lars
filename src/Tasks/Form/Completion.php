@@ -17,7 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
 // A round that was done, with what a plain tick does not say: who did it, on which day, and a note.
-#[AsFormType(options: ['csrf_token_id' => 'tasks_completion'])]
+#[AsFormType]
 final class Completion
 {
     #[Constraint\NotBlank]

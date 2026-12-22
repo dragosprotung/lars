@@ -25,12 +25,6 @@ abstract class RememberedDeviceTestCase extends SignInTestCase
         return Type\instance_of(Cookie::class)->coerce($client->getCookieJar()->get(DeviceCookie::NAME));
     }
 
-    // As after closing the browser, or after a deploy: the device cookie is all that is left.
-    protected function forgetTheSession(KernelBrowser $client): void
-    {
-        $client->getCookieJar()->expire('MOCKSESSID');
-    }
-
     /**
      * @return array<string, mixed>
      */

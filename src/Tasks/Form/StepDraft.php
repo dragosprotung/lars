@@ -20,7 +20,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
 // A step as its form holds it: a title, and maybe a person and a day of its own.
-#[AsFormType(options: ['csrf_token_id' => 'tasks_step'])]
+#[AsFormType]
 final class StepDraft
 {
     #[Constraint\NotBlank]

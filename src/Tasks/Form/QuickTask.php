@@ -20,7 +20,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
 // What the short form for a new task holds: enough to write it down, with the rest left for the editor.
-#[AsFormType(options: ['csrf_token_id' => 'tasks_add'])]
+#[AsFormType]
 final class QuickTask
 {
     #[Constraint\NotBlank]

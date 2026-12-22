@@ -88,6 +88,5 @@ final class TaskDraftType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefault('data_class', TaskDraft::class);
-        $resolver->setDefault('csrf_token_id', 'tasks_editor');
     }
 }

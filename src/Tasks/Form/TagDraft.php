@@ -17,7 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
 // A tag as its form holds it: a name and a colour.
-#[AsFormType(options: ['csrf_token_id' => 'tasks_tag'])]
+#[AsFormType]
 final class TagDraft
 {
     #[Constraint\NotBlank]

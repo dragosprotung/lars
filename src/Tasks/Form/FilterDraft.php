@@ -14,7 +14,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
 // The name a way of looking at the overview is saved under, and whether it is kept to oneself.
-#[AsFormType(options: ['csrf_token_id' => 'tasks_filter'])]
+#[AsFormType]
 final class FilterDraft
 {
     #[Constraint\NotBlank]

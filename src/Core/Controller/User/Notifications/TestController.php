@@ -32,7 +32,7 @@ final readonly class TestController
     ) {}
 
     #[Route('/user/settings/notifications/test', name: 'core_user_notifications_test', methods: ['POST'])]
-    #[IsCsrfTokenValid('core_user_notifications')]
+    #[IsCsrfTokenValid('submit')]
     public function __invoke(Request $request, #[CurrentUser] SignedIn $signedIn): JsonResponse
     {
         $id = DeviceCookie::read($request)[0] ?? null;

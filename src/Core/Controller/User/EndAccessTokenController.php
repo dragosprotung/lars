@@ -32,7 +32,7 @@ final readonly class EndAccessTokenController
         requirements: ['id' => Requirement::UID_RFC4122],
         methods: ['POST'],
     )]
-    #[IsCsrfTokenValid('core_user_tokens')]
+    #[IsCsrfTokenValid('submit')]
     public function __invoke(Request $request, string $id, #[CurrentUser] SignedIn $signedIn): RedirectResponse
     {
         $this->commands->dispatch(new EndAccessToken(AccessToken\Id::fromString($id), $signedIn->person()));

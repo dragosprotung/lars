@@ -30,7 +30,6 @@ final class ScheduleType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefault('data_class', Schedule::class);
-        $resolver->setDefault('csrf_token_id', 'tasks_schedule');
         // Whether the task repeats: the field for the day then says what moving it means.
         $resolver->setDefault('repeats', false);
         $resolver->setAllowedTypes('repeats', 'bool');

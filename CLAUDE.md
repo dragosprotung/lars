@@ -71,6 +71,7 @@ backup) is kept in the infrastructure repository, not here.
 - A form is Symfony's Form component on a DTO, checked by Symfony's validator. The DTO is a `final class` with public fields and their constraints; it is filled from the model (`from()`) and makes the command (`changeProfile()`). It is its own form type where that is a plain list of fields: `#[AsFormType]` on the class and `#[FormField]` on each field (`Tasks\Form\QuickTask`), and the DTO's class is what the form is created with
 - A form whose fields need a closure, a service or an option of the form's own has a form type beside its DTO: `Core\Form\User\Profile` and `ProfileType`. An attribute takes only plain values
 - A form is submitted by a Live Component with `ComponentWithFormTrait`: its action calls `submitForm()`, which answers 422 with the messages when a rule fails, and then sends the DTO's command
+- That a form was sent by a page of Lares and not by another site is seen from what the browser says about the request (`Sec-Fetch-Site`, or else `Origin`), and nothing is kept in the session for it: a page that was open while a deploy forgot the session can still be used. A form of Symfony's has this by itself; a plain one carries `csrf_token('submit')`, and its controller has `#[IsCsrfTokenValid('submit')]`. Another name than `submit` would be a token in the session again
 - Every form is drawn by `@Core/form/theme.html.twig`, with the Toolkit's field, input and select
 - The day picker is a component of its own (`Core:Components:DayPicker`), which the theme draws for a form's field and a live component without a form binds to one of its values (`model`)
 - A button that sits outside the part of the page it is meant for says what it wants to the window (`say_controller.ts`), as "Search" in the phone's bar does
@@ -84,7 +85,7 @@ backup) is kept in the infrastructure repository, not here.
 - Every test runs in a transaction that is rolled back (`dama/doctrine-test-bundle`), on a database the migrations built, so a test sees what a fresh install has
 - The tests run without debug, which is why `just test` clears their cache first
 - One process runs every test, so `phpunit.xml.dist` gives it more memory than PHP's own limit
-- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed and what the button says (`SettingsTestCase::press()`; without an action it is only drawn again). The library's own test helper builds a component outside any request, where a form has no session for its token
+- A live component is tried the way the page's script uses it: its markup is taken from the page and posted back with what changed and what the button says (`SettingsTestCase::press()`; without an action it is only drawn again). The library's own test helper builds a component outside any request, where there is nothing to check a form by
 - A screen of Tasks is tried as Dragos on a set day (`ScreenTestCase`), and what it shows is read from its markup by `Shown`
 - A test signs in by the real clock and sets the time afterwards: the provider's tokens are checked against the real one
 
@@ -108,7 +109,7 @@ backup) is kept in the infrastructure repository, not here.
 
 ## Signing in
 - Sign-in is OpenID Connect against a provider named in `.env` (`OIDC_WELL_KNOWN_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`), done by `drenso/symfony-oidc-bundle`: the code flow with PKCE, state and nonce, the person named by the ID token's `sub`
-- `/sign-in` sends the browser to the provider and `/sign-in/back` is where it returns. Signing out is a form with a token, posted to `/sign-out`, so no other site can do it for someone
+- `/sign-in` sends the browser to the provider and `/sign-in/back` is where it returns. Signing out is a form posted to `/sign-out`, checked as every form is, so no other site can do it for someone
 - Closed unless opened: every address needs a signed-in person unless `access_control` in `config/packages/security.php` lists it as open. Open are Home's page, its icons and the refresh of its status, `/health`, the sign-in's own addresses, and `/offline`, the page the installed app shows when Lares can not be reached. A module with a screen for everyone adds its addresses there; any other new screen needs no line and is closed
 - Someone not signed in gets a page of Lares on a closed address that says so, with the way in (`SignInFirst`), and is taken back to that address after signing in
 - Only the people Lares knows get in: rows of `core_person` (`Core\Model\Person`), each with a name, a role (admin or member) and the account at the provider, which is empty for someone without a login. An account the provider lets through but Lares does not know is told so on a plain page

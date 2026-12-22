@@ -41,8 +41,10 @@ return App::config([
                 'schedule.bus' => [],
             ],
         ],
-        // For the sign-out form. The token is kept in the session, which someone signed in has anyway.
-        'csrf_protection' => true,
+        // Every form is asked whether a page of Lares sent it, which the browser says with each request.
+        // Nothing is kept in the session for it, so a page that was open over a deploy can still be used.
+        'csrf_protection' => ['stateless_token_ids' => ['submit', 'logout']],
+        'form' => ['csrf_protection' => ['token_id' => 'submit']],
         'default_locale' => 'en',
         'enabled_locales' => ['en', 'ro', 'de'],
         // Until a person can choose, the language is the browser's.

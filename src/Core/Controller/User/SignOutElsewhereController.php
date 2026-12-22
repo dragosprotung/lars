@@ -25,7 +25,7 @@ final readonly class SignOutElsewhereController
     ) {}
 
     #[Route('/user/settings/sign-out-elsewhere', name: 'core_user_sign_out_elsewhere', methods: ['POST'])]
-    #[IsCsrfTokenValid('core_user_devices')]
+    #[IsCsrfTokenValid('submit')]
     public function __invoke(Request $request, #[CurrentUser] SignedIn $signedIn): RedirectResponse
     {
         $this->commands->dispatch(new ForgetOtherDevices($signedIn->person(), DeviceCookie::read($request)[0] ?? null));

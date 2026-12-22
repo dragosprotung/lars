@@ -22,6 +22,16 @@ abstract class SignInTestCase extends WebTestCase
         StandInProvider::reset();
     }
 
+    // Every browser says with each request whether a page of the same site started it.
+    #[Override]
+    protected function getClient(): KernelBrowser
+    {
+        $client = parent::getClient();
+        $client->setServerParameter('HTTP_SEC_FETCH_SITE', 'same-origin');
+
+        return $client;
+    }
+
     /**
      * @return array<string, string> What the app put into the address it sent the browser to.
      */
@@ -46,6 +56,12 @@ abstract class SignInTestCase extends WebTestCase
             ->coerce($client->getContainer()->get(TokenStorageInterface::class))
             ->getToken()
             ?->getUserIdentifier();
+    }
+
+    // As after closing the browser, or after a deploy: the device cookie is all that is left.
+    protected function forgetTheSession(KernelBrowser $client): void
+    {
+        $client->getCookieJar()->expire('MOCKSESSID');
     }
 
     // As the button in the frame does it: a form with the token the page carries.

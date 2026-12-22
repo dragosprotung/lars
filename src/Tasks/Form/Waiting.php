@@ -17,7 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints as Constraint;
 
 // What a round waits for and when to look at it again: both may be left empty.
-#[AsFormType(options: ['csrf_token_id' => 'tasks_waiting'])]
+#[AsFormType]
 final class Waiting
 {
     #[Constraint\Length(max: 500)]

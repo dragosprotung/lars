@@ -35,7 +35,7 @@
 
                 {% if devices|length > 1 %}
                     <form method="post" action="{{ path('core_user_sign_out_elsewhere') }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('core_user_devices') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
                         <twig:Core:Toolkit:Button type="submit" variant="outline">{{ 'core.user.devices.sign_out_elsewhere'|trans }}</twig:Core:Toolkit:Button>
                     </form>
                 {% endif %}
@@ -54,7 +54,7 @@
                         class="flex flex-col gap-3"
                         data-controller="push"
                         data-push-key-value="{{ push_key }}"
-                        data-push-token-value="{{ csrf_token('core_user_notifications') }}"
+                        data-push-token-value="{{ csrf_token('submit') }}"
                         data-push-known-value="{{ push_known ? 'true' : 'false' }}"
                         data-push-allow-url-value="{{ path('core_user_notifications_allow') }}"
                         data-push-stop-url-value="{{ path('core_user_notifications_stop') }}"
@@ -103,7 +103,7 @@
                                     </span>
                                 </p>
                                 <form method="post" action="{{ path('core_user_end_token', {id: token.id.asString}) }}">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('core_user_tokens') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
                                     <twig:Core:Toolkit:Button type="submit" variant="outline">{{ 'core.user.tokens.end'|trans }}</twig:Core:Toolkit:Button>
                                 </form>
                             </li>

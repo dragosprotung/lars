@@ -24,7 +24,7 @@ final readonly class StopController
     ) {}
 
     #[Route('/user/settings/notifications/stop', name: 'core_user_notifications_stop', methods: ['POST'])]
-    #[IsCsrfTokenValid('core_user_notifications')]
+    #[IsCsrfTokenValid('submit')]
     public function __invoke(Request $request, #[CurrentUser] SignedIn $signedIn): JsonResponse
     {
         $device = DeviceCookie::read($request)[0] ?? null;

@@ -43,6 +43,5 @@ final class ProfileType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefault('data_class', Profile::class);
-        $resolver->setDefault('csrf_token_id', 'core_user_profile');
     }
 }
