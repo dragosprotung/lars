@@ -23,7 +23,7 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
  */
 abstract class McpTestCase extends ScreenTestCase
 {
-    protected const string ADDRESS = '/mcp';
+    protected const string ADDRESS = '/mcp/tasks';
 
     protected function asProgramOf(string $account = 'dragos'): KernelBrowser
     {

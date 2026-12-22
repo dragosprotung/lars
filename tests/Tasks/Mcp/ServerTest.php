@@ -23,6 +23,15 @@ final class ServerTest extends McpTestCase
         self::assertSame('Bearer', $client->getResponse()->headers->get('WWW-Authenticate'));
     }
 
+    public function testTheAddressAboveTheServersIsNoServer(): void
+    {
+        $client = $this->asProgramOf();
+
+        $client->request('POST', '/mcp', server: ['CONTENT_TYPE' => 'application/json'], content: '{}');
+
+        self::assertSame(404, $client->getResponse()->getStatusCode());
+    }
+
     public function testAProgramThatConnectsIsToldWhatLaresIsAndHowToWork(): void
     {
         $client = $this->asProgramOf();
@@ -38,7 +47,7 @@ final class ServerTest extends McpTestCase
         self::assertSame(200, $client->getResponse()->getStatusCode());
         self::assertSame('2025-06-18', $result['protocolVersion'] ?? null);
         self::assertSame(
-            ['name' => 'Lares', 'version' => '1.0.0', 'description' => 'The house app of a family: its tasks.'],
+            ['name' => 'Lares Tasks', 'version' => '1.0.0', 'description' => 'The house app of a family: its tasks.'],
             $result['serverInfo'] ?? null,
         );
         self::assertStringContainsString('Start with `house`', $instructions);

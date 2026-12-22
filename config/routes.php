@@ -10,6 +10,6 @@ return static function (RoutingConfigurator $routes): void {
 
     $routes->import('@LiveComponentBundle/config/routes.php')->prefix('/_components');
 
-    // What programs ask: the address of the MCP server, as `config/packages/mcp.php` names it.
+    // What programs ask: the address of each MCP server, as `config/packages/mcp.php` names it.
     $routes->import('.', 'mcp');
 };

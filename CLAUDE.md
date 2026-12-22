@@ -64,7 +64,7 @@ backup) is kept in the infrastructure repository, not here.
 - A column is never named by a word of SQL: `ticked_by` and `done_on` for a model's `by` and `on`
 - `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL, models and Doctrine's collections
 - The config is the one place outside a module that names its classes, to register its database types
-- A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`, and with its first tool its namespace in `config/packages/mcp.php`. Routes need nothing: every service with a `#[Route]` is found
+- A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`, and with its first tool a server of its own in `config/packages/mcp.php`, at `/mcp/<module>`. Routes need nothing: every service with a `#[Route]` is found
 - A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
 
@@ -129,7 +129,7 @@ backup) is kept in the infrastructure repository, not here.
 - A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
 - A program is let in by an access token (`Core\Model\AccessToken`, table `core_access_token`), sent with every request as `Authorization: Bearer`. It acts as the token's person: whatever it does, that person did
-- Tokens count only where programs ask (the firewall `programs`, for `/mcp`), where there is no session and every request shows the token again. Without a good one the answer there is a bare 401, and a token opens no screen
+- Tokens count only where programs ask (the firewall `programs`, for everything under `/mcp`), where there is no session and every request shows the token again. Without a good one the answer there is a bare 401, and a token opens no screen
 - A token is made on the server and shown once: `lares-console lares:token:make <account> <name>`. Only its hash is kept. `lares:token:list` lists them and `lares:token:end <id>` ends one
 - A token lasts until it is ended: by that command, by its person in their settings, or by itself when its person can no longer sign in. When it was last used is written down once in an hour, not with every request
 
@@ -199,11 +199,12 @@ backup) is kept in the infrastructure repository, not here.
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## What programs ask
-- A program reaches Lares over the Model Context Protocol at `/mcp`, through `symfony/mcp-bundle` over `mcp/sdk`. Both are young: the bundle is taken at `dev-main` until it has a stable release, and the lock file holds the commit that was tried
+- A program reaches Lares over the Model Context Protocol, through `symfony/mcp-bundle` over `mcp/sdk`. Both are young: the bundle is taken at `dev-main` until it has a stable release, and the lock file holds the commit that was tried
+- A module with tools has a server of its own, at `/mcp/<module>`: Tasks is at `/mcp/tasks`. So a program that connects is told the rules of that module and offered its tools, and nothing of another's. `/mcp` itself is no address
 - `tests/Tasks/Mcp/ServerTest` says what the server is to a program that connects, and fails when an update of either changes it. `debug:mcp` lists what the server offers
-- `/mcp` is behind the `programs` firewall: every request carries a person's access token, and what a tool does, that person did
+- Everything under `/mcp` is behind the `programs` firewall: every request carries a person's access token, and what a tool does, that person did. A token is a person's and not a module's: the one opens every server
 - Nothing is kept between two requests (`session.store: none`), so a deploy cuts no program off. What needs a session of the protocol (asking the program something, subscriptions) is not used
-- The server is set up in `config/packages/mcp.php`: its address, the namespaces whose tools it offers (`registry`), and its instructions, which every program is sent when it connects. They are the rules of use: how the house wants its tasks written, and how to work with them
+- A server is set up in `config/packages/mcp.php`, under its module's name: its address, the namespace whose tools it offers (`registry`), and its instructions, which every program is sent when it connects. They are the rules of use: how the house wants its tasks written, and how to work with them
 - A tool is a `final readonly` class with `#[McpTool]` and `__invoke`, in a module's `Mcp/` folder. Its arguments, their defaults and their lines in the doc comment are what a program is told about it; it answers with an array
 - People and tags go in and come out by name, whatever case, and "me" is whoever the token acts as (`Mcp\Names`; `Mcp\Book` holds the names of the moment for an answer that names many). A day is written `2026-12-24` and a time `18:00`, as the house's clocks show them. Tasks and steps are named by their ids
 - What a program got wrong is answered with a `ToolCallException` that says what was expected, with the names there are when it was a name (`Mcp\Given` reads ids, days, times and states). Any other exception reaches the program as a failure without its text
@@ -222,7 +223,7 @@ backup) is kept in the infrastructure repository, not here.
 - A new task is the program's own person's unless it names others; an empty list makes it anyone's. It has no date unless one is given
 - `task_done` without a name follows the rule of a box in the list (`Ticking::doer`), and asks who did it when the task is several other people's
 - An argument that is an object, or a list of them, has its schema spelled out with `#[Schema]` (`Drafting::REPEAT`, `Drafting::STEP`): from a doc comment the SDK takes the type and the description, not an object's fields. The SDK checks what a program sends against the schema before the tool runs
-- The tools are tried over `/mcp` as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
+- The tools are tried over their server's address as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
 - Beyond the tests the server is tried with the protocol's own TypeScript client against the production image, as the screens are with a real browser
 
 ## By the clock

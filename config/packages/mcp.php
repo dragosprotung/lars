@@ -30,13 +30,13 @@ $instructions = <<<'TEXT'
 return App::config([
     'mcp' => [
         'servers' => [
-            'lares' => [
-                'name' => 'Lares',
+            'tasks' => [
+                'name' => 'Lares Tasks',
                 'version' => '1.0.0',
                 'description' => 'The house app of a family: its tasks.',
                 'instructions' => $instructions,
                 'http' => [
-                    'path' => '/mcp',
+                    'path' => '/mcp/tasks',
                     // The check of the Host header is for a server anyone can reach unasked.
                     // Here the web server in front passes on only what is asked of its own name,
                     // and nothing is answered without a token, which no page in a browser holds.
@@ -45,7 +45,6 @@ return App::config([
                 // Nothing is kept between two requests, so a deploy cuts no program off.
                 // What needs a session (asking the program something, subscriptions) is not used.
                 'session' => ['store' => 'none'],
-                // One line per module that has tools.
                 'registry' => ['Lares\\Tasks\\Mcp\\'],
             ],
         ],
