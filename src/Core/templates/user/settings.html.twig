@@ -83,6 +83,10 @@
             </twig:Core:Toolkit:Card>
         {% endif %}
 
+        {% for card in cards %}
+            {{ component(card) }}
+        {% endfor %}
+
         {# Shown only to someone who has one: a token is made on the server, so there is nothing to do here without. #}
         {% if tokens is not empty %}
             <twig:Core:Toolkit:Card>

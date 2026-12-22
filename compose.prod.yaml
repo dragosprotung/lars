@@ -29,6 +29,7 @@ services:
       PUSH_PUBLIC_KEY: ${PUSH_PUBLIC_KEY:-}
       PUSH_PRIVATE_KEY: ${PUSH_PRIVATE_KEY:-}
       PUSH_CONTACT: ${PUSH_CONTACT:-}
+      GARMIN_URL: http://garmin:8000
     ports:
       # php-fpm, for the web server on the same machine only.
       - "127.0.0.1:9001:9000"

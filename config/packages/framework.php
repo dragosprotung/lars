@@ -66,7 +66,8 @@ return App::config([
             'profiler' => [
                 'enabled' => true,
                 // What is asked again and again by itself would push out the requests one is looking for.
-                'excluded_paths' => ['^/health$', '^/_components/Home:Components:Board(/|$)'],
+                // A login at Garmin is left out for another reason: the profiler writes down what was sent, a password too.
+                'excluded_paths' => ['^/health$', '^/_components/Home:Components:Board(/|$)', '^/training/garmin/'],
             ],
         ],
         'web_profiler' => [

@@ -8,6 +8,7 @@ use Lares\Core\Calendar\Dates;
 use Lares\Core\Infrastructure\Security\SignedIn;
 use Lares\Training\Model\Season;
 use Lares\Training\Projection\Athletes;
+use Lares\Training\Projection\GarminConnections;
 use Lares\Training\Projection\Seasons;
 use Psl\Iter;
 use Psl\Vec;
@@ -28,6 +29,7 @@ final readonly class SeasonController
         private Athletes $athletes,
         private Seasons $seasons,
         private Asked $asked,
+        private GarminConnections $garmin,
         private Dates $dates,
     ) {}
 
@@ -59,6 +61,7 @@ final readonly class SeasonController
             ),
             'query' => $this->asked->query($request),
             'dates' => $this->dates,
+            'garmin_ended' => $this->garmin->of($signedIn->person())?->hasEnded() ?? false,
             'shown' => null,
         ];
     }

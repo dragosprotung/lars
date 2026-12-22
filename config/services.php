@@ -26,6 +26,9 @@ return App::config([
         'env(PUSH_PUBLIC_KEY)' => '',
         'env(PUSH_PRIVATE_KEY)' => '',
         'env(PUSH_CONTACT)' => '',
+        // The container that leads to Garmin. Without its address nothing about Garmin is shown or asked.
+        'env(GARMIN_URL)' => '',
+        'training.garmin.url' => '%env(GARMIN_URL)%',
         'core.push.public_key' => '%env(PUSH_PUBLIC_KEY)%',
         'core.push.private_key' => '%env(PUSH_PRIVATE_KEY)%',
         'core.push.contact' => '%env(PUSH_CONTACT)%',
@@ -61,6 +64,10 @@ return App::config([
             // Notices go to a stand-in that keeps them, never to a push service.
             'Lares\\Core\\Notification\\Sender' => [
                 'class' => 'Lares\\Tests\\Core\\Notification\\StandInSender',
+            ],
+            // Garmin is a stand-in that answers from memory.
+            'Lares\\Training\\Garmin\\Service' => [
+                'class' => 'Lares\\Tests\\Training\\Garmin\\StandInGarmin',
             ],
             // A screen nobody has opened, to try the rule "closed unless opened" on.
             'Lares\\Tests\\Core\\SignIn\\ClosedScreenController' => [

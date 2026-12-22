@@ -107,3 +107,31 @@ training:
         heart_rate_zone: "Pulszone {zone}"
         power_zone: "Leistungszone {zone}"
         cadence: "{range} U/min"
+    garmin:
+        title: Garmin
+        intro: "Lares liest deine Aktivitäten, Workouts und Gesundheitswerte aus Garmin Connect, für das Training."
+        connected: Verbunden
+        connected_as: "Verbunden als {name}"
+        ended: "Garmin möchte, dass du dich neu anmeldest"
+        since: "Seit {when}"
+        connect: Verbinden
+        disconnect: Trennen
+        busy: Garmin wird gefragt…
+        again: Von vorne
+        email: E-Mail bei Garmin
+        password: Passwort bei Garmin
+        password_help: Dein Passwort geht an Garmin und wird nicht gespeichert. Das kann eine Minute dauern.
+        code: Code
+        code_sent: Garmin hat dir einen Code geschickt. Er gilt zehn Minuten.
+        alert: "Garmin möchte, dass du dich neu anmeldest. Bis dahin kommt nichts Neues."
+        alert_link: Zu den Einstellungen
+        said:
+            connected: Garmin ist verbunden.
+            disconnected: "Garmin ist getrennt. Was kopiert wurde, bleibt."
+        trouble:
+            refused: Garmin hat das nicht angenommen. Prüfe deine Eingabe.
+            busy: "Zu viele Versuche: Garmin lässt eine Weile keine Anmeldung zu. Versuche es in einer Stunde noch einmal."
+            unreachable: Garmin war nicht erreichbar. Versuche es später noch einmal.
+            no_attempt: Der Code kam zu spät. Fang noch einmal an.
+            login_ended: "Garmin möchte, dass du dich neu anmeldest."
+            not_connected: Garmin ist nicht verbunden.

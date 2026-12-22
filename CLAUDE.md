@@ -126,6 +126,7 @@ backup) is kept in the infrastructure repository, not here.
 - Without a provider `/sign-in` says so, and the rest of the app must still run. `NotSetUpTest` holds that
 - The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
 - `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, their colour, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone with an access token also sees their tokens there and can end each Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
+- A module puts a card of its own among the settings by one class that implements `Core\Settings\Card` (`Training\GarminCard`), which names the Twig component that draws it, or null when there is nothing to set
 - A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for
 - A group of controllers that belong together has a namespace of its own, such as `Core\Controller\SignIn\`, so the list of controllers does not grow flat
 - A program is let in by an access token (`Core\Model\AccessToken`, table `core_access_token`), sent with every request as `Authorization: Bearer`. It acts as the token's person: whatever it does, that person did
@@ -220,10 +221,14 @@ backup) is kept in the infrastructure repository, not here.
 - A JSON column's type extends `Infrastructure\Doctrine\JsonType` and says only how its values are written and read
 
 ## The way to Garmin
-- Garmin has no interface for a house like this one, so it is asked through a Garmin server others keep (`garmin_mcp`, a server of the Model Context Protocol), in a container of its own (`garmin/`). Nothing in PHP uses it yet
+- Garmin has no interface for a house like this one, so it is asked through a Garmin server others keep (`garmin_mcp`, a server of the Model Context Protocol), in a container of its own (`garmin/`)
 - Such a server knows one login. So before it stands a small service of ours in Python (`garmin/lares_garmin`), which logs a person in and runs one server for each. `main.py` says at its top what it can be asked. Everything else belongs in PHP
 - The service asks nobody who they are: in production only Lares is on its network. It keeps nothing on disk
 - A person's login is Lares's to keep. It goes along with every question (`X-Garmin-Login`), and an answer that carries that header brings a renewed one, which has to be kept at once: Garmin takes the old one no more
+- Whoever asks Garmin something asks `Garmin\Account`: it opens the person's login, asks through `Garmin\Service` (the container, `Infrastructure\Garmin\Container`), keeps a renewed login at once and marks one that ended. An ended login is not asked with again. It is never asked inside a command's handler, whose transaction would wait for Garmin
+- The login is kept in `training_garmin`, sealed by `Garmin\Seal` with a key made from `APP_SECRET` and for that person only. With another secret everyone has to connect Garmin again
+- A person connects their Garmin in their settings, athlete or not: email, password, and the code when Garmin asks for one. These are plain forms in a Turbo Frame and no live component, which would carry the password back into the page. The profiler leaves their addresses out for the same reason
+- Without `GARMIN_URL`, as when the container is not there, nothing about Garmin is shown. The tests have a stand-in (`StandInGarmin`)
 - `login_ended` is said only when Garmin refuses to renew the login; Garmin being away is `unreachable`, and then the login may well be good
 - Tools that read or write a file by its path are blocked (`servers.BLOCKED`), since the path would be one in the container. A test reads the server's own list of tools and fails when an update brings another
 - The Garmin server is held at one commit in `garmin/requirements.in`; `just garmin-lock` locks what is asked for there. Its tests ask Garmin nothing

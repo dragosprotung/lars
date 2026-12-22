@@ -107,3 +107,31 @@ training:
         heart_rate_zone: "zona de puls {zone}"
         power_zone: "zona de putere {zone}"
         cadence: "{range} rpm"
+    garmin:
+        title: Garmin
+        intro: "Lares citește activitățile, antrenamentele și starea ta din Garmin Connect, pentru Antrenament."
+        connected: Conectat
+        connected_as: "Conectat ca {name}"
+        ended: Garmin cere să te conectezi din nou
+        since: "Din {when}"
+        connect: Conectează
+        disconnect: Deconectează
+        busy: Întreb Garmin…
+        again: Ia-o de la capăt
+        email: E-mail la Garmin
+        password: Parola la Garmin
+        password_help: Parola merge la Garmin și nu este păstrată. Poate dura un minut.
+        code: Cod
+        code_sent: Garmin ți-a trimis un cod. Este valabil zece minute.
+        alert: Garmin cere să te conectezi din nou. Până atunci nu vine nimic nou.
+        alert_link: La setări
+        said:
+            connected: Garmin este conectat.
+            disconnected: Garmin este deconectat. Ce a fost copiat rămâne.
+        trouble:
+            refused: Garmin nu a acceptat. Verifică ce ai scris.
+            busy: "Prea multe încercări: Garmin nu permite conectarea o vreme. Încearcă din nou peste o oră."
+            unreachable: Garmin nu a putut fi contactat. Încearcă mai târziu.
+            no_attempt: Codul a venit prea târziu. Ia-o de la capăt.
+            login_ended: Garmin cere să te conectezi din nou.
+            not_connected: Garmin nu este conectat.

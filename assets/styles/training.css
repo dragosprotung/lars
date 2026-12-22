@@ -15,6 +15,12 @@
   .training-when {
     @apply font-mono text-sm text-muted-foreground tabular-nums;
   }
+  .training-alert {
+    @apply flex flex-wrap items-baseline justify-between gap-x-4 rounded-lg border border-warn bg-warn/10 px-3 py-2 text-sm;
+  }
+  .training-alert a {
+    @apply font-medium underline underline-offset-4;
+  }
   .training-seasons {
     @apply ml-auto flex flex-wrap gap-2;
   }

@@ -11,7 +11,10 @@ use Lares\Core\Model\Device;
 use Lares\Core\Notification\Sender;
 use Lares\Core\Projection\AccessTokens;
 use Lares\Core\Projection\Devices;
+use Lares\Core\Settings\Card;
 use Psl\Iter;
+use Psl\Vec;
+use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -22,12 +25,17 @@ use Twig\Environment;
 #[AsController]
 final readonly class SettingsController
 {
+    /**
+     * @param iterable<Card> $cards
+     */
     public function __construct(
         private Environment $twig,
         private Devices $devices,
         private AccessTokens $tokens,
         private Dates $dates,
         private Sender $sender,
+        #[AutowireIterator(Card::class)]
+        private iterable $cards,
     ) {}
 
     #[Route('/user/settings', name: 'core_user_settings', methods: ['GET'])]
@@ -47,6 +55,7 @@ final readonly class SettingsController
             'push_known' => $thisOne?->subscription() !== null,
             'tokens' => $this->tokens->of($signedIn->person()),
             'dates' => $this->dates,
+            'cards' => Vec\filter_nulls(Vec\map($this->cards, static fn(Card $card): ?string => $card->component())),
         ]));
     }
 }

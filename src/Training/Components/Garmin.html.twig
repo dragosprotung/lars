@@ -1,0 +1,74 @@
+{% set connection = this.connection %}
+{% set wants_code = this.wantsCode %}
+{% set troubles = this.troubles %}
+{% set said = this.said %}
+{% set dates = this.dates %}
+{# A frame of its own: only the card is drawn again, so what it says is where the person is looking. #}
+<turbo-frame id="garmin">
+    <twig:Core:Toolkit:Card>
+        <twig:Core:Toolkit:Card:Header>
+            <twig:Core:Toolkit:Card:Title>{{ 'training.garmin.title'|trans }}</twig:Core:Toolkit:Card:Title>
+            <twig:Core:Toolkit:Card:Description>{{ 'training.garmin.intro'|trans }}</twig:Core:Toolkit:Card:Description>
+        </twig:Core:Toolkit:Card:Header>
+        <twig:Core:Toolkit:Card:Content class="flex flex-col gap-4">
+            {% for words in said %}
+                <p class="rounded-lg border border-good/40 bg-good/10 px-3 py-2 text-sm font-medium" role="status">{{ words|trans }}</p>
+            {% endfor %}
+            {% for trouble in troubles %}
+                <p class="rounded-lg border border-bad/40 bg-bad/10 px-3 py-2 text-sm font-medium" role="alert">{{ trouble|trans }}</p>
+            {% endfor %}
+
+            {% if connection %}
+                <div class="flex flex-wrap items-center gap-3" data-garmin="{{ connection.ended ? 'ended' : 'connected' }}">
+                    <p class="flex min-w-48 flex-1 flex-col gap-1">
+                        <span class="font-medium">
+                            {%- if connection.ended -%}
+                                <span class="text-bad">{{ 'training.garmin.ended'|trans }}</span>
+                            {%- else -%}
+                                {{ connection.name ? 'training.garmin.connected_as'|trans({name: connection.name}) : 'training.garmin.connected'|trans }}
+                            {%- endif -%}
+                        </span>
+                        <span class="font-mono text-xs text-muted-foreground tabular-nums">{{ 'training.garmin.since'|trans({when: dates.moment(connection.connectedAt)}) }}</span>
+                    </p>
+                    <form method="post" action="{{ path('training_garmin_disconnect') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+                        <twig:Core:Toolkit:Button type="submit" variant="outline">{{ 'training.garmin.disconnect'|trans }}</twig:Core:Toolkit:Button>
+                    </form>
+                </div>
+            {% endif %}
+
+            {% if wants_code %}
+                <form class="flex flex-col gap-3" method="post" action="{{ path('training_garmin_code') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+                    <p>{{ 'training.garmin.code_sent'|trans }}</p>
+                    <div class="flex flex-col gap-1.5">
+                        <twig:Core:Toolkit:Label for="garmin-code">{{ 'training.garmin.code'|trans }}</twig:Core:Toolkit:Label>
+                        <twig:Core:Toolkit:Input id="garmin-code" name="code" class="max-w-48 font-mono" inputmode="numeric" autocomplete="one-time-code" autofocus />
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <twig:Core:Toolkit:Button type="submit" data-turbo-submits-with="{{ 'training.garmin.busy'|trans }}">{{ 'training.garmin.connect'|trans }}</twig:Core:Toolkit:Button>
+                        <twig:Core:Toolkit:Button type="submit" name="again" value="1" variant="ghost">{{ 'training.garmin.again'|trans }}</twig:Core:Toolkit:Button>
+                    </div>
+                </form>
+            {% elseif connection is null or connection.ended %}
+                <form class="flex flex-col gap-3" method="post" action="{{ path('training_garmin_connect') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <div class="flex flex-col gap-1.5">
+                            <twig:Core:Toolkit:Label for="garmin-email">{{ 'training.garmin.email'|trans }}</twig:Core:Toolkit:Label>
+                            <twig:Core:Toolkit:Input id="garmin-email" name="email" type="email" required autocomplete="off" />
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <twig:Core:Toolkit:Label for="garmin-password">{{ 'training.garmin.password'|trans }}</twig:Core:Toolkit:Label>
+                            <twig:Core:Toolkit:Input id="garmin-password" name="password" type="password" required autocomplete="off" />
+                        </div>
+                    </div>
+                    <p class="text-xs text-muted-foreground">{{ 'training.garmin.password_help'|trans }}</p>
+                    <div>
+                        <twig:Core:Toolkit:Button type="submit" data-turbo-submits-with="{{ 'training.garmin.busy'|trans }}">{{ 'training.garmin.connect'|trans }}</twig:Core:Toolkit:Button>
+                    </div>
+                </form>
+            {% endif %}
+        </twig:Core:Toolkit:Card:Content>
+    </twig:Core:Toolkit:Card>
+</turbo-frame>

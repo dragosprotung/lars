@@ -21,6 +21,13 @@
             {% endif %}
         </header>
 
+        {% if garmin_ended %}
+            <p class="training-alert" role="status">
+                {{ 'training.garmin.alert'|trans }}
+                <a href="{{ path('core_user_settings') }}#garmin">{{ 'training.garmin.alert_link'|trans }}</a>
+            </p>
+        {% endif %}
+
         {{ include('@Training/calendar.html.twig') }}
 
         <twig:Core:Components:Sheet id="training-session" class="sheet training-sheet" label="{{ 'training.session.label'|trans }}" data-training-target="sheet">
