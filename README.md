@@ -15,7 +15,7 @@ Nothing else is installed on the machine: PHP, Composer, Node and the tests run 
 2. `just dev` starts the app with hot reload at https://lares.local
 3. For real photos on Home, put `IMMICH_URL` and `IMMICH_API_KEY` into a `.env` in this folder (git ignores it) and run `just dev` again. Without them Home shows its own picture
 4. For real status dots, add `GATUS_URL` there, if the monitoring can be reached from this machine. Without it no service's state is known
-5. For signing in, add `OIDC_WELL_KNOWN_URL`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` there, from an application made at the provider with the redirect address `https://lares.local/sign-in/back`. Without them `/sign-in` says that there is no sign-in
+5. For signing in, add `OIDC_ISSUER` (the provider's address without `/.well-known/openid-configuration`), `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` there, from an application made at the provider with the redirect address `https://lares.local/sign-in/back`. Without them `/sign-in` says that there is no sign-in
 
 The certificate is self-signed (`docker/caddy/cert/`), so the browser asks once.
 

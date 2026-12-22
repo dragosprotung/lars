@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Lares\Core\Infrastructure\Security;
 
-use Drenso\OidcBundle\Security\OidcAuthenticator;
 use Lares\Core\Clock;
 use Lares\Core\Command\CommandBus;
 use Lares\Core\Command\EndDevice\EndDevice;
@@ -12,6 +11,7 @@ use Lares\Core\Command\RememberDevice\RememberDevice;
 use Lares\Core\Model\Device;
 use Lares\Core\Projection\People;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\Security\Http\Authenticator\OidcLoginAuthenticator;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
 use Symfony\Component\Security\Http\Event\LogoutEvent;
 
@@ -28,7 +28,7 @@ final readonly class RememberedDevices
     public function onSignIn(LoginSuccessEvent $event): void
     {
         // Only a sign-in at the provider makes a device; one from a device's own token renews it.
-        if (!$event->getAuthenticator() instanceof OidcAuthenticator) {
+        if (!$event->getAuthenticator() instanceof OidcLoginAuthenticator) {
             return;
         }
 

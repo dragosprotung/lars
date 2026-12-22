@@ -43,6 +43,18 @@ final class SignInTest extends SignInTestCase
         );
     }
 
+    public function testAProviderWhoseClockIsALittleAheadIsBelieved(): void
+    {
+        $client = $this->getClient();
+        $asked = $this->askedOfTheProvider($client, '/sign-in');
+        StandInProvider::$nonce = $asked['nonce'];
+        StandInProvider::$ahead = 30;
+
+        $client->request('GET', '/sign-in/back', ['code' => 'a-code', 'state' => $asked['state']]);
+
+        self::assertSame('dragos', $this->signedIn($client));
+    }
+
     public function testSigningOutEndsIt(): void
     {
         $client = $this->getClient();

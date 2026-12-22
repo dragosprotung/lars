@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Lares\Core\Infrastructure\Security\AccessTokenAuthenticator;
 use Lares\Core\Infrastructure\Security\DeviceAuthenticator;
-use Lares\Core\Infrastructure\Security\ProviderConfiguration;
 use Lares\Core\Infrastructure\Security\SignedInProvider;
 use Lares\Core\Infrastructure\Security\SignInFirst;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
@@ -30,14 +29,19 @@ return App::config([
             'main' => [
                 'lazy' => true,
                 'provider' => 'signed_in',
-                'oidc' => [
-                    'login_path' => '/sign-in',
+                // The code flow with PKCE, state and nonce, and the ID token's signature checked against the provider's keys.
+                'oidc_login' => [
+                    'provider_uri' => '%core.sign_in.issuer%',
+                    'client_id' => '%core.sign_in.client_id%',
+                    'client_authentication' => ['client_secret_basic' => '%core.sign_in.client_secret%'],
                     'check_path' => '/sign-in/back',
                     'failure_path' => '/sign-in/failed',
                     // Back to the screen that was asked for; without one, to Home.
                     'default_target_path' => '/',
                     // The ID token always names the person; what the provider's user-info address adds is not relied on.
-                    'user_identifier_from_idtoken' => true,
+                    'user_data_source' => 'id_token',
+                    // The provider's clock and ours may be this many seconds apart. Without it, one second is too many.
+                    'allowed_time_drift' => 60,
                 ],
                 // A browser that signed in once shows its own token from then on.
                 'custom_authenticators' => [DeviceAuthenticator::class],
@@ -64,15 +68,13 @@ return App::config([
             ['path' => '^/', 'roles' => 'ROLE_MEMBER'],
         ],
     ],
-    'drenso_oidc' => [
-        'clients' => [
-            'default' => [
-                'well_known_url' => '%core.sign_in.provider_url%',
-                'well_known_parser' => ProviderConfiguration::class,
-                'client_id' => '%core.sign_in.client_id%',
-                'client_secret' => '%core.sign_in.client_secret%',
-                'redirect_route' => '/sign-in/back',
-                'code_challenge_method' => 'S256',
+    'when@test' => [
+        'security' => [
+            'firewalls' => [
+                'main' => [
+                    // The tests sign in against a stand-in provider, which answers from memory.
+                    'oidc_login' => ['http_client' => 'Lares\\Tests\\Core\\SignIn\\StandInProvider'],
+                ],
             ],
         ],
     ],

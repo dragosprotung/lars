@@ -108,7 +108,8 @@ backup) is kept in the infrastructure repository, not here.
 - Dates are `DD.MM.YYYY` with 24-hour times, and weeks start on Monday
 
 ## Signing in
-- Sign-in is OpenID Connect against a provider named in `.env` (`OIDC_WELL_KNOWN_URL`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`), done by `drenso/symfony-oidc-bundle`: the code flow with PKCE, state and nonce, the person named by the ID token's `sub`
+- Sign-in is OpenID Connect against a provider named in `.env` (`OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`), done by Symfony's own `oidc_login`: the code flow with PKCE, state and nonce, the person named by the ID token's `sub`
+- The provider's clock may be a minute off ours (`allowed_time_drift`): Symfony's own setting is none at all, and then a provider one second ahead is refused
 - `/sign-in` sends the browser to the provider and `/sign-in/back` is where it returns. Signing out is a form posted to `/sign-out`, checked as every form is, so no other site can do it for someone
 - Closed unless opened: every address needs a signed-in person unless `access_control` in `config/packages/security.php` lists it as open. Open are Home's page, its icons and the refresh of its status, `/health`, the sign-in's own addresses, and `/offline`, the page the installed app shows when Lares can not be reached. A module with a screen for everyone adds its addresses there; any other new screen needs no line and is closed
 - Someone not signed in gets a page of Lares on a closed address that says so, with the way in (`SignInFirst`), and is taken back to that address after signing in
@@ -121,7 +122,7 @@ backup) is kept in the infrastructure repository, not here.
 - A browser that signed in at the provider is remembered (`Core\Model\Device`, table `core_device`) and from then on signed in by `DeviceAuthenticator` from the cookie `lares_device`, whenever it has no session. A session lives inside the container and is only a short memory of that; a deploy forgets it and nobody notices
 - The rules of a device are in the model and each has a test: only a hash of its token is kept; the token is replaced each time it is used; the one before counts for a minute more, for a second request that left at the same moment; any other token is a copy and ends the device; a device ends after 90 days unused, after a year at the latest, when its person signs out there, or when its person is no longer of the house
 - `DeviceAuthenticator::supports()` answers true and never null, although the firewall is lazy. A lazy sign-in can happen after the response has left: the database would have the new token and the browser the old one, and the next visit would end the device as a copy
-- Without a provider `/sign-in` says so, and the rest of the app must still run: the firewall builds the sign-in client on every request, so the client gets an address that leads nowhere. `NotSetUpTest` holds that
+- Without a provider `/sign-in` says so, and the rest of the app must still run. `NotSetUpTest` holds that
 - The tests sign in against `StandInProvider`, which answers from memory and signs real ID tokens
 - `/user/settings` is a signed-in person's own screen, reached by their name in the frame: their name, their language, their colour, and the browsers they are remembered on, each of which they can rename or sign out from afar. Someone with an access token also sees their tokens there and can end each Someone else's device is out of reach twice: the page's components are signed, and the commands check whose the device is
 - A person who chose a language gets it on every device (`PersonsLanguage`); everyone else gets the one their browser asks for

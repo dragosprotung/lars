@@ -4,23 +4,18 @@ declare(strict_types=1);
 
 namespace Lares\Core\Controller\SignIn;
 
-use Symfony\Component\HttpFoundation\RedirectResponse;
+use LogicException;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 #[AsController]
 final readonly class BackController
 {
-    public function __construct(
-        private UrlGeneratorInterface $urls,
-    ) {}
-
-    // Where the provider sends the browser back to. The firewall takes the answer before this is reached;
-    // what does arrive here came without one, e.g. because the person turned the provider's page down.
+    // Where the provider sends the browser back to. The firewall takes every request to this address, whatever it carries;
+    // the route only makes the address exist.
     #[Route('/sign-in/back', name: 'core_sign_in_back', methods: ['GET'])]
-    public function __invoke(): RedirectResponse
+    public function __invoke(): never
     {
-        return new RedirectResponse($this->urls->generate('core_sign_in_failed'));
+        throw new LogicException('The firewall answers before this is reached.');
     }
 }

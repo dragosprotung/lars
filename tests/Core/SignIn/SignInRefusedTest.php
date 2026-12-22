@@ -5,16 +5,13 @@ declare(strict_types=1);
 namespace Lares\Tests\Core\SignIn;
 
 use Lares\Core\Controller\SignIn\StartController;
-use Lares\Core\Infrastructure\Security\ProviderConfiguration;
 use Lares\Core\Infrastructure\Security\SignedIn;
 use Lares\Core\Infrastructure\Security\SignedInProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Psr\Cache\CacheItemPoolInterface;
 
 #[CoversClass(StartController::class)]
 #[CoversClass(SignedInProvider::class)]
 #[CoversClass(SignedIn::class)]
-#[CoversClass(ProviderConfiguration::class)]
 final class SignInRefusedTest extends SignInTestCase
 {
     public function testAnAnswerToAnotherSignInIsRefused(): void
@@ -42,6 +39,19 @@ final class SignInRefusedTest extends SignInTestCase
         self::assertNull($this->signedIn($client));
     }
 
+    public function testATokenTheProviderDidNotSignIsRefused(): void
+    {
+        $client = $this->getClient();
+        $asked = $this->askedOfTheProvider($client, '/sign-in');
+        StandInProvider::$nonce = $asked['nonce'];
+        StandInProvider::$forged = true;
+
+        $client->request('GET', '/sign-in/back', ['code' => 'a-code', 'state' => $asked['state']]);
+
+        self::assertResponseRedirectsToUrl($client->getResponse(), 'http://localhost/sign-in/failed');
+        self::assertNull($this->signedIn($client));
+    }
+
     public function testAProviderThatStopsAnsweringLeavesNobodySignedIn(): void
     {
         $client = $this->getClient();
@@ -58,8 +68,6 @@ final class SignInRefusedTest extends SignInTestCase
     {
         StandInProvider::$down = true;
         $client = $this->getClient();
-        // What the provider says about itself is kept for an hour; this is the first time it is asked.
-        $this->getContainerService(CacheItemPoolInterface::class, 'cache.app')->clear();
 
         $page = $client->request('GET', '/sign-in');
 
@@ -71,7 +79,6 @@ final class SignInRefusedTest extends SignInTestCase
     {
         StandInProvider::$confused = true;
         $client = $this->getClient();
-        $this->getContainerService(CacheItemPoolInterface::class, 'cache.app')->clear();
 
         $client->request('GET', '/sign-in');
         self::assertResponseStatusCode($client->getResponse(), 503);
@@ -110,7 +117,7 @@ final class SignInRefusedTest extends SignInTestCase
         $client = $this->getClient();
 
         $client->request('GET', '/sign-in/back');
-        self::assertResponseRedirectsToUrl($client->getResponse(), '/sign-in/failed');
+        self::assertResponseRedirectsToUrl($client->getResponse(), 'http://localhost/sign-in/failed');
 
         $client->followRedirect();
         self::assertResponseStatusCode($client->getResponse(), 403);

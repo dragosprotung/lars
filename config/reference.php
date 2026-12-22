@@ -1110,29 +1110,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             cache_pool?: string|Param, // The cache pool to use for storing the limiter state // Resolved at compile time // Default: "cache.rate_limiter"
  *             storage_service?: string|Param|null, // The service ID of a custom storage implementation, this precedes any configured "cache_pool" // Resolved at compile time // Default: null
  *         },
- *         oidc?: array{
- *             provider?: scalar|Param|null, // Resolved at compile time
- *             remember_me?: bool|Param, // Deprecated: Setting the "security.firewalls..oidc.remember_me.remember_me" configuration option has no effect and is deprecated. It will be removed in Symfony 9.0. // Default: true
- *             success_handler?: scalar|Param|null, // Resolved at compile time
- *             failure_handler?: scalar|Param|null, // Resolved at compile time
- *             check_path?: scalar|Param|null, // Resolved at compile time // Default: "/login_check"
- *             login_path?: scalar|Param|null, // Default: "/login"
- *             client?: scalar|Param|null, // Default: "default"
- *             user_identifier_property?: scalar|Param|null, // Default: "sub"
- *             user_identifier_from_idtoken?: bool|Param, // Default: false
- *             enable_remember_me?: bool|Param, // Default: false
- *             enable_end_session_listener?: bool|Param, // Default: false
- *             use_logout_target_path?: bool|Param, // Default: true
- *             enable_retrieve_user_info?: bool|Param, // Default: true
- *             user_info_from_idtoken?: bool|Param, // Default: false
- *             always_use_default_target_path?: bool|Param, // Default: false
- *             default_target_path?: scalar|Param|null, // Default: "/"
- *             target_path_parameter?: scalar|Param|null, // Default: "_target_path"
- *             use_referer?: bool|Param, // Default: false
- *             failure_path?: scalar|Param|null, // Default: null
- *             failure_forward?: bool|Param, // Default: false
- *             failure_path_parameter?: scalar|Param|null, // Default: "_failure_path"
- *         },
  *         x509?: array{
  *             provider?: scalar|Param|null, // Resolved at compile time
  *             user?: scalar|Param|null, // Default: "SSL_CLIENT_S_DN_Email"
@@ -1465,26 +1442,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     }>,
  *     role_hierarchy?: array<Param|string|list<scalar|Param|null>>,
  * }
- * @psalm-type DrensoOidcConfig = array{
- *     default_client?: scalar|Param|null, // The default client to use // Default: "default"
- *     clients?: array<array{ // Default: []
- *         well_known_url?: scalar|Param|null,
- *         well_known_parser?: scalar|Param|null, // Default: null
- *         additional_token_constraints_provider?: scalar|Param|null, // Default: null
- *         well_known_cache_time?: scalar|Param|null, // Default: 3600
- *         jwks_cache_time?: scalar|Param|null, // Default: 3600
- *         token_leeway_seconds?: scalar|Param|null, // Default: 300
- *         client_id?: scalar|Param|null,
- *         client_secret?: scalar|Param|null,
- *         redirect_route?: scalar|Param|null, // Default: "/login_check"
- *         custom_client_headers?: list<scalar|Param|null>,
- *         custom_client_options?: list<scalar|Param|null>,
- *         remember_me_parameter?: scalar|Param|null, // Default: "_remember_me"
- *         code_challenge_method?: scalar|Param|null, // Default: null
- *         disable_nonce?: bool|Param, // Default: false
- *         allow_discovery_access_token_issuer?: bool|Param, // Allow the non-standard `access_token_issuer` field in the discovery document as the expected issuer for access token validation. // Default: false
- *     }>,
- * }
  * @psalm-type TwigConfig = array{
  *     form_themes?: list<scalar|Param|null>,
  *     globals?: array<array{ // Default: []
@@ -1799,7 +1756,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     doctrine?: DoctrineConfig,
  *     doctrine_migrations?: DoctrineMigrationsConfig,
  *     security?: SecurityConfig,
- *     drenso_oidc?: DrensoOidcConfig,
  *     twig?: TwigConfig,
  *     twig_extra?: TwigExtraConfig,
  *     tales_from_a_dev_twig_extra_tailwind?: TalesFromADevTwigExtraTailwindConfig,
@@ -1831,7 +1787,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine?: DoctrineConfig,
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         security?: SecurityConfig,
- *         drenso_oidc?: DrensoOidcConfig,
  *         twig?: TwigConfig,
  *         twig_extra?: TwigExtraConfig,
  *         tales_from_a_dev_twig_extra_tailwind?: TalesFromADevTwigExtraTailwindConfig,
@@ -1866,7 +1821,6 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine?: DoctrineConfig,
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         security?: SecurityConfig,
- *         drenso_oidc?: DrensoOidcConfig,
  *         twig?: TwigConfig,
  *         twig_extra?: TwigExtraConfig,
  *         tales_from_a_dev_twig_extra_tailwind?: TalesFromADevTwigExtraTailwindConfig,

@@ -14,7 +14,6 @@
         "doctrine/doctrine-bundle": "^3.4.2",
         "doctrine/doctrine-migrations-bundle": "^4.0.1",
         "doctrine/orm": "^3.8.0",
-        "drenso/symfony-oidc-bundle": "^4.6",
         "league/commonmark": "^2.10",
         "minishlink/web-push": "^11.0",
         "nyholm/psr7": "^1.8",
@@ -45,7 +44,8 @@
         "tales-from-a-dev/twig-tailwind-extra": "^1.5.0",
         "twig/extra-bundle": "^3.31.0",
         "twig/html-extra": "^3.31.1",
-        "twig/markdown-extra": "^3.31"
+        "twig/markdown-extra": "^3.31",
+        "web-token/jwt-library": "^4.3"
     },
     "require-dev": {
         "carthage-software/mago": "^1.67.0",

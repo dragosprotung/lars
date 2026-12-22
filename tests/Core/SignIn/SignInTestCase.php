@@ -7,6 +7,7 @@ namespace Lares\Tests\Core\SignIn;
 use Override;
 use Psl\Type;
 use Psl\URL;
+use Psr\Cache\CacheItemPoolInterface;
 use Speicher210\FunctionalTestBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\HttpFoundation\HeaderUtils;
@@ -19,7 +20,9 @@ abstract class SignInTestCase extends WebTestCase
     {
         parent::setUp();
 
-        StandInProvider::reset();
+        StandInProvider::startAnew();
+        // What the provider says about itself and its keys are kept for an hour, and its key is a new one with each run.
+        $this->getContainerService(CacheItemPoolInterface::class, 'cache.security.discovery')->clear();
     }
 
     // Every browser says with each request whether a page of the same site started it.

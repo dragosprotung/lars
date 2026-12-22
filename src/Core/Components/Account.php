@@ -15,8 +15,8 @@ final readonly class Account
 {
     public function __construct(
         private Security $security,
-        #[Autowire(param: 'core.sign_in.well_known_url')]
-        private string $wellKnownUrl,
+        #[Autowire(param: 'core.sign_in.issuer')]
+        private string $issuer,
     ) {}
 
     public function person(): ?SignedIn
@@ -29,6 +29,6 @@ final readonly class Account
     // Without a provider there is nowhere to sign in, and the frame offers nothing.
     public function canSignIn(): bool
     {
-        return $this->wellKnownUrl !== '';
+        return $this->issuer !== '';
     }
 }

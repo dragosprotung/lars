@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
- * The firewall builds the sign-in client on every request, and the client refuses to exist without a provider's address.
+ * Signing in is set up by the environment alone, and without a provider's address nothing else may break.
  * The tests have a stand-in provider, so this one starts the app as production does, with none.
  */
 #[CoversNothing]
