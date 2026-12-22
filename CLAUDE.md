@@ -199,7 +199,7 @@ backup) is kept in the infrastructure repository, not here.
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## Training
-- So far the module is its models, their tables and the import that fills them: nothing shows them yet
+- So far the module is its models with their rules, their tables and the import that fills them: nothing shows them yet
 - Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
 - JSON from outside is read by `Infrastructure\Fields`, which takes an object's fields one by one and fails on one that is left: a shape of PSL drops what it does not know without a word. What the bridge to Garmin writes is read by the `*Entry` classes in `Infrastructure\Garmin\`
 - An athlete (`Model\Athlete`) is a person of the house and is known by that person's id, which is also how everything else names them. It holds every threshold that was measured, of which the latest per metric holds, and the zones
@@ -207,6 +207,9 @@ backup) is kept in the infrastructure repository, not here.
 - A model refuses only what can not be true (`Model\Impossible`): an end before its start, a week that does not start on a Monday, two phases or two batches on one day. Whether a plan is wise is not its business: the athlete overrules the rules of training at times
 - A session has a place among those of its day (`position`), since a day can have two of one sport and Garmin's activities are matched to them in that order
 - A session is done by a workout in Garmin or one in Zwift, never both; without one it is a draft. What is said of it by hand is that it was done or that it was skipped, never both, and only where Garmin does not know
+- How a season stands on a day is `Model\Overview`, worked out from the plan and Garmin's activities each time and never kept: its entries, its weeks, what they come to, what is due and the next race
+- An activity is a session's when day and sport are the same, the first of the day's sessions with the earliest activity (`Overview\Matching`). What was said of a session by hand goes before that, and takes the activity it names. An activity nobody planned is an entry of its own, unless it is no training (mobility, other)
+- A season without a start or an end of its own runs from its first session, activity or race to its last race
 - `Model\Garmin\` is what is copied from Garmin and never changed here, only taken over anew: activities and workouts under Garmin's own ids, a day's wellness and weight under the athlete and the day. A workout that is gone from Garmin keeps its last copy and the day it was first missed
 - A JSON column's type extends `Infrastructure\Doctrine\JsonType` and says only how its values are written and read
 

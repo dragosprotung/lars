@@ -103,6 +103,12 @@ final class Season
         $this->end = $end;
     }
 
+    // Whether a day lies between its start and its end, as far as they are set.
+    public function covers(Day $day): bool
+    {
+        return $this->start?->isAfter($day) !== true && $this->end?->isBefore($day) !== true;
+    }
+
     /**
      * @return list<Goal>
      */

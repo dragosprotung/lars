@@ -23,6 +23,13 @@ final class DayTest extends TestCase
         self::assertTrue(Day::of(2026, 3, 7)->equals(Day::fromString('2026-03-07')));
     }
 
+    public function testTheMondayOfAWeekIsTheSameFromMondayToSunday(): void
+    {
+        self::assertSame('2026-12-28', Day::of(2026, 12, 28)->monday()->asString());
+        self::assertSame('2026-12-28', Day::of(2027, 1, 3)->monday()->asString());
+        self::assertSame('2027-01-04', Day::of(2027, 1, 4)->monday()->asString());
+    }
+
     /**
      * @return iterable<string, array{string}>
      */

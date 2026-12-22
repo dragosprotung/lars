@@ -102,6 +102,12 @@ final readonly class Day
         return $this->atMidnight()->getWeekday();
     }
 
+    // The Monday of its week, which is the day itself on a Monday.
+    public function monday(): self
+    {
+        return $this->plusDays(Weekday::Monday->value - $this->weekday()->value);
+    }
+
     public function daysUntil(self $other): int
     {
         return Math\div(
