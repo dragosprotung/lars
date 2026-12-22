@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Lares\Core\Command\Command;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -29,7 +30,11 @@ return App::config([
         'messenger' => [
             'default_bus' => 'command.bus',
             'buses' => [
-                'command.bus' => ['middleware' => ['doctrine_transaction']],
+                'command.bus' => [
+                    'middleware' => ['doctrine_transaction'],
+                    'messages' => Command::class,
+                    'unwrap_exceptions' => true,
+                ],
                 // What runs by the clock is handed to this one by the worker (`--bus=schedule.bus`), with no transaction
                 // around it: such a job talks to the world outside, and would keep the database to itself meanwhile.
                 // The commands it sends go through the command bus, each in a transaction of its own.
