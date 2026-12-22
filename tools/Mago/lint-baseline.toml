@@ -329,3 +329,9 @@ file = "src/Tasks/Model/Task.php"
 code = "kan-defect"
 message = "Class has a high kan defect score."
 count = 1
+
+[[issues]]
+file = "tests/Training/Garmin/AccountTest.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1

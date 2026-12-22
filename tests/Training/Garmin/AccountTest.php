@@ -13,7 +13,6 @@ use Lares\Training\Command\RenewGarminLogin\RenewGarminLoginHandler;
 use Lares\Training\Garmin\Account;
 use Lares\Training\Garmin\Login;
 use Lares\Training\Garmin\Reason;
-use Lares\Training\Garmin\Seal;
 use Lares\Training\Garmin\Trouble;
 use Lares\Training\Infrastructure\Projection\GarminConnections as GarminConnectionsProjection;
 use Lares\Training\Infrastructure\Repository\Garmin\Connections;
@@ -21,6 +20,7 @@ use Lares\Training\Model\Garmin\Connection;
 use Lares\Training\Projection\GarminConnections;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
+use Psl\Type;
 use Psl\Vec;
 use Speicher210\FunctionalTestBundle\Test\KernelTestCase;
 
@@ -47,13 +47,13 @@ final class AccountTest extends KernelTestCase
         $this->person = Person\Id::generate();
     }
 
-    public function testConnectingKeepsTheLoginSealedAndTheNameGarminGives(): void
+    public function testConnectingKeepsTheLoginEncryptedAndTheNameGarminGives(): void
     {
         $this->account->connect($this->person, new Login('first'));
 
         $connection = $this->connection();
         self::assertSame('Dragos P.', $connection?->name());
-        self::assertStringNotContainsString('first', $connection->sealed());
+        self::assertStringNotContainsString('first', $this->kept());
         self::assertSame('first', $this->login());
     }
 
@@ -103,6 +103,25 @@ final class AccountTest extends KernelTestCase
         self::assertSame('second', $this->login());
     }
 
+    public function testALoginThatCanNotBeReadHasEndedUntilThePersonConnectsAgain(): void
+    {
+        $this->account->connect($this->person, new Login('first'));
+        $this
+            ->getContainerService(EntityManagerInterface::class)
+            ->getConnection()
+            ->executeStatement('UPDATE training_garmin SET login = ?', ['kept another way']);
+        $asked = StandInGarmin::$asked;
+
+        self::assertTrue($this->connection()?->hasEnded());
+        self::assertSame(Reason::LoginEnded, $this->troubleOf('get_weigh_ins'));
+        self::assertSame($asked, StandInGarmin::$asked);
+        self::assertSame('kept another way', $this->kept());
+
+        $this->account->connect($this->person, new Login('second'));
+        self::assertFalse($this->connection()?->hasEnded());
+        self::assertSame('second', $this->login());
+    }
+
     public function testGarminBeingAwayEndsNothing(): void
     {
         $this->account->connect($this->person, new Login('first'));
@@ -145,9 +164,14 @@ final class AccountTest extends KernelTestCase
 
     private function login(): ?string
     {
-        return $this->getContainerService(Seal::class)->open(
-            $this->connection()?->sealed() ?? '',
-            $this->person,
-        )?->text;
+        return $this->connection()?->login();
+    }
+
+    private function kept(): string
+    {
+        return Type\string()->coerce($this
+            ->getContainerService(EntityManagerInterface::class)
+            ->getConnection()
+            ->fetchOne('SELECT login FROM training_garmin WHERE person = ?', [$this->person->asString()]));
     }
 }

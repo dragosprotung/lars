@@ -13,6 +13,6 @@ final readonly class EndGarminLogin implements Command
     public function __construct(
         public Person\Id $person,
         #[\SensitiveParameter]
-        public string $was,
+        public ?string $was,
     ) {}
 }

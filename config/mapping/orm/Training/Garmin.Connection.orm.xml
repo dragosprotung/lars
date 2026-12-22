@@ -8,7 +8,7 @@
             <generator strategy="NONE"/>
         </id>
 
-        <field name="sealed" column="sealed" type="text" nullable="false"/>
+        <field name="login" column="login" type="encrypted_text" nullable="false"/>
         <field name="name" column="name" type="string" length="120" nullable="false"/>
         <field name="connectedAt" column="connected_at" type="integer" nullable="false"/>
         <field name="endedAt" column="ended_at" type="integer" nullable="true"/>

@@ -33,6 +33,7 @@ services:
       APP_ENV: dev
       APP_DEBUG: "1"
       APP_SECRET: only-for-development
+      DATABASE_KEY: b25seS1mb3ItZGV2ZWxvcG1lbnQtMzItYnl0ZXMtb2s=
       # From a local .env, to see real photos and real status dots on Home.
       # Without them it shows its own picture and knows no service's state.
       IMMICH_URL: ${IMMICH_URL:-}

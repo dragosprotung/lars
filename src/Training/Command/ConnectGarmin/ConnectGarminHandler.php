@@ -20,10 +20,10 @@ final readonly class ConnectGarminHandler implements CommandHandler
     public function __invoke(ConnectGarmin $command): void
     {
         $connection = $this->connections->find($command->person);
-        $connection?->connectAnew($command->sealed, $this->clock->now());
+        $connection?->connectAnew($command->login, $this->clock->now());
 
         if ($connection === null) {
-            $connection = new Connection($command->person, $command->sealed, $this->clock->now());
+            $connection = new Connection($command->person, $command->login, $this->clock->now());
             $this->connections->add($connection);
         }
 

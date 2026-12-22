@@ -7,7 +7,7 @@ namespace Lares\Training\Model\Garmin;
 use Lares\Core\Model\Person;
 use Psl\DateTime\Timestamp;
 
-// A person's Garmin, connected to Lares: the login that opens it, sealed, and whether Garmin still takes it.
+// A person's Garmin, connected to Lares: the login that opens it, and whether Garmin still takes it.
 final class Connection
 {
     public const int NAME_MAX_LENGTH = 120;
@@ -20,7 +20,7 @@ final class Connection
     public function __construct(
         Person\Id $person,
         #[\SensitiveParameter]
-        private string $sealed,
+        private ?string $login,
         Timestamp $now,
     ) {
         $this->person = $person->asString();
@@ -32,9 +32,10 @@ final class Connection
         return Person\Id::fromString($this->person);
     }
 
-    public function sealed(): string
+    // Null when it can not be read any more: it was encrypted with another key.
+    public function login(): ?string
     {
-        return $this->sealed;
+        return $this->login;
     }
 
     // Whose account it is, as Garmin has it. Empty when Garmin has not said.
@@ -55,29 +56,29 @@ final class Connection
 
     public function hasEnded(): bool
     {
-        return $this->endedAt !== null;
+        return $this->login === null || $this->endedAt !== null;
     }
 
     // The person has logged in again.
-    public function connectAnew(#[\SensitiveParameter] string $sealed, Timestamp $now): void
+    public function connectAnew(#[\SensitiveParameter] string $login, Timestamp $now): void
     {
-        $this->sealed = $sealed;
+        $this->login = $login;
         $this->connectedAt = $now->getSeconds();
         $this->endedAt = null;
     }
 
     // Garmin renewed that login. One the person has replaced in the meantime is none of its business.
-    public function renew(#[\SensitiveParameter] string $was, #[\SensitiveParameter] string $sealed): void
+    public function renew(#[\SensitiveParameter] string $was, #[\SensitiveParameter] string $login): void
     {
-        if ($this->sealed === $was) {
-            $this->sealed = $sealed;
+        if ($this->login === $was) {
+            $this->login = $login;
         }
     }
 
     // Garmin takes that login no more.
-    public function end(#[\SensitiveParameter] string $was, Timestamp $now): void
+    public function end(#[\SensitiveParameter] ?string $was, Timestamp $now): void
     {
-        if ($this->sealed === $was) {
+        if ($this->login === $was) {
             $this->endedAt ??= $now->getSeconds();
         }
     }

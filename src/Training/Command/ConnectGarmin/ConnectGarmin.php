@@ -13,7 +13,7 @@ final readonly class ConnectGarmin implements Command
     public function __construct(
         public Person\Id $person,
         #[\SensitiveParameter]
-        public string $sealed,
+        public string $login,
         public string $name = '',
     ) {}
 }

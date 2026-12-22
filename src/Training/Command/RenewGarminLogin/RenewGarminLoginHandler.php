@@ -15,6 +15,6 @@ final readonly class RenewGarminLoginHandler implements CommandHandler
 
     public function __invoke(RenewGarminLogin $command): void
     {
-        $this->connections->find($command->person)?->renew($command->was, $command->sealed);
+        $this->connections->find($command->person)?->renew($command->was, $command->login);
     }
 }

@@ -24,14 +24,13 @@ final readonly class Account
     public function __construct(
         private Service $garmin,
         private GarminConnections $connections,
-        private Seal $seal,
         private CommandBus $commands,
     ) {}
 
     // The login is kept first: Garmin has given it out, whatever becomes of the question for the name.
     public function connect(Person\Id $person, Login $login): void
     {
-        $this->commands->dispatch(new ConnectGarmin($person, $this->seal->close($login, $person)));
+        $this->commands->dispatch(new ConnectGarmin($person, $login->text));
 
         try {
             $name = Json\typed(
@@ -42,10 +41,10 @@ final readonly class Account
             return;
         }
 
-        $connection = $this->connections->of($person);
+        $kept = $this->connections->of($person)?->login();
 
-        if ($connection !== null && $name !== null) {
-            $this->commands->dispatch(new ConnectGarmin($person, $connection->sealed(), $name));
+        if ($kept !== null && $name !== null) {
+            $this->commands->dispatch(new ConnectGarmin($person, $kept, $name));
         }
     }
 
@@ -65,29 +64,26 @@ final readonly class Account
             throw new Trouble(Reason::NotConnected);
         }
 
-        $sealed = $connection->sealed();
-        $login = $this->seal->open($sealed, $person);
+        $login = $connection->login();
 
-        if ($login === null || $connection->hasEnded()) {
-            $this->commands->dispatch(new EndGarminLogin($person, $sealed));
+        if ($login === null || $login === '' || $connection->hasEnded()) {
+            $this->commands->dispatch(new EndGarminLogin($person, $login));
 
             throw new Trouble(Reason::LoginEnded);
         }
 
         try {
-            $answer = $this->garmin->ask($person, $login, $tool, $arguments);
+            $answer = $this->garmin->ask($person, new Login($login), $tool, $arguments);
         } catch (Trouble $trouble) {
             if ($trouble->reason === Reason::LoginEnded) {
-                $this->commands->dispatch(new EndGarminLogin($person, $sealed));
+                $this->commands->dispatch(new EndGarminLogin($person, $login));
             }
 
             throw $trouble;
         }
 
         if ($answer->renewed !== null) {
-            $this->commands->dispatch(
-                new RenewGarminLogin($person, $sealed, $this->seal->close($answer->renewed, $person)),
-            );
+            $this->commands->dispatch(new RenewGarminLogin($person, $login, $answer->renewed->text));
         }
 
         // Garmin took the login no more while the person's server was running, and that server would say so for good.

@@ -20,6 +20,7 @@ services:
       docker-volume-backup.archive-pre: lares-console lares:database:copy /app/data/backup/lares.sqlite
     environment: &environment
       APP_SECRET: ${APP_SECRET?see .env.dist}
+      DATABASE_KEY: ${DATABASE_KEY?see .env.dist}
       IMMICH_URL: ${IMMICH_URL:-}
       IMMICH_API_KEY: ${IMMICH_API_KEY:-}
       GATUS_URL: ${GATUS_URL:-}

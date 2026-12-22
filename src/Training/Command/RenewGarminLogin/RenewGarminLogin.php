@@ -15,6 +15,6 @@ final readonly class RenewGarminLogin implements Command
         #[\SensitiveParameter]
         public string $was,
         #[\SensitiveParameter]
-        public string $sealed,
+        public string $login,
     ) {}
 }
