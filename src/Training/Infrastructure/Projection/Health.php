@@ -44,7 +44,25 @@ final readonly class Health implements HealthInterface
     }
 
     #[Override]
-    public function weighIns(Person\Id $athlete, Day $until): array
+    public function daysBetween(Person\Id $athlete, Day $from, Day $until): array
+    {
+        return Type\vec(Type\instance_of(Wellness::class))
+            ->coerce(
+                $this->entityManager
+                    ->createQuery(
+                        'SELECT one FROM '
+                        . Wellness::class
+                        . ' one WHERE one.athlete = :athlete AND one.day BETWEEN :from AND :until ORDER BY one.day',
+                    )
+                    ->setParameter('athlete', $athlete->asString())
+                    ->setParameter('from', $from->asString())
+                    ->setParameter('until', $until->asString())
+                    ->getResult(),
+            );
+    }
+
+    #[Override]
+    public function weighInsBetween(Person\Id $athlete, Day $from, Day $until): array
     {
         return Type\vec(Type\instance_of(WeighIn::class))
             ->coerce(
@@ -55,9 +73,15 @@ final readonly class Health implements HealthInterface
                         . ' one WHERE one.athlete = :athlete AND one.day BETWEEN :from AND :until ORDER BY one.day',
                     )
                     ->setParameter('athlete', $athlete->asString())
-                    ->setParameter('from', $until->plusDays(-self::DAYS_OF_WEIGHT)->asString())
+                    ->setParameter('from', $from->asString())
                     ->setParameter('until', $until->asString())
                     ->getResult(),
             );
+    }
+
+    #[Override]
+    public function weighIns(Person\Id $athlete, Day $until): array
+    {
+        return $this->weighInsBetween($athlete, $until->plusDays(-self::DAYS_OF_WEIGHT), $until);
     }
 }

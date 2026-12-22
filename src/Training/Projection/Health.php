@@ -18,6 +18,16 @@ interface Health
     public function days(Person\Id $athlete, Day $until): array;
 
     /**
+     * @return list<Wellness> Those from one day to another, oldest first.
+     */
+    public function daysBetween(Person\Id $athlete, Day $from, Day $until): array;
+
+    /**
+     * @return list<WeighIn> Those from one day to another, oldest first.
+     */
+    public function weighInsBetween(Person\Id $athlete, Day $from, Day $until): array;
+
+    /**
      * @return list<WeighIn> Those of the last three months, oldest first.
      */
     public function weighIns(Person\Id $athlete, Day $until): array;

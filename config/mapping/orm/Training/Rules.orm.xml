@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="training_rules" name="Lares\Training\Model\Rules">
+        <unique-constraints>
+            <unique-constraint name="training_rules_version" columns="athlete,version"/>
+        </unique-constraints>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="athlete" column="athlete" type="ulid" nullable="false"/>
+        <field name="version" column="version" type="integer" nullable="false"/>
+        <field name="text" column="content" type="text" nullable="false"/>
+        <field name="reason" column="reason" type="text" nullable="false"/>
+        <field name="writtenAt" column="written_at" type="integer" nullable="false"/>
+    </entity>
+</doctrine-mapping>

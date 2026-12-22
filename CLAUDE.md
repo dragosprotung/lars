@@ -201,8 +201,8 @@ backup) is kept in the infrastructure repository, not here.
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## Training
-- So far the module has its season page, over the models, their rules, their tables and the import that fills them. Garmin is copied; the plan itself is not changed here yet
-- Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
+- The module has the season page, which only shows the plan, and the tools a program changes it with (`Mcp/`). Garmin is copied and never written to
+- Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It leaves the planning rules alone. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
 - JSON from outside is read by `Infrastructure\Fields`, which takes an object's fields one by one and fails on one that is left: a shape of PSL drops what it does not know without a word
 - `/training` is the latest season and `/training/<name>` one of them, for its athlete only: anyone else gets a 404 and has no entry in the frame. `?today=2027-03-01` shows it as on another day, and every link of the page carries that along (`Controller\Asked`)
 - The calendar is FullCalendar, without its Vue part. `assets/training/calendar.ts` holds the library and is loaded by `calendar_controller.ts` only where there is a calendar. It lays out what `/training/<season>/calendar` sends: the items between two days, each drawn by the server (`Calendar\Items`)
@@ -216,6 +216,7 @@ backup) is kept in the infrastructure repository, not here.
 - What Garmin names by a key is put into words by `Words\Steps`; what it has no word for, as an exercise, stays in Garmin's English
 - An athlete (`Model\Athlete`) is a person of the house and is known by that person's id, which is also how everything else names them. It holds every threshold that was measured, of which the latest per metric holds, and the zones
 - A season (`Model\Season`) is an athlete's plan: goals, constraints, phases, a target per week, batches, and its log. Each of these lists but the log is one JSON column and is replaced as a whole. Its sessions and races are aggregates of their own, which name it by its id
+- The rules an athlete is planned for by are a text of their own in the database (`Model\Rules`, table `training_rules`), written for whoever plans and held by nothing. Every change is another version with its reason, and none is ever changed; one that was not written from the newest is refused
 - A model refuses only what can not be true (`Model\Impossible`): an end before its start, a week that does not start on a Monday, two phases or two batches on one day. Whether a plan is wise is not its business: the athlete overrules the rules of training at times
 - A session has a place among those of its day (`position`), since a day can have two of one sport and Garmin's activities are matched to them in that order
 - A session is done by a workout in Garmin or one in Zwift, never both; without one it is a draft. What is said of it by hand is that it was done or that it was skipped, never both, and only where Garmin does not know
@@ -268,7 +269,14 @@ backup) is kept in the infrastructure repository, not here.
 - A new task is the program's own person's unless it names others; an empty list makes it anyone's. It has no date unless one is given
 - `task_done` without a name follows the rule of a box in the list (`Ticking::doer`), and asks who did it when the task is several other people's
 - An argument that is an object, or a list of them, has its schema spelled out with `#[Schema]` (`Drafting::REPEAT`, `Drafting::STEP`): from a doc comment the SDK takes the type and the description, not an object's fields. The SDK checks what a program sends against the schema before the tool runs
-- The tools are tried over their server's address as a program uses them: a token, and one JSON-RPC message a request (`McpTestCase`)
+- Training is at `/mcp/training`. Every tool works on the training of whoever the token acts as (`Mcp\Training`): nobody is named, and another one's id is answered as one that does not exist. The latest season is meant unless a tool is given another's name
+- Training reads with `planning_rules`, `season_get`, `sessions_list`, `session_get`, `health_list` and `log_list`. It changes with `sessions_save`, `season_start`, `season_edit`, `weeks_save`, `batches_save`, `race_add`, `race_edit`, `log_add`, `threshold_add`, `zones_set`, `planning_rules_save` and `garmin_sync`, and takes away with `sessions_remove` and `race_remove`
+- What Training's instructions say is how the tools are used; how an athlete wants to be planned for is in their planning rules
+- One call of a tool of Training is one command, so it is saved whole or not at all, however many sessions are in it
+- The objects Training's tools take are described in `Mcp\Shapes`, and a field that is not in there is refused. `Mcp\Given` reads them: what is left out stays, and null or an empty text takes it away. What is read has the same field names, so it can be given back
+- Weeks are known by their Monday and batches by their name, and those not named stay; goals, phases and each list of the constraints are given whole
+- A session is taken away only by its id, day and title together, so its title is always told as it is stored, an empty one too
+- The tools are tried over their server's address as a program uses them: a token, and one JSON-RPC message a request (`tests/Core/Mcp/Program`)
 - Beyond the tests the server is tried with the protocol's own TypeScript client against the production image, as the screens are with a real browser
 
 ## By the clock

@@ -43,6 +43,13 @@ final class Impossible extends DomainException
         return new self('A time or a distance can not be less than nothing.');
     }
 
+    public static function rulesMovedOn(int $version): self
+    {
+        return new self(
+            'The rules are at version ' . $version . ' by now: read them again, and write the next version from that.',
+        );
+    }
+
     public static function zoneWithoutBounds(string $zone): self
     {
         return new self('The zone "' . $zone . '" has neither a lower nor an upper bound.');
