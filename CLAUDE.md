@@ -27,6 +27,7 @@ backup) is kept in the infrastructure repository, not here.
 - Before it restarts the app, a deploy copies the database into `data/snapshots/` and keeps the newest five; a copy that fails stops the deploy. The nightly backup has the app write one copy to `data/backup/lares.sqlite` first, through the two labels on the app's container in `compose.prod.yaml`
 - In the production container a console command is run as `lares-console <command>`, never as `php bin/console`: it runs as the app's own user, whoever calls it. A file written by root beside the database could lock the app out
 - Plans and working notes are kept in `notes/`, which git ignores
+- What is wanted and not built yet is one list, `TRACKING.md`: a row leaves it when it is built, and a new wish is added to the table it belongs in
 
 ## Comments
 - Comment only what the code cannot say: a workaround, an ordering constraint, something that looks wrong but is not. Prefer none; when one is needed, a line or two
