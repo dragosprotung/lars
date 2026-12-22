@@ -76,7 +76,7 @@ namespace = "@global"
 permit = ["@all"]
 
 [twig.linter]
-version = "3.31"
+version = "3.32"
 # Pulled UX Toolkit recipes, never edited here.
 excludes = ["src/Core/Toolkit/"]
 
