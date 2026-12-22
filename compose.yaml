@@ -64,6 +64,22 @@ services:
     networks:
       - lares
 
+  # The way to Garmin: logs a person in, and runs a Garmin server for each. The toolbox for its Python, too.
+  garmin:
+    build:
+      context: ./garmin
+      target: dev
+    image: lares/garmin-dev
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: ["uvicorn", "lares_garmin.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--reload", "--reload-dir", "lares_garmin"]
+    volumes:
+      - ./garmin:/app
+      - ./tools:/tools:ro
+    tmpfs:
+      - /run/garmin:mode=1777
+    networks:
+      - lares
+
 # Only Caddy has a fixed address, the one /etc/hosts points at.
 # Docker hands out the others from the upper half, so no container ever takes Caddy's.
 # It also lets `docker compose run` work while the services are up: a one-off container would ask for its service's fixed address.

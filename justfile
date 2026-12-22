@@ -12,6 +12,7 @@ export HOST_GID := `id -g`
 
 php := "docker compose run --rm php"
 node := "docker compose run --rm node"
+garmin := "docker compose run --rm garmin"
 
 # Draws an SVG from its input as a square PNG of the given size on its output, in a container that is thrown away.
 rasterize := "docker run --rm -i alpine:3 sh -c 'apk add --quiet --no-cache rsvg-convert >&2 && rsvg-convert --width \"$0\" --height \"$0\" /dev/stdin'"
@@ -41,7 +42,7 @@ default:
 # First-time setup: build the dev image, install the PHP and npm packages, create the database
 [group('dev')]
 setup:
-    docker compose build php
+    docker compose build php garmin
     {{ php }} composer install
     {{ node }} npm install
     just migrate
@@ -107,6 +108,12 @@ tasks-sample:
 remind:
     {{ php }} bin/console tasks:remind
 
+# Lock what garmin/requirements.in asks for, after a change there or for the monthly upgrade, and build it
+[group('dev')]
+garmin-lock:
+    docker run --rm -u {{ HOST_UID }}:{{ HOST_GID }} -e HOME=/tmp -v ./garmin:/garmin -w /garmin ghcr.io/astral-sh/uv:python3.12-trixie-slim sh -c 'uv pip compile -q --upgrade --no-header requirements.in -o requirements.txt && uv pip compile -q --upgrade --no-header requirements-dev.in -o requirements-dev.txt'
+    docker compose build garmin
+
 # What is behind upstream, for the monthly upgrade
 [group('dev')]
 outdated:
@@ -115,7 +122,7 @@ outdated:
 
 # Everything that has to be green before a commit
 [group('check')]
-check: check-php check-twig check-assets test check-compose
+check: check-php check-twig check-assets check-garmin test check-compose
 
 # Mago: format, lint, analyze, and the rule that modules do not use each other. Any finding fails
 [group('check')]
@@ -132,6 +139,11 @@ check-twig:
 check-assets:
     {{ node }} sh -c 'npm run typecheck && npm run lint && npm run format:check'
 
+# The way to Garmin: format, lint and tests of its Python. The tests ask Garmin nothing
+[group('check')]
+check-garmin:
+    {{ garmin }} sh -c 'ruff format --config /tools/Ruff/ruff.toml --check . && ruff check --config /tools/Ruff/ruff.toml . && pytest -c /tools/Pytest/pytest.ini --rootdir /app tests'
+
 # Both compose files parse; the production one with the keys from .env.dist
 [group('check')]
 check-compose:
@@ -145,11 +157,12 @@ check-compose:
 test *args:
     {{ php }} sh -c 'APP_ENV=test APP_DEBUG=0 bin/console cache:clear --no-warmup --quiet && vendor/bin/phpunit {{ args }}'
 
-# Apply what the tools can fix themselves: Mago, the Twig fixer, Oxlint and Oxfmt
+# Apply what the tools can fix themselves: Mago, the Twig fixer, Oxlint, Oxfmt and Ruff
 [group('check')]
 fix:
     {{ php }} sh -c '{{ mago }} lint --fix && {{ mago }} format && {{ twig_cs }} --fix'
     {{ node }} sh -c 'npm run lint:fix && npm run format'
+    {{ garmin }} sh -c 'ruff check --config /tools/Ruff/ruff.toml --fix . && ruff format --config /tools/Ruff/ruff.toml .'
 
 # Build the production image, to prove the Dockerfile
 [group('check')]

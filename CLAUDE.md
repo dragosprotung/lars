@@ -12,16 +12,16 @@ backup) is kept in the infrastructure repository, not here.
 - Tailwind 4 with the shadcn kit of Symfony UX Toolkit, Lucide icons
 - PSL, wherever it has what is needed, in place of PHP's built-in functions and classes: strings, lists, dates, files, hashing, encoding, addresses, JSON. A built-in stays only where PSL has no counterpart or a library asks for PHP's own type, and then the PSL value is converted at the last moment (`->toStdlib()`)
 - The time is asked from `Core\Clock`, never from the system (`Timestamp::now()`, `DateTime::now()`), so a test can set it with Symfony's `ClockSensitiveTrait`. A model does not ask at all: whoever calls it passes the time in
-- Mago formats, lints, analyzes and guards the PHP; Oxlint and Oxfmt the TypeScript; Twig-CS-Fixer and Mago the Twig; PHPUnit tests
+- Mago formats, lints, analyzes and guards the PHP; Oxlint and Oxfmt the TypeScript; Twig-CS-Fixer and Mago the Twig; PHPUnit tests. The little Python there is (`garmin/`) has Ruff and pytest
 
 ## Working here
 - Nothing runs on the host: PHP, Composer, Node and the tests run in containers, through `just` recipes (`just` lists them)
 - Add a recipe for anything that is run more than once
 - `just check` is green before a commit: any finding of any tool fails it. `just fix` applies what the tools can fix
 - A lint finding on correct code is listed in `tools/Mago/lint-baseline.toml` and the code stays as it is; anything not listed there still fails the check
-- Every tool keeps its config in `tools/<Tool>/` (`Mago`, `TwigCS`, `Oxlint`, `Oxfmt`), and the recipes pass it; only `phpunit.xml.dist` and `tsconfig.json` sit in the root
+- Every tool keeps its config in `tools/<Tool>/` (`Mago`, `TwigCS`, `Oxlint`, `Oxfmt`, `Ruff`, `Pytest`), and the recipes pass it; only `phpunit.xml.dist` and `tsconfig.json` sit in the root
 - Development is `https://lares.local`: no published ports, Caddy on `10.114.0.2`, Vite reached through Caddy
-- `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Production is two services of the one image: `app`, which is php-fpm, and `worker`, which runs what is done by the clock. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
+- `compose.yaml` is development and `compose.prod.yaml` is production, with one `Dockerfile` for both. Production is two services of the one image: `app`, which is php-fpm, and `worker`, which runs what is done by the clock. A third, `garmin`, has an image of its own. Its `app` stage copies an explicit list: a new top-level folder the app needs at runtime is added there
 - Deploys and everything on a host are Dragos's: give him the steps
 - `just deploy` ships what is committed to the server named in `.env.deploy` (ignored by git; its keys are in `.env.deploy.dist`), builds the image there and restarts the app; `just server <arguments>` is Docker Compose there. On the server the code is in `code/`, with `.env`, `data/` and `public/` beside it, which no deploy touches
 - Before it restarts the app, a deploy copies the database into `data/snapshots/` and keeps the newest five; a copy that fails stops the deploy. The nightly backup has the app write one copy to `data/backup/lares.sqlite` first, through the two labels on the app's container in `compose.prod.yaml`
@@ -218,6 +218,15 @@ backup) is kept in the infrastructure repository, not here.
 - A season without a start or an end of its own runs from its first session, activity or race to its last race
 - `Model\Garmin\` is what is copied from Garmin and never changed here, only taken over anew: activities and workouts under Garmin's own ids, a day's wellness and weight under the athlete and the day. A workout that is gone from Garmin keeps its last copy and the day it was first missed
 - A JSON column's type extends `Infrastructure\Doctrine\JsonType` and says only how its values are written and read
+
+## The way to Garmin
+- Garmin has no interface for a house like this one, so it is asked through a Garmin server others keep (`garmin_mcp`, a server of the Model Context Protocol), in a container of its own (`garmin/`). Nothing in PHP uses it yet
+- Such a server knows one login. So before it stands a small service of ours in Python (`garmin/lares_garmin`), which logs a person in and runs one server for each. `main.py` says at its top what it can be asked. Everything else belongs in PHP
+- The service asks nobody who they are: in production only Lares is on its network. It keeps nothing on disk
+- A person's login is Lares's to keep. It goes along with every question (`X-Garmin-Login`), and an answer that carries that header brings a renewed one, which has to be kept at once: Garmin takes the old one no more
+- `login_ended` is said only when Garmin refuses to renew the login; Garmin being away is `unreachable`, and then the login may well be good
+- Tools that read or write a file by its path are blocked (`servers.BLOCKED`), since the path would be one in the container. A test reads the server's own list of tools and fails when an update brings another
+- The Garmin server is held at one commit in `garmin/requirements.in`; `just garmin-lock` locks what is asked for there. Its tests ask Garmin nothing
 
 ## What programs ask
 - A program reaches Lares over the Model Context Protocol, through `symfony/mcp-bundle` over `mcp/sdk`. Both are young: the bundle is taken at `dev-main` until it has a stable release, and the lock file holds the commit that was tried

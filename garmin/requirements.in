@@ -1,0 +1,6 @@
+# The Garmin server, held at one commit: what was tried is what a deploy builds.
+# To take a newer one, change the commit and run `just garmin-lock`.
+garmin-mcp @ https://github.com/Taxuspt/garmin_mcp/archive/479a332f621787fc84123039c2abab5f4eb4a993.zip
+httpx
+starlette
+uvicorn

@@ -43,6 +43,7 @@ services:
       services:
         aliases:
           - lares
+      garmin:
 
   # What Lares does by the clock. Every minute it sends the reminders that are due.
   # It ends itself after an hour or once it has grown, and is started again: a long-running PHP process is not kept for good.
@@ -60,9 +61,31 @@ services:
       - ../data:/app/data
     networks:
       - services
+      - garmin
 
-# The network of the server's other services, so Lares reaches them by name.
+  # The way to Garmin: logs a person in, and runs a Garmin server for each person who is.
+  # It asks nobody who they are, so only Lares is on its network. It keeps nothing: the logins are in the database.
+  garmin:
+    build:
+      context: ./garmin
+      target: app
+    image: lares/garmin
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run/garmin:mode=0700,uid=65534,gid=65534
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    dns:
+      - 10.83.1.1
+    networks:
+      - garmin
+
 networks:
+  # Lares and the way to Garmin, and nothing else.
+  garmin:
+  # The network of the server's other services, so Lares reaches them by name.
   services:
     name: ${SERVICES_NETWORK?see .env.dist}
     external: true
