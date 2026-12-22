@@ -43,14 +43,14 @@ final class PeopleTest extends KernelTestCase
         $people = $this->getContainerService(People::class)->all();
 
         self::assertSame(
-            ['Dragos' => 'blue', 'Oana' => 'rose', 'Adara' => 'violet', 'Astrid' => 'teal'],
+            ['Dragos' => 'blue', 'Oana' => 'rose', 'Adara' => 'violet', 'Astrid' => 'teal', 'Cleaning help' => 'green'],
             Dict\map(
                 Dict\reindex($people, static fn(Person $person): string => $person->name()),
                 static fn(Person $person): string => $person->colour()->value,
             ),
         );
         self::assertSame(
-            [true, true, false, false],
+            [true, true, false, false, false],
             Vec\map($people, static fn(Person $person): bool => $person->account() !== null),
         );
     }

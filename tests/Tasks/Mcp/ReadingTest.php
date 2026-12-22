@@ -60,6 +60,7 @@ final class ReadingTest extends McpTestCase
                     ['name' => 'Oana', 'signsIn' => true],
                     ['name' => 'Adara', 'signsIn' => false],
                     ['name' => 'Astrid', 'signsIn' => false],
+                    ['name' => 'Cleaning help', 'signsIn' => false],
                 ],
                 'tags' => [['name' => 'Car', 'colour' => 'blue'], ['name' => 'House', 'colour' => 'green']],
             ],
@@ -189,7 +190,7 @@ final class ReadingTest extends McpTestCase
     {
         yield 'someone nobody knows' => [
             ['whose' => 'Bob'],
-            'Nobody of the house is called "Bob". There are: Dragos, Oana, Adara, Astrid.',
+            'Nobody of the house is called "Bob". There are: Dragos, Oana, Adara, Astrid, Cleaning help.',
         ];
         yield 'a tag there is not' => [['tags' => ['Garden']], 'There is no tag "Garden". There are: Car.'];
         yield 'a day written the house\'s way' => [

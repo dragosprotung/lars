@@ -96,7 +96,7 @@ final class FieldsTest extends KernelTestCase
         $choices = Type\vec(Type\instance_of(ChoiceView::class))->coerce($field->createView()->vars['choices']);
 
         self::assertSame(
-            ['Dragos', 'Oana', 'Adara', 'Astrid'],
+            ['Dragos', 'Oana', 'Adara', 'Astrid', 'Cleaning help'],
             Vec\map($choices, static fn(ChoiceView $choice): string => Type\string()->coerce($choice->label)),
         );
         self::assertSame(['data-colour' => 'rose', 'data-initials' => 'O'], $choices[1]->attr);

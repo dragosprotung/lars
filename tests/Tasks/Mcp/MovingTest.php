@@ -191,7 +191,7 @@ final class MovingTest extends McpTestCase
         self::assertSame([], $this->titlesOf($client, 'Dragos'));
         self::assertNull($this->call($client, 'task_delegate', ['id' => $garage])['delegatedTo']);
         self::assertSame(['Bring the car to the garage'], $this->titlesOf($client, 'Dragos'));
-        self::assertSame('Nobody of the house is called "the garage". There are: Dragos, Oana, Adara, Astrid.', $this->refused(
+        self::assertSame('Nobody of the house is called "the garage". There are: Dragos, Oana, Adara, Astrid, Cleaning help.', $this->refused(
             $client,
             'task_delegate',
             ['id' => $garage, 'to' => 'the garage'],

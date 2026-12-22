@@ -47,7 +47,7 @@ final class StepsTest extends McpTestCase
             'task' => $oven,
             'title' => ' ',
         ]));
-        self::assertSame('Nobody of the house is called "Bob". There are: Dragos, Oana, Adara, Astrid.', $this->refused(
+        self::assertSame('Nobody of the house is called "Bob". There are: Dragos, Oana, Adara, Astrid, Cleaning help.', $this->refused(
             $client,
             'step_add',
             ['task' => $oven, 'title' => 'Dry it', 'person' => 'Bob'],

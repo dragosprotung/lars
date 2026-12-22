@@ -36,7 +36,7 @@ final class QuickAddTest extends ScreenTestCase
             [$this->who('Dragos')->asString()],
             $form->filter('input[name="quick_task[people][]"][checked]')->extract(['value']),
         );
-        self::assertCount(4, $form->filter('.pick-one'));
+        self::assertCount(5, $form->filter('.pick-one'));
         self::assertSame('norender|*', $form->filter('form')->attr('data-model'));
     }
 

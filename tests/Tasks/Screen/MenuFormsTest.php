@@ -77,7 +77,7 @@ final class MenuFormsTest extends ScreenTestCase
             $form->filter('input[name="completion[who]"][checked]')->attr('value'),
         );
         self::assertSame(self::TODAY, $form->filter('input[name="completion[day]"]')->attr('value'));
-        self::assertCount(4, $form->filter('input[name="completion[who]"]'));
+        self::assertCount(5, $form->filter('input[name="completion[who]"]'));
 
         $this->press($client, $form, 'save', [
             'completion.who' => $this->who('Oana')->asString(),

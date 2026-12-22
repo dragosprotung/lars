@@ -213,7 +213,7 @@ final class ChangingTest extends McpTestCase
                 'title' => 'Clean the oven',
                 'steps' => [['title' => 'Spray it'], ['title' => 'Wipe it', 'person' => 'Bob']],
             ],
-            'Nobody of the house is called "Bob". There are: Dragos, Oana, Adara, Astrid.',
+            'Nobody of the house is called "Bob". There are: Dragos, Oana, Adara, Astrid, Cleaning help.',
         ];
         yield 'a step without a title' => [
             ['title' => 'Clean the oven', 'steps' => [['title' => 'Spray it'], ['title' => ' ']]],
