@@ -9,7 +9,6 @@ use Lares\Tasks\Command\AddTag\AddTag;
 use Lares\Tasks\Components\TagForm;
 use Lares\Tasks\Components\TagList;
 use Lares\Tasks\Form\TagDraft;
-use Lares\Tasks\Form\TagDraftType;
 use Lares\Tasks\Model\Tag;
 use Lares\Tasks\Model\Task\Definition;
 use Lares\Tasks\Projection\Tags;
@@ -20,7 +19,6 @@ use Symfony\Component\DomCrawler\Crawler;
 #[CoversClass(TagForm::class)]
 #[CoversClass(TagList::class)]
 #[CoversClass(TagDraft::class)]
-#[CoversClass(TagDraftType::class)]
 final class TagsTest extends ScreenTestCase
 {
     public function testTheTagsHaveAScreenOfTheirOwnWithAFormForEachAndOneForANewTag(): void

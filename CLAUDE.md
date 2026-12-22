@@ -68,7 +68,8 @@ backup) is kept in the infrastructure repository, not here.
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
 
 ## Forms
-- A form is Symfony's Form component on a DTO, checked by Symfony's validator. The DTO is a `final class` with public fields and their constraints; it is filled from the model (`from()`) and makes the command (`changeProfile()`). The form type sits beside it: `Core\Form\User\Profile` and `ProfileType`
+- A form is Symfony's Form component on a DTO, checked by Symfony's validator. The DTO is a `final class` with public fields and their constraints; it is filled from the model (`from()`) and makes the command (`changeProfile()`). It is its own form type where that is a plain list of fields: `#[AsFormType]` on the class and `#[FormField]` on each field (`Tasks\Form\QuickTask`), and the DTO's class is what the form is created with
+- A form whose fields need a closure, a service or an option of the form's own has a form type beside its DTO: `Core\Form\User\Profile` and `ProfileType`. An attribute takes only plain values
 - A form is submitted by a Live Component with `ComponentWithFormTrait`: its action calls `submitForm()`, which answers 422 with the messages when a rule fails, and then sends the DTO's command
 - Every form is drawn by `@Core/form/theme.html.twig`, with the Toolkit's field, input and select
 - The day picker is a component of its own (`Core:Components:DayPicker`), which the theme draws for a form's field and a live component without a form binds to one of its values (`model`)

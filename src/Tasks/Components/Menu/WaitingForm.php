@@ -6,7 +6,6 @@ namespace Lares\Tasks\Components\Menu;
 
 use Lares\Core\Command\Command;
 use Lares\Tasks\Form\Waiting;
-use Lares\Tasks\Form\WaitingType;
 use Override;
 use Symfony\Component\Form\FormInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
@@ -39,7 +38,7 @@ final class WaitingForm extends MenuForm
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(WaitingType::class, $this->waiting());
+        return $this->forms->create(Waiting::class, $this->waiting());
     }
 
     private function waiting(): Waiting

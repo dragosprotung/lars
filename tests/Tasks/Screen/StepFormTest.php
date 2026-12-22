@@ -9,7 +9,6 @@ use Lares\Tasks\Command\AddStep\AddStep;
 use Lares\Tasks\Command\CompleteTask\CompleteTask;
 use Lares\Tasks\Components\Menu\StepForm;
 use Lares\Tasks\Form\StepDraft;
-use Lares\Tasks\Form\StepDraftType;
 use Lares\Tasks\Model\Step;
 use Lares\Tasks\Model\Task;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -19,7 +18,6 @@ use Symfony\Component\DomCrawler\Crawler;
 
 #[CoversClass(StepForm::class)]
 #[CoversClass(StepDraft::class)]
-#[CoversClass(StepDraftType::class)]
 final class StepFormTest extends ScreenTestCase
 {
     public function testAStepIsAddedWithATitleAndMaybeAPersonAndADay(): void

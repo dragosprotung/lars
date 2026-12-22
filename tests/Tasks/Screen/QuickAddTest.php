@@ -7,7 +7,6 @@ namespace Lares\Tests\Tasks\Screen;
 use Lares\Core\Model\Person;
 use Lares\Tasks\Components\QuickAdd;
 use Lares\Tasks\Form\QuickTask;
-use Lares\Tasks\Form\QuickTaskType;
 use Lares\Tasks\Model\Round;
 use Lares\Tasks\Projection\Rounds;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -19,7 +18,6 @@ use Symfony\Component\DomCrawler\Crawler;
 
 #[CoversClass(QuickAdd::class)]
 #[CoversClass(QuickTask::class)]
-#[CoversClass(QuickTaskType::class)]
 final class QuickAddTest extends ScreenTestCase
 {
     public function testTheFormStartsAtTodayAndAtTheOneWhoWrites(): void

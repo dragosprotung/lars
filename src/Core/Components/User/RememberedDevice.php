@@ -8,7 +8,6 @@ use IntlDatePatternGenerator;
 use Lares\Core\Command\CommandBus;
 use Lares\Core\Command\ForgetDevice\ForgetDevice;
 use Lares\Core\Form\User\DeviceName;
-use Lares\Core\Form\User\DeviceNameType;
 use Lares\Core\Infrastructure\Security\DeviceCookie;
 use Lares\Core\Infrastructure\Security\SignedIn;
 use Lares\Core\Model\Device;
@@ -115,7 +114,7 @@ final class RememberedDevice
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(DeviceNameType::class, $this->name);
+        return $this->forms->create(DeviceName::class, $this->name);
     }
 
     private function signedIn(): SignedIn

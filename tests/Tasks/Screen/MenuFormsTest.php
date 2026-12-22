@@ -12,11 +12,9 @@ use Lares\Tasks\Components\Menu\DetailsForm;
 use Lares\Tasks\Components\Menu\MenuForm;
 use Lares\Tasks\Components\Menu\WaitingForm;
 use Lares\Tasks\Form\Completion;
-use Lares\Tasks\Form\CompletionType;
 use Lares\Tasks\Form\Schedule;
 use Lares\Tasks\Form\ScheduleType;
 use Lares\Tasks\Form\Waiting;
-use Lares\Tasks\Form\WaitingType;
 use Lares\Tasks\Model\Repeat;
 use Lares\Tasks\Model\Repeat\Every;
 use Lares\Tasks\Model\Repeat\Unit;
@@ -33,9 +31,7 @@ use Symfony\Component\DomCrawler\Crawler;
 #[CoversClass(DetailsForm::class)]
 #[CoversClass(DateForm::class)]
 #[CoversClass(Waiting::class)]
-#[CoversClass(WaitingType::class)]
 #[CoversClass(Completion::class)]
-#[CoversClass(CompletionType::class)]
 #[CoversClass(Schedule::class)]
 #[CoversClass(ScheduleType::class)]
 #[CoversClass(PersonType::class)]

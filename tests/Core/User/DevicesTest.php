@@ -13,7 +13,6 @@ use Lares\Core\Command\RenameDevice\RenameDeviceHandler;
 use Lares\Core\Components\User\RememberedDevice;
 use Lares\Core\Controller\User\SignOutElsewhereController;
 use Lares\Core\Form\User\DeviceName;
-use Lares\Core\Form\User\DeviceNameType;
 use Lares\Core\Infrastructure\Projection\Devices;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psl\Json;
@@ -22,7 +21,6 @@ use Psl\Str;
 #[CoversClass(RememberedDevice::class)]
 #[CoversClass(SignOutElsewhereController::class)]
 #[CoversClass(DeviceName::class)]
-#[CoversClass(DeviceNameType::class)]
 #[CoversClass(Devices::class)]
 #[CoversClass(RenameDeviceHandler::class)]
 #[CoversClass(ForgetDeviceHandler::class)]

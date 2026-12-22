@@ -14,7 +14,6 @@ use Lares\Tasks\Components\FilterSave;
 use Lares\Tasks\Components\Overview;
 use Lares\Tasks\Components\Overview\Finding;
 use Lares\Tasks\Form\FilterDraft;
-use Lares\Tasks\Form\FilterDraftType;
 use Lares\Tasks\Model\Filter;
 use Lares\Tasks\Model\Filter\Conditions;
 use Lares\Tasks\Model\Tag;
@@ -28,7 +27,6 @@ use Symfony\Component\DomCrawler\Crawler;
 #[CoversClass(Finding::class)]
 #[CoversClass(FilterSave::class)]
 #[CoversClass(FilterDraft::class)]
-#[CoversClass(FilterDraftType::class)]
 #[CoversClass(DayPicker::class)]
 final class FindingTest extends ScreenTestCase
 {

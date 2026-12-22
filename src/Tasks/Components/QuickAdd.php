@@ -9,7 +9,6 @@ use Lares\Core\Command\CommandBus;
 use Lares\Core\Infrastructure\Security\SignedIn;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Tasks\Form\QuickTask;
-use Lares\Tasks\Form\QuickTaskType;
 use Lares\Tasks\Model\Task;
 use Override;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -68,7 +67,7 @@ final class QuickAdd
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(QuickTaskType::class, $this->task);
+        return $this->forms->create(QuickTask::class, $this->task);
     }
 
     private function blank(): QuickTask

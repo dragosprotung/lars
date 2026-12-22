@@ -10,7 +10,6 @@ use Lares\Core\Command\CommandBus;
 use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Person;
 use Lares\Tasks\Form\Completion;
-use Lares\Tasks\Form\CompletionType;
 use Lares\Tasks\Projection\Rounds;
 use Override;
 use Psl\Iter;
@@ -59,7 +58,7 @@ final class DetailsForm extends MenuForm
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(CompletionType::class, $this->completion());
+        return $this->forms->create(Completion::class, $this->completion());
     }
 
     // It starts as done today, by whoever looks when the round is theirs or anyone's, and otherwise by its first person.

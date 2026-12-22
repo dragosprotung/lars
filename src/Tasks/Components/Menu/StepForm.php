@@ -8,7 +8,6 @@ use Lares\Core\Command\Command;
 use Lares\Tasks\Command\ArrangeSteps\ArrangeSteps;
 use Lares\Tasks\Command\RemoveStep\RemoveStep;
 use Lares\Tasks\Form\StepDraft;
-use Lares\Tasks\Form\StepDraftType;
 use Lares\Tasks\Model\Step;
 use Override;
 use Psl\Iter;
@@ -92,7 +91,7 @@ final class StepForm extends MenuForm
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(StepDraftType::class, $this->draft());
+        return $this->forms->create(StepDraft::class, $this->draft());
     }
 
     // The step changes places with the one above or below it; the sheet stays open, to move it further.

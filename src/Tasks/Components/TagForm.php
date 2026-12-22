@@ -7,7 +7,6 @@ namespace Lares\Tasks\Components;
 use Lares\Core\Command\CommandBus;
 use Lares\Tasks\Command\RemoveTag\RemoveTag;
 use Lares\Tasks\Form\TagDraft;
-use Lares\Tasks\Form\TagDraftType;
 use Lares\Tasks\Model\Tag;
 use Lares\Tasks\Projection\Tags;
 use Override;
@@ -93,7 +92,7 @@ final class TagForm
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(TagDraftType::class, $this->draft());
+        return $this->forms->create(TagDraft::class, $this->draft());
     }
 
     // Two tags of one name could not be told apart. The form says so at the name, as it does for any other rule.

@@ -10,7 +10,6 @@ use Lares\Core\Model\Person;
 use Lares\Tasks\Command\SaveFilter\SaveFilter;
 use Lares\Tasks\Components\Overview\Finding;
 use Lares\Tasks\Form\FilterDraft;
-use Lares\Tasks\Form\FilterDraftType;
 use Lares\Tasks\Model\Filter;
 use Override;
 use Psl\Type;
@@ -90,7 +89,7 @@ final class FilterSave
     #[Override]
     protected function instantiateForm(): FormInterface
     {
-        return $this->forms->create(FilterDraftType::class, $this->draft);
+        return $this->forms->create(FilterDraft::class, $this->draft);
     }
 
     // The name is sent with the form and not as it is typed: the overview around it is drawn again often enough.
