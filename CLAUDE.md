@@ -42,7 +42,7 @@ backup) is kept in the infrastructure repository, not here.
 - Never `private(set)`: a class is one of the two above
 
 ## Modules
-- One namespace per module under `Lares\`: `Core`, `Home`, `Tasks`. A module depends on `Core`, never on another module, and `Core` on none
+- One namespace per module under `Lares\`: `Core`, `Home`, `Tasks`, `Training`. A module depends on `Core`, never on another module, and `Core` on none
 - A module is laid out by DDD and CQRS, with its screens beside that:
   - `Model/`: aggregates, value objects and domain events. A model knows PHP, PSL and other models, and nothing else. The one exception is a list of an aggregate's parts, which is a `Doctrine\Common\Collections\Collection`: the one kind of list Doctrine can fill. Nothing else of Doctrine is used in a model
   - `Repository/`: the interfaces that load and store aggregates
@@ -98,7 +98,7 @@ backup) is kept in the infrastructure repository, not here.
 - `good`, `bad` and `warn` (green, red, amber) only ever mean up, down or overdue, and soon. No colour comes from the daily photo
 - A person and a tag are told apart by one of ten named colours (`Core\Model\Colour`). An element that carries `data-colour` gets it as `--c`; each is dark enough for white letters
 - What every module draws the same way is in `assets/styles/parts.css`: the colours, the avatar (`Core:Components:Avatar`, a person's initials on their colour), things to press on or off, the day picker, the sheet, the message
-- Tasks is drawn as the sketches of the look have it (`assets/styles/tasks.css`): hairlines in place of boxes, plain words with a sign in place of chips, and orange only for the tick
+- Tasks has a way of its own to be drawn (`assets/styles/tasks.css`): hairlines in place of boxes, plain words with a sign in place of chips, and orange only for the tick
 - Geist is the text face, Bricolage Grotesque the one for headings (`font-heading`), Geist Mono the one for dates and counts (`font-mono tabular-nums`); all three are bundled from their packages
 - Glass (`glass`, `glass-ink`) is for what floats over the content and lets it show through: a bar, a sheet, a menu, a message. Nothing that sits in the page itself is glass
 - Dark follows the device
@@ -197,6 +197,16 @@ backup) is kept in the infrastructure repository, not here.
 - Notes are Markdown, drawn by `markdown_to_html` with the rules in `config/packages/twig.php`: HTML typed into a note is shown as text, and a link leads only where a web address can
 - The list and the open task tell each other of a change with `tasks:changed`, each naming the other, so neither draws itself twice
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
+
+## Training
+- So far the module is its models and their tables: nothing shows them or fills them yet
+- An athlete (`Model\Athlete`) is a person of the house and is known by that person's id, which is also how everything else names them. It holds every threshold that was measured, of which the latest per metric holds, and the zones
+- A season (`Model\Season`) is an athlete's plan: goals, constraints, phases, a target per week, batches, and its log. Each of these lists but the log is one JSON column and is replaced as a whole. Its sessions and races are aggregates of their own, which name it by its id
+- A model refuses only what can not be true (`Model\Impossible`): an end before its start, a week that does not start on a Monday, two phases or two batches on one day. Whether a plan is wise is not its business: the athlete overrules the rules of training at times
+- A session has a place among those of its day (`position`), since a day can have two of one sport and Garmin's activities are matched to them in that order
+- A session is done by a workout in Garmin or one in Zwift, never both; without one it is a draft. What is said of it by hand is that it was done or that it was skipped, never both, and only where Garmin does not know
+- `Model\Garmin\` is what is copied from Garmin and never changed here, only taken over anew: activities and workouts under Garmin's own ids, a day's wellness and weight under the athlete and the day. A workout that is gone from Garmin keeps its last copy and the day it was first missed
+- A JSON column's type extends `Infrastructure\Doctrine\JsonType` and says only how its values are written and read
 
 ## What programs ask
 - A program reaches Lares over the Model Context Protocol, through `symfony/mcp-bundle` over `mcp/sdk`. Both are young: the bundle is taken at `dev-main` until it has a stable release, and the lock file holds the commit that was tried

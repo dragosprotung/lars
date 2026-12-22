@@ -181,6 +181,36 @@ message = "Class has too many properties."
 count = 1
 
 [[issues]]
+file = "src/Training/Model/Race.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Training/Model/Race.php"
+code = "too-many-properties"
+message = "Class has too many properties."
+count = 1
+
+[[issues]]
+file = "src/Training/Model/Season.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Training/Model/Session.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Training/Model/Session.php"
+code = "too-many-properties"
+message = "Class has too many properties."
+count = 1
+
+[[issues]]
 file = "tests/Core/SignIn/SignInTest.php"
 code = "no-literal-password"
 message = "Literal passwords or sensitive data should not be stored in code."

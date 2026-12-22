@@ -8,6 +8,16 @@ use Lares\Core\Infrastructure\Doctrine\UlidType;
 use Lares\Tasks\Infrastructure\Doctrine\ConditionsType;
 use Lares\Tasks\Infrastructure\Doctrine\RemindersType;
 use Lares\Tasks\Infrastructure\Doctrine\RepeatType;
+use Lares\Training\Infrastructure\Doctrine\BatchesType;
+use Lares\Training\Infrastructure\Doctrine\ConstraintsType;
+use Lares\Training\Infrastructure\Doctrine\CourseType;
+use Lares\Training\Infrastructure\Doctrine\GoalsType;
+use Lares\Training\Infrastructure\Doctrine\PhasesType;
+use Lares\Training\Infrastructure\Doctrine\ReadingsType;
+use Lares\Training\Infrastructure\Doctrine\StepsType;
+use Lares\Training\Infrastructure\Doctrine\ThresholdsType;
+use Lares\Training\Infrastructure\Doctrine\WeeksType;
+use Lares\Training\Infrastructure\Doctrine\ZonesType;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 return App::config([
@@ -23,6 +33,16 @@ return App::config([
                 RepeatType::NAME => RepeatType::class,
                 RemindersType::NAME => RemindersType::class,
                 ConditionsType::NAME => ConditionsType::class,
+                BatchesType::NAME => BatchesType::class,
+                ConstraintsType::NAME => ConstraintsType::class,
+                CourseType::NAME => CourseType::class,
+                GoalsType::NAME => GoalsType::class,
+                PhasesType::NAME => PhasesType::class,
+                ReadingsType::NAME => ReadingsType::class,
+                StepsType::NAME => StepsType::class,
+                ThresholdsType::NAME => ThresholdsType::class,
+                WeeksType::NAME => WeeksType::class,
+                ZonesType::NAME => ZonesType::class,
             ],
         ],
         'orm' => [
@@ -47,6 +67,12 @@ return App::config([
                     'is_bundle' => false,
                     'dir' => '%kernel.project_dir%/config/mapping/orm/Tasks',
                     'prefix' => 'Lares\Tasks\Model',
+                ],
+                'Training' => [
+                    'type' => 'xml',
+                    'is_bundle' => false,
+                    'dir' => '%kernel.project_dir%/config/mapping/orm/Training',
+                    'prefix' => 'Lares\Training\Model',
                 ],
             ],
         ],

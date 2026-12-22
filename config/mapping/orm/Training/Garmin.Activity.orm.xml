@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="training_activity" name="Lares\Training\Model\Garmin\Activity">
+        <indexes>
+            <index name="training_activity_athlete" columns="athlete,started_on"/>
+        </indexes>
+
+        <id name="id" column="id" type="bigint">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="athlete" column="athlete" type="ulid" nullable="false"/>
+        <field name="day" column="started_on" type="day" nullable="false"/>
+        <field name="start" column="started_at" type="clock_time" nullable="true"/>
+        <field name="type" column="garmin_type" type="string" length="60" nullable="false"/>
+        <field name="sport" column="sport" type="string" length="10" enum-type="Lares\Training\Model\Sport" nullable="false"/>
+        <field name="name" column="name" type="string" length="200" nullable="false"/>
+        <field name="race" column="race" type="boolean" nullable="false"/>
+        <field name="minutes" column="minutes" type="float" nullable="false"/>
+        <field name="km" column="km" type="float" nullable="true"/>
+        <field name="heartRate" column="heart_rate" type="integer" nullable="true"/>
+        <field name="load" column="training_load" type="float" nullable="true"/>
+    </entity>
+</doctrine-mapping>

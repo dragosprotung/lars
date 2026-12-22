@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="training_workout" name="Lares\Training\Model\Garmin\Workout">
+        <indexes>
+            <index name="training_workout_athlete" columns="athlete"/>
+        </indexes>
+
+        <id name="id" column="id" type="bigint">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="athlete" column="athlete" type="ulid" nullable="false"/>
+        <field name="name" column="name" type="string" length="200" nullable="false"/>
+        <field name="sport" column="sport" type="string" length="60" nullable="false"/>
+        <field name="updated" column="updated" type="string" length="40" nullable="false"/>
+        <field name="description" column="description" type="text" nullable="false"/>
+        <field name="metres" column="metres" type="float" nullable="true"/>
+        <field name="seconds" column="seconds" type="float" nullable="true"/>
+        <field name="poolMetres" column="pool_metres" type="float" nullable="true"/>
+        <field name="steps" column="steps" type="training_steps" nullable="false"/>
+        <field name="removed" column="missed_since" type="day" nullable="true"/>
+    </entity>
+</doctrine-mapping>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="training_session" name="Lares\Training\Model\Session">
+        <indexes>
+            <index name="training_session_season" columns="season,planned_on"/>
+        </indexes>
+
+        <id name="id" column="id" type="ulid">
+            <generator strategy="NONE"/>
+        </id>
+
+        <field name="season" column="season" type="ulid" nullable="false"/>
+        <field name="day" column="planned_on" type="day" nullable="false"/>
+        <field name="position" column="position" type="integer" nullable="false"/>
+        <field name="sport" column="sport" type="string" length="10" enum-type="Lares\Training\Model\Sport" nullable="false"/>
+        <field name="title" column="title" type="string" length="200" nullable="false"/>
+        <field name="plannedMinutes" column="planned_minutes" type="float" nullable="true"/>
+        <field name="plannedKm" column="planned_km" type="float" nullable="true"/>
+        <field name="garminWorkout" column="garmin_workout" type="bigint" nullable="true"/>
+        <field name="zwiftWorkout" column="zwift_workout" type="string" length="200" nullable="true"/>
+        <field name="zwiftUrl" column="zwift_url" type="text" nullable="false"/>
+        <field name="notes" column="notes" type="text" nullable="false"/>
+        <field name="doneMinutes" column="done_minutes" type="float" nullable="true"/>
+        <field name="doneKm" column="done_km" type="float" nullable="true"/>
+        <field name="doneHeartRate" column="done_heart_rate" type="integer" nullable="true"/>
+        <field name="doneActivity" column="done_activity" type="bigint" nullable="true"/>
+        <field name="skipped" column="skipped" type="boolean" nullable="false"/>
+    </entity>
+</doctrine-mapping>

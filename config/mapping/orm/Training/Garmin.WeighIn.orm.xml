@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd"
+>
+    <entity table="training_weight" name="Lares\Training\Model\Garmin\WeighIn">
+        <id name="athlete" column="athlete" type="ulid"/>
+        <id name="day" column="day" type="string" length="10"/>
+
+        <field name="kg" column="kg" type="float" nullable="false"/>
+        <field name="bodyFat" column="body_fat" type="float" nullable="true"/>
+        <field name="source" column="source" type="string" length="40" nullable="false"/>
+    </entity>
+</doctrine-mapping>
