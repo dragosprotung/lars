@@ -14,6 +14,7 @@ use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psl\Type;
 use Psl\Vec;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -52,6 +53,24 @@ final class NavigationTest extends TestCase
         self::assertSame(['home', 'tasks'], $routes(new Navigation($providers, new RequestStack(), self::signedIn())));
     }
 
+    public function testAModuleWithNothingForTheReaderIsNotListed(): void
+    {
+        $nothing = new readonly class implements Provider {
+            #[Override]
+            public function entry(): ?Entry
+            {
+                return null;
+            }
+        };
+        $navigation = new Navigation(
+            [$nothing, self::provider('tasks', position: 1)],
+            new RequestStack(),
+            self::signedIn(),
+        );
+
+        self::assertSame(['tasks'], Vec\map($navigation->entries(), static fn(Entry $entry): string => $entry->route));
+    }
+
     /**
      * @return iterable<string, array{string, bool}>
      */
@@ -75,7 +94,9 @@ final class NavigationTest extends TestCase
 
         self::assertSame(
             $current,
-            new Navigation([$provider], $requests, new TokenStorage())->isCurrent($provider->entry()),
+            new Navigation([$provider], $requests, new TokenStorage())->isCurrent(
+                Type\instance_of(Entry::class)->assert($provider->entry()),
+            ),
         );
     }
 

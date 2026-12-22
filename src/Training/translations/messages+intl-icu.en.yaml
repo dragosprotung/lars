@@ -1,0 +1,109 @@
+training:
+    navigation: Training
+    title: Training
+    season: "Season {name}"
+    seasons: Seasons
+    no_season: There is no season yet.
+    as_on: "As on {day}"
+    calendar:
+        today: Today
+        earlier: Earlier
+        later: Later
+        view: What the calendar shows
+        twoWeeks: 2 weeks
+        dayGridMonth: Month
+        listMonth: List
+        listWeek: List
+        failed: The calendar could not be loaded.
+    legend:
+        ready: Garmin or Zwift workout
+        draft: Draft
+        done: Done
+    sport:
+        swim: Swim
+        bike: Bike
+        run: Run
+        strength: Strength
+        mobility: Mobility
+        other: Other
+    discipline:
+        tri: Triathlon
+        duathlon: Duathlon
+        aquathlon: Aquathlon
+        run: Run
+        bike: Bike race
+        swim: Swim
+        other: Race
+    status:
+        done: Done
+        extra: Extra
+        skipped: Skipped
+        missed: Missed
+        today: Today
+        planned: Planned
+    week:
+        number: "KW {week}"
+        number_whole: "Calendar week {week}"
+        of_batch: "week {week}/{weeks}"
+        batch: "{batch} ({status, select, draft {draft} fixed {fixed} other {done}}) · week {week} of {weeks}"
+        target: "Target: {hours} h · {type}"
+        phase: "Phase: {phase}"
+        type:
+            load: load
+            recovery: easy
+            test: test
+            taper: taper
+            race: race
+            recovery-after-race: recovery
+    race:
+        unconfirmed: Its day is not announced yet
+        unconfirmed_short: to be confirmed
+        start: "Start at {time}"
+        goal: "Goal: {goal}"
+        signed_up: Signed up
+        not_signed_up: Not signed up yet
+        sign_up: "Sign up: {race}"
+        sign_up_on: "Sign up for {race} on {day}"
+    session:
+        label: Session
+        close: Close
+        planned: Planned
+        done: Done
+        activity: Activity
+        notes: Notes
+        draft: Draft
+        draft_whole: "Draft: no workout yet"
+        garmin_workout: Garmin workout
+        zwift_workout: Zwift workout
+        garmin_activity: Garmin activity
+        heart_rate: "HR {beats, number, integer}"
+        load: "load {load}"
+        pool: "{metres} m pool"
+        removed: "Removed from Garmin, missed since {day}"
+        its_page: Its page
+        no_copy: "The Garmin workout {id} has not been copied yet."
+    step:
+        type:
+            warmup: Warm-up
+            cooldown: Cool-down
+            rest: Rest
+            recovery: Recovery
+            interval: Work
+            main: Main
+        stroke:
+            free: freestyle
+            any_stroke: any stroke
+            backstroke: backstroke
+            breaststroke: breaststroke
+            butterfly: butterfly
+            drill: drill
+            individual_medley: medley
+            mixed: mixed
+        until_lap: until the lap button
+        reps: "{count, plural, one {# rep} other {# reps}}"
+        skip_last_rest: no rest after the last
+        intensity: "intensity {level}"
+        heart_rate: "HR {range}"
+        heart_rate_zone: "HR zone {zone}"
+        power_zone: "power zone {zone}"
+        cadence: "{range} rpm"

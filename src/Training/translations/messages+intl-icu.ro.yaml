@@ -1,0 +1,109 @@
+training:
+    navigation: Antrenament
+    title: Antrenament
+    season: "Sezonul {name}"
+    seasons: Sezoane
+    no_season: Încă nu există niciun sezon.
+    as_on: "Ca în {day}"
+    calendar:
+        today: Astăzi
+        earlier: Înapoi
+        later: Înainte
+        view: Ce arată calendarul
+        twoWeeks: 2 săptămâni
+        dayGridMonth: Luna
+        listMonth: Listă
+        listWeek: Listă
+        failed: Calendarul nu a putut fi încărcat.
+    legend:
+        ready: Antrenament în Garmin sau Zwift
+        draft: Schiță
+        done: Făcut
+    sport:
+        swim: Înot
+        bike: Bicicletă
+        run: Alergare
+        strength: Forță
+        mobility: Mobilitate
+        other: Altele
+    discipline:
+        tri: Triatlon
+        duathlon: Duatlon
+        aquathlon: Acvatlon
+        run: Alergare
+        bike: Cursă de ciclism
+        swim: Înot
+        other: Cursă
+    status:
+        done: Făcut
+        extra: În plus
+        skipped: Sărit
+        missed: Ratat
+        today: Astăzi
+        planned: Planificat
+    week:
+        number: "S{week}"
+        number_whole: "Săptămâna {week}"
+        of_batch: "săptămâna {week}/{weeks}"
+        batch: "{batch} ({status, select, draft {schiță} fixed {stabilit} other {încheiat}}) · săptămâna {week} din {weeks}"
+        target: "Țintă: {hours} h · {type}"
+        phase: "Faza: {phase}"
+        type:
+            load: încărcare
+            recovery: ușoară
+            test: teste
+            taper: reducere
+            race: cursă
+            recovery-after-race: recuperare
+    race:
+        unconfirmed: Data nu este încă anunțată
+        unconfirmed_short: de confirmat
+        start: "Start la {time}"
+        goal: "Obiectiv: {goal}"
+        signed_up: Înscris
+        not_signed_up: Încă neînscris
+        sign_up: "Înscriere: {race}"
+        sign_up_on: "Înscriere la {race}, {day}"
+    session:
+        label: Antrenament
+        close: Închide
+        planned: Planificat
+        done: Făcut
+        activity: Activitate
+        notes: Note
+        draft: Schiță
+        draft_whole: "Schiță: încă fără antrenament"
+        garmin_workout: Antrenament în Garmin
+        zwift_workout: Antrenament în Zwift
+        garmin_activity: Activitate în Garmin
+        heart_rate: "puls {beats, number, integer}"
+        load: "încărcare {load}"
+        pool: "bazin de {metres} m"
+        removed: "Șters din Garmin, lipsește din {day}"
+        its_page: Pagina lui
+        no_copy: "Antrenamentul Garmin {id} nu a fost încă copiat."
+    step:
+        type:
+            warmup: Încălzire
+            cooldown: Revenire
+            rest: Pauză
+            recovery: Recuperare
+            interval: Efort
+            main: Principal
+        stroke:
+            free: liber
+            any_stroke: orice stil
+            backstroke: spate
+            breaststroke: bras
+            butterfly: fluture
+            drill: exercițiu tehnic
+            individual_medley: mixt individual
+            mixed: mixt
+        until_lap: până la butonul de tură
+        reps: "{count, plural, one {# repetare} few {# repetări} other {# de repetări}}"
+        skip_last_rest: fără pauză după ultima
+        intensity: "intensitate {level}"
+        heart_rate: "puls {range}"
+        heart_rate_zone: "zona de puls {zone}"
+        power_zone: "zona de putere {zone}"
+        cadence: "{range} rpm"

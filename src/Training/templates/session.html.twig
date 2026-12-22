@@ -1,0 +1,56 @@
+{# What opens over the season: one session, or nothing until one is pressed. #}
+<turbo-frame id="training-shown" data-training-target="shown">
+    {% if shown %}
+        {% set entry = shown.entry %}
+        {% set measures = shown.measures %}
+        <article class="training-shown" data-colour="{{ shown.signs.colour(entry.sport).value }}">
+            <header>
+                <h2 class="training-shown-title">
+                    <twig:ux:icon name="{{ shown.signs.sport(entry.sport) }}" aria-label="{{ ('training.sport.' ~ entry.sport.value)|trans }}" />
+                    {{ shown.title }}
+                </h2>
+                <p class="training-shown-when">
+                    {{ shown.dates.long(entry.day) }} ·
+                    <twig:ux:icon name="{{ shown.signs.status(entry.status) }}" aria-hidden="true" />
+                    {{ ('training.status.' ~ entry.status.value)|trans }}
+                    {%- if entry.draft and entry.planned %} · {{ 'training.session.draft'|trans }}{% endif %}
+                </p>
+            </header>
+
+            <dl class="training-facts">
+                {% if entry.planned %}
+                    <dt>{{ 'training.session.planned'|trans }}</dt>
+                    <dd>{{ measures.amount(entry.planned, entry.sport) }}</dd>
+                {% endif %}
+                {% if entry.done %}
+                    <dt>{{ 'training.session.done'|trans }}</dt>
+                    <dd>
+                        {{- measures.amount(entry.done.amount, entry.sport) -}}
+                        {%- if entry.done.heartRate %} · {{ 'training.session.heart_rate'|trans({beats: entry.done.heartRate}) }}{% endif -%}
+                        {%- if entry.activity and entry.activity.effort.load %} · {{ 'training.session.load'|trans({load: measures.number(entry.activity.effort.load, 0)}) }}{% endif -%}
+                    </dd>
+                {% endif %}
+                {% if entry.done and entry.done.activity %}
+                    <dt>{{ 'training.session.activity'|trans }}</dt>
+                    <dd class="training-linked">
+                        <span>
+                            {{- entry.activity.kind.name|default('training.session.garmin_activity'|trans) -}}
+                            {%- if entry.activity and entry.activity.start %} · {{ entry.activity.start.asString() }}{% endif -%}
+                        </span>
+                        <a class="training-out" href="https://connect.garmin.com/modern/activity/{{ entry.done.activity }}" target="_blank" rel="noopener">Garmin Connect <twig:ux:icon name="lucide:external-link" /></a>
+                    </dd>
+                {% endif %}
+                {% if entry.session and entry.session.definition.notes %}
+                    <dt>{{ 'training.session.notes'|trans }}</dt>
+                    <dd>{{ entry.session.definition.notes }}</dd>
+                {% endif %}
+            </dl>
+
+            {% if shown.planned_workout %}
+                <section class="training-workout">
+                    {{ include(shown.planned_workout.name is defined ? '@Training/session/zwift.html.twig' : '@Training/session/garmin.html.twig') }}
+                </section>
+            {% endif %}
+        </article>
+    {% endif %}
+</turbo-frame>

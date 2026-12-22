@@ -10,5 +10,6 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 #[AutoconfigureTag]
 interface Provider
 {
-    public function entry(): Entry;
+    // Null when the module has nothing for whoever is looking.
+    public function entry(): ?Entry;
 }

@@ -1,0 +1,9 @@
+<span class="training-race" title="{{ tip }}">
+    <span class="training-item-title">
+        <twig:ux:icon name="lucide:flag" />
+        {{ race.event.name }}
+        <b class="training-priority" data-priority="{{ race.aim.priority.value }}">{{ race.aim.priority.value }}</b>
+        {% if not race.event.confirmed %}<small>{{ 'training.race.unconfirmed_short'|trans }}</small>{% endif %}
+    </span>
+    <span class="training-item-more">{{ race.event.distance ?: ('training.discipline.' ~ race.event.discipline.value)|trans }}</span>
+</span>

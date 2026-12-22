@@ -1,0 +1,109 @@
+training:
+    navigation: Training
+    title: Training
+    season: "Saison {name}"
+    seasons: Saisons
+    no_season: Es gibt noch keine Saison.
+    as_on: "Stand vom {day}"
+    calendar:
+        today: Heute
+        earlier: Zurück
+        later: Weiter
+        view: Was der Kalender zeigt
+        twoWeeks: 2 Wochen
+        dayGridMonth: Monat
+        listMonth: Liste
+        listWeek: Liste
+        failed: Der Kalender konnte nicht geladen werden.
+    legend:
+        ready: Workout in Garmin oder Zwift
+        draft: Entwurf
+        done: Erledigt
+    sport:
+        swim: Schwimmen
+        bike: Rad
+        run: Laufen
+        strength: Kraft
+        mobility: Mobilität
+        other: Anderes
+    discipline:
+        tri: Triathlon
+        duathlon: Duathlon
+        aquathlon: Aquathlon
+        run: Lauf
+        bike: Radrennen
+        swim: Schwimmen
+        other: Wettkampf
+    status:
+        done: Erledigt
+        extra: Extra
+        skipped: Ausgelassen
+        missed: Verpasst
+        today: Heute
+        planned: Geplant
+    week:
+        number: "KW {week}"
+        number_whole: "Kalenderwoche {week}"
+        of_batch: "Woche {week}/{weeks}"
+        batch: "{batch} ({status, select, draft {Entwurf} fixed {fest} other {erledigt}}) · Woche {week} von {weeks}"
+        target: "Ziel: {hours} h · {type}"
+        phase: "Phase: {phase}"
+        type:
+            load: Belastung
+            recovery: locker
+            test: Test
+            taper: Tapering
+            race: Wettkampf
+            recovery-after-race: Erholung
+    race:
+        unconfirmed: Der Termin steht noch nicht fest
+        unconfirmed_short: noch offen
+        start: "Start um {time}"
+        goal: "Ziel: {goal}"
+        signed_up: Angemeldet
+        not_signed_up: Noch nicht angemeldet
+        sign_up: "Anmelden: {race}"
+        sign_up_on: "Anmelden für {race} am {day}"
+    session:
+        label: Einheit
+        close: Schließen
+        planned: Geplant
+        done: Erledigt
+        activity: Aktivität
+        notes: Notizen
+        draft: Entwurf
+        draft_whole: "Entwurf: noch ohne Workout"
+        garmin_workout: Garmin-Workout
+        zwift_workout: Zwift-Workout
+        garmin_activity: Garmin-Aktivität
+        heart_rate: "Puls {beats, number, integer}"
+        load: "Belastung {load}"
+        pool: "{metres}-m-Becken"
+        removed: "Aus Garmin gelöscht, fehlt seit {day}"
+        its_page: Zur Seite
+        no_copy: "Das Garmin-Workout {id} wurde noch nicht kopiert."
+    step:
+        type:
+            warmup: Aufwärmen
+            cooldown: Abwärmen
+            rest: Pause
+            recovery: Erholung
+            interval: Belastung
+            main: Hauptteil
+        stroke:
+            free: Kraul
+            any_stroke: beliebiger Stil
+            backstroke: Rücken
+            breaststroke: Brust
+            butterfly: Schmetterling
+            drill: Technikübung
+            individual_medley: Lagen
+            mixed: gemischt
+        until_lap: bis zur Rundentaste
+        reps: "{count, plural, one {# Wiederholung} other {# Wiederholungen}}"
+        skip_last_rest: keine Pause nach der letzten
+        intensity: "Intensität {level}"
+        heart_rate: "Puls {range}"
+        heart_rate_zone: "Pulszone {zone}"
+        power_zone: "Leistungszone {zone}"
+        cadence: "{range} U/min"

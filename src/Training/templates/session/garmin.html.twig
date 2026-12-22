@@ -1,0 +1,24 @@
+{% if shown.workout %}
+    {% set content = shown.workout.content %}
+    <div class="training-linked">
+        <h3>
+            {{ content.name }}
+            <small>
+                {%- if content.metres %} · {{ measures.distance(content.metres / 1000, entry.sport) }}{% endif -%}
+                {%- if content.seconds %} · {{ measures.time(content.seconds / 60) }}{% endif -%}
+                {%- if content.poolMetres %} · {{ 'training.session.pool'|trans({metres: measures.number(content.poolMetres)}) }}{% endif -%}
+            </small>
+        </h3>
+        {% if shown.workout.removed %}
+            <small>{{ 'training.session.removed'|trans({day: shown.dates.long(shown.workout.removed)}) }}</small>
+        {% else %}
+            <a class="training-out" href="https://connect.garmin.com/modern/workout/{{ shown.workout.id }}" target="_blank" rel="noopener">Garmin Connect <twig:ux:icon name="lucide:external-link" /></a>
+        {% endif %}
+    </div>
+    {% if content.description %}
+        <p class="training-small">{{ content.description }}</p>
+    {% endif %}
+    {{ include('@Training/session/steps.html.twig', {steps: shown.steps}, with_context: false) }}
+{% else %}
+    <p class="training-small">{{ 'training.session.no_copy'|trans({id: shown.planned_workout.id ~ ''}) }}</p>
+{% endif %}

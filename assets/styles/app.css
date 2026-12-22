@@ -8,6 +8,7 @@
 @import "./frame.css";
 @import "./home.css";
 @import "./tasks.css";
+@import "./training.css";
 
 @source "../../src";
 @source "../controllers";

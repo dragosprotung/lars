@@ -1,0 +1,22 @@
+<ol class="training-steps">
+    {% for step in steps %}
+        {% if step.steps %}
+            <li class="training-repeat">
+                <p>
+                    <b>{{ step.times }}×</b>
+                    {% if step.skipLastRest %}<small>· {{ 'training.step.skip_last_rest'|trans }}</small>{% endif %}
+                </p>
+                {{ include('@Training/session/steps.html.twig', {steps: step.steps}, with_context: false) }}
+            </li>
+        {% else %}
+            <li class="training-step" data-kind="{{ step.kind }}">
+                <small>{{ step.label }}</small>
+                <div>
+                    <span>{{ step.main }}</span>
+                    {%- if step.details %}<small>{{ step.main ? ' · ' }}{{ step.details|join(' · ') }}</small>{% endif %}
+                    {% if step.note %}<p class="training-small">{{ step.note }}</p>{% endif %}
+                </div>
+            </li>
+        {% endif %}
+    {% endfor %}
+</ol>

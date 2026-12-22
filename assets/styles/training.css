@@ -1,0 +1,246 @@
+/*
+ * Training: a page of cards. Each sport has its colour, and how full an item is says how it stands with it:
+ * filled when it was done, tinted when there is a workout for it, a dashed line while it is a draft.
+ */
+@layer components {
+  .training {
+    @apply mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 pb-10 md:p-8;
+  }
+  .training-head {
+    @apply flex flex-wrap items-baseline gap-x-4 gap-y-2;
+  }
+  .training-title {
+    @apply font-heading text-2xl font-semibold tracking-tight md:text-3xl;
+  }
+  .training-when {
+    @apply font-mono text-sm text-muted-foreground tabular-nums;
+  }
+  .training-seasons {
+    @apply ml-auto flex flex-wrap gap-2;
+  }
+  .training-seasons [aria-current="page"] {
+    @apply border-foreground bg-foreground text-background;
+  }
+
+  .training-calendar {
+    @apply flex flex-col gap-3;
+  }
+  .training-calendar-head {
+    @apply flex flex-wrap items-center justify-between gap-2;
+  }
+  .training-calendar-title {
+    @apply order-last w-full text-center font-heading font-semibold md:order-none md:w-auto;
+  }
+  .training-calendar [data-where="narrow"] {
+    @apply md:hidden;
+  }
+  .training-calendar [data-where="wide"] {
+    @apply hidden md:inline-flex;
+  }
+  /* As tall as two weeks usually are, so the page does not jump once the calendar is there. */
+  .training-calendar-days {
+    @apply min-h-96 text-sm;
+  }
+
+  .training-week,
+  .training-race,
+  .training-sign-up,
+  .training-item {
+    @apply block w-full rounded-md border px-1.5 py-1 text-xs whitespace-normal;
+  }
+  .training-week {
+    @apply truncate border-foreground/20 bg-muted py-0.5 text-foreground;
+  }
+  .training-week[data-easy] {
+    @apply border-good/40 bg-good/10;
+  }
+  .training-week[data-status="draft"] {
+    @apply border-dashed;
+  }
+  .training-week[data-status="done"] {
+    @apply opacity-60;
+  }
+  .training-race {
+    @apply border-foreground bg-foreground text-background;
+  }
+  .training-sign-up {
+    @apply border-warn bg-warn/10 font-medium text-warn;
+  }
+  .training-item {
+    border-color: var(--c);
+    background: color-mix(in oklab, var(--c) 14%, transparent);
+    color: var(--foreground);
+  }
+  .training-item[data-draft] {
+    @apply border-dashed bg-transparent;
+  }
+  .training-item[data-done] {
+    @apply text-white;
+    background: var(--c);
+  }
+  .training-item[data-status="missed"] {
+    @apply opacity-60;
+  }
+  .training-item[data-status="skipped"] .training-item-title > span {
+    @apply line-through;
+  }
+  .training-item-title {
+    @apply block font-medium;
+  }
+  .training-item-more {
+    @apply block opacity-80;
+  }
+  .training-item svg,
+  .training-race svg,
+  .training-sign-up svg {
+    @apply inline size-3 align-[-0.125em];
+  }
+  .training-priority {
+    @apply inline-flex h-4 items-center rounded-sm border border-current px-1 text-[0.65rem];
+  }
+  .training-priority[data-priority="A"] {
+    @apply border-transparent bg-background text-foreground;
+  }
+  .training-priority[data-priority="C"] {
+    @apply opacity-60;
+  }
+  .training-legend {
+    @apply flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground;
+  }
+  .training-legend span {
+    @apply inline-flex items-center gap-1.5;
+  }
+  .training-legend i {
+    @apply h-3 w-5 rounded-sm border border-foreground/60;
+  }
+  .training-legend i[data-kind="ready"] {
+    @apply bg-foreground/10;
+  }
+  .training-legend i[data-kind="draft"] {
+    @apply border-dashed;
+  }
+  .training-legend i[data-kind="done"] {
+    @apply bg-foreground/60;
+  }
+
+  .training-sheet-close {
+    @apply absolute top-3 right-3 z-10;
+  }
+  .training-shown {
+    @apply flex flex-col gap-4 text-sm;
+  }
+  .training-shown-title {
+    @apply pr-10 font-heading text-lg font-semibold;
+  }
+  .training-shown-title svg {
+    @apply mr-1 inline size-5 align-[-0.2em];
+    color: var(--c);
+  }
+  .training-shown-when {
+    @apply text-muted-foreground;
+  }
+  .training-shown-when svg {
+    @apply inline size-3.5 align-[-0.125em];
+  }
+  .training-facts {
+    @apply grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1.5;
+  }
+  .training-facts dt {
+    @apply text-muted-foreground;
+  }
+  .training-linked {
+    @apply flex flex-wrap items-baseline justify-between gap-2;
+  }
+  .training-out {
+    @apply inline-flex items-center gap-1 text-xs text-muted-foreground underline underline-offset-4;
+  }
+  .training-out svg {
+    @apply size-3;
+  }
+  .training-workout {
+    @apply flex flex-col gap-2 border-t border-border pt-3;
+  }
+  .training-workout h3 {
+    @apply font-medium;
+  }
+  .training-shown small,
+  .training-small {
+    @apply text-xs font-normal text-muted-foreground;
+  }
+  .training-steps {
+    @apply flex flex-col gap-1.5;
+  }
+  .training-repeat {
+    @apply rounded-md border border-foreground/15 px-2.5 py-2;
+  }
+  .training-repeat > p {
+    @apply mb-1.5 text-xs;
+  }
+  .training-step {
+    @apply grid grid-cols-[5.5rem_1fr] gap-x-2;
+  }
+  .training-step > small {
+    @apply pt-px;
+  }
+  .training-step:not([data-kind="rest"]) div > span {
+    @apply font-medium;
+  }
+  .training-step[data-kind="rest"] {
+    @apply text-muted-foreground;
+  }
+}
+
+/* A month on a phone has no room for words: an item is its icons, in its colour, and says the rest when it is pressed. */
+@media (width < 48rem) {
+  .training-calendar-days[data-view="dayGridMonth"] {
+    .training-item,
+    .training-race,
+    .training-sign-up {
+      padding: 0.25rem 0;
+      font-size: 0;
+      text-align: center;
+    }
+    .training-item-title > span,
+    .training-item-title > small,
+    .training-item-more {
+      display: none;
+    }
+    .training-item-title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.125rem;
+    }
+    .training-item svg,
+    .training-race svg,
+    .training-sign-up svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}
+
+/* The sheet's own width is said outside the layers, and so is this. */
+@media (min-width: 48rem) {
+  .training-sheet {
+    width: 42rem;
+  }
+}
+
+/* The calendar's theme takes its colours from these. */
+.training-calendar-days {
+  --fc-classic-primary: var(--primary);
+  --fc-classic-primary-foreground: var(--primary-foreground);
+  --fc-classic-event: transparent;
+  --fc-classic-event-contrast: var(--foreground);
+  --fc-classic-today: color-mix(in oklch, var(--brand) 10%, transparent);
+  --fc-classic-background: var(--card);
+  --fc-classic-faint: color-mix(in oklch, var(--foreground) 4%, transparent);
+  --fc-classic-muted: color-mix(in oklch, var(--foreground) 8%, transparent);
+  --fc-classic-strong: color-mix(in oklch, var(--foreground) 14%, transparent);
+  --fc-classic-foreground: var(--card-foreground);
+  --fc-classic-faint-foreground: var(--muted-foreground);
+  --fc-classic-muted-foreground: var(--muted-foreground);
+  --fc-classic-border: var(--border);
+  --fc-classic-strong-border: var(--input);
+}

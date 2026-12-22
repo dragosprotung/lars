@@ -1,0 +1,10 @@
+<span class="training-item" title="{{ tip }}" data-colour="{{ signs.colour(entry.sport).value }}" data-status="{{ entry.status.value }}"{% if entry.done %} data-done{% elseif entry.draft %} data-draft{% endif %}>
+    <span class="training-item-title">
+        <twig:ux:icon name="{{ signs.status(entry.status) }}" aria-label="{{ ('training.status.' ~ entry.status.value)|trans }}" />
+        <twig:ux:icon name="{{ signs.sport(entry.sport) }}" aria-label="{{ ('training.sport.' ~ entry.sport.value)|trans }}" />
+        <span>{{ title }}</span>
+    </span>
+    {% if entry.done or entry.planned %}
+        <span class="training-item-more">{{ measures.amount(entry.done ? entry.done.amount : entry.planned, entry.sport) }}</span>
+    {% endif %}
+</span>

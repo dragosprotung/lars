@@ -40,6 +40,12 @@ final readonly class Dates
         };
     }
 
+    // "20.12.2026".
+    public function day(Day $day): string
+    {
+        return $this->written($day, 'dd.MM.y');
+    }
+
     // "Sunday 20.12.2026".
     public function long(Day $day): string
     {

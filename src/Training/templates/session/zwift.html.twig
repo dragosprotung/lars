@@ -1,0 +1,6 @@
+<div class="training-linked">
+    <h3>{{ shown.planned_workout.name }} <small>· {{ 'training.session.zwift_workout'|trans }}</small></h3>
+    {% if shown.planned_workout.url %}
+        <a class="training-out" href="{{ shown.planned_workout.url }}" target="_blank" rel="noopener">{{ 'training.session.its_page'|trans }} <twig:ux:icon name="lucide:external-link" /></a>
+    {% endif %}
+</div>

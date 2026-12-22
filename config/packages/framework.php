@@ -57,6 +57,7 @@ return App::config([
                 '%kernel.project_dir%/src/Core/translations',
                 '%kernel.project_dir%/src/Home/translations',
                 '%kernel.project_dir%/src/Tasks/translations',
+                '%kernel.project_dir%/src/Training/translations',
             ],
         ],
     ],

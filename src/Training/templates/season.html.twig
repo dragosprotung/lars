@@ -1,0 +1,35 @@
+{% extends '@Core/frame.html.twig' %}
+
+{% block title %}{{ 'training.season'|trans({name: overview.season.name}) }} · Lares{% endblock %}
+
+{% block content %}
+    <div class="training" data-controller="training" data-action="calendar:open->training#open" data-training-open-value="{{ shown is null ? 'false' : 'true' }}">
+        <header class="training-head">
+            <h1 class="training-title">{{ 'training.season'|trans({name: overview.season.name}) }}</h1>
+            <p class="training-when">
+                {%- if overview.start and overview.end -%}
+                    {{ dates.day(overview.start) }} - {{ dates.day(overview.end) }}
+                {%- endif -%}
+                {%- if query.today is defined %} · {{ 'training.as_on'|trans({day: dates.long(overview.today)}) }}{% endif -%}
+            </p>
+            {% if seasons|length > 1 %}
+                <nav class="training-seasons" aria-label="{{ 'training.seasons'|trans }}">
+                    {% for name in seasons %}
+                        <a class="day-choice" href="{{ path('training_season', {season: name}|merge(query)) }}"{% if name == overview.season.name %} aria-current="page"{% endif %}>{{ name }}</a>
+                    {% endfor %}
+                </nav>
+            {% endif %}
+        </header>
+
+        {{ include('@Training/calendar.html.twig') }}
+
+        <twig:Core:Components:Sheet id="training-session" class="sheet training-sheet" label="{{ 'training.session.label'|trans }}" data-training-target="sheet">
+            <div class="training-sheet-close">
+                <button class="day-calendar-move" type="button" aria-label="{{ 'training.session.close'|trans }}" data-action="training#close">
+                    <twig:ux:icon name="lucide:x" class="size-5" />
+                </button>
+            </div>
+            {{ include('@Training/session.html.twig') }}
+        </twig:Core:Components:Sheet>
+    </div>
+{% endblock %}

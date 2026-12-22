@@ -65,7 +65,7 @@ backup) is kept in the infrastructure repository, not here.
 - `mago guard` holds the three rules and fails the check when one is broken: a module is used only from inside itself, Doctrine is used only under `Infrastructure/` (and in migrations, tests and config), a model knows only PHP, PSL, models and Doctrine's collections
 - The config is the one place outside a module that names its classes, to register its database types
 - A new module adds its blocks to `[guard]` in `tools/Mago/mago.toml`, its Twig namespace in `config/packages/twig.php`, its translations folder in `config/packages/framework.php` and, with its first model, its mapping in `config/packages/doctrine.php`, and with its first tool a server of its own in `config/packages/mcp.php`, at `/mcp/<module>`. Routes need nothing: every service with a `#[Route]` is found
-- A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`). Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
+- A module is listed in the frame by one class that implements `Core\Navigation\Provider` (`Home\Navigation`), which answers null when the module has nothing for whoever looks. Every route of a module starts with the name of its entry's route (`home`, `home_icon`): that is how the frame knows where you are
 - `just migration` writes a migration for what changed in the mapping, `just migrate` applies them
 
 ## Forms
@@ -199,9 +199,15 @@ backup) is kept in the infrastructure repository, not here.
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## Training
-- So far the module is its models with their rules, their tables and the import that fills them: nothing shows them yet
+- So far the module has its season page with the calendar, over the models, their rules, their tables and the import that fills them. Nothing is synced with Garmin or changed here yet
 - Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
 - JSON from outside is read by `Infrastructure\Fields`, which takes an object's fields one by one and fails on one that is left: a shape of PSL drops what it does not know without a word. What the bridge to Garmin writes is read by the `*Entry` classes in `Infrastructure\Garmin\`
+- `/training` is the latest season and `/training/<name>` one of them, for its athlete only: anyone else gets a 404 and has no entry in the frame. `?today=2027-03-01` shows it as on another day, and every link of the page carries that along (`Controller\Asked`)
+- The calendar is FullCalendar, without its Vue part. `assets/training/calendar.ts` holds the library and is loaded by `calendar_controller.ts` only where there is a calendar. It lays out what `/training/<season>/calendar` sends: the items between two days, each drawn by the server (`Calendar\Items`)
+- A wide screen has two weeks, the month and the month as a list; a phone has the week as a list and the month, in icons alone
+- A session is a link to its own address, which the page's script opens in a sheet (`training_controller.ts`, the Turbo Frame `training-shown`). Opened by itself, the address is the season with that session over it. An activity nobody planned has one too, by Garmin's id
+- Sports are coloured as in Garmin: swimming blue, cycling green, running red; strength is amber and the rest slate (`Words\Signs`). Filled is done, tinted has a workout, a dashed line is a draft
+- What Garmin names by a key is put into words by `Words\Steps`; what it has no word for, as an exercise, stays in Garmin's English
 - An athlete (`Model\Athlete`) is a person of the house and is known by that person's id, which is also how everything else names them. It holds every threshold that was measured, of which the latest per metric holds, and the zones
 - A season (`Model\Season`) is an athlete's plan: goals, constraints, phases, a target per week, batches, and its log. Each of these lists but the log is one JSON column and is replaced as a whole. Its sessions and races are aggregates of their own, which name it by its id
 - A model refuses only what can not be true (`Model\Impossible`): an end before its start, a week that does not start on a Monday, two phases or two batches on one day. Whether a plan is wise is not its business: the athlete overrules the rules of training at times

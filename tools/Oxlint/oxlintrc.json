@@ -7,6 +7,6 @@
     "perf": "error"
   },
   "rules": {
-    "import/no-unassigned-import": ["error", { "allow": ["**/bootstrap.ts"] }]
+    "import/no-unassigned-import": ["error", { "allow": ["**/bootstrap.ts", "**/*.css"] }]
   }
 }

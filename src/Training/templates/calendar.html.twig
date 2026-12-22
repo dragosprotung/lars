@@ -1,0 +1,40 @@
+{# The script lays the calendar out and asks the server for what is in it each time it is moved. #}
+<twig:Core:Toolkit:Card>
+    <twig:Core:Toolkit:Card:Content
+        class="training-calendar"
+        data-controller="calendar"
+        data-calendar-items-value="{{ path('training_calendar', {season: overview.season.name}|merge(query)) }}"
+        data-calendar-today-value="{{ overview.today.asString() }}"
+        data-calendar-locale-value="{{ app.locale }}"
+        data-calendar-failed-value="{{ 'training.calendar.failed'|trans }}"
+    >
+        <div class="training-calendar-head">
+            <div class="flex items-center gap-1">
+                <button class="day-calendar-move" type="button" aria-label="{{ 'training.calendar.earlier'|trans }}" data-action="calendar#earlier">
+                    <twig:ux:icon name="lucide:chevron-left" class="size-5" />
+                </button>
+                <button class="day-calendar-move" type="button" aria-label="{{ 'training.calendar.later'|trans }}" data-action="calendar#later">
+                    <twig:ux:icon name="lucide:chevron-right" class="size-5" />
+                </button>
+                <button class="day-choice" type="button" data-action="calendar#today">{{ 'training.calendar.today'|trans }}</button>
+            </div>
+            <h2 class="training-calendar-title" data-calendar-target="title" aria-live="polite"></h2>
+            {# A narrow screen has the week as a list; a wide one has two weeks side by side, and the month as a list. #}
+            <div class="day-choices" role="group" aria-label="{{ 'training.calendar.view'|trans }}">
+                {% for view, where in {listWeek: 'narrow', twoWeeks: 'wide', dayGridMonth: '', listMonth: 'wide'} %}
+                    <button class="day-choice" type="button" aria-pressed="false" data-calendar-target="view" data-view="{{ view }}" data-where="{{ where }}" data-action="calendar#show">
+                        {{- ('training.calendar.' ~ view)|trans -}}
+                    </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="training-calendar-days" data-calendar-target="days"></div>
+
+        <p class="training-legend">
+            <span><i data-kind="ready"></i>{{ 'training.legend.ready'|trans }}</span>
+            <span><i data-kind="draft"></i>{{ 'training.legend.draft'|trans }}</span>
+            <span><i data-kind="done"></i>{{ 'training.legend.done'|trans }}</span>
+        </p>
+    </twig:Core:Toolkit:Card:Content>
+</twig:Core:Toolkit:Card>

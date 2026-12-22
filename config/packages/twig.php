@@ -19,6 +19,7 @@ return App::config([
             '%kernel.project_dir%/src/Core/templates/error' => 'Twig',
             '%kernel.project_dir%/src/Home/templates' => 'Home',
             '%kernel.project_dir%/src/Tasks/templates' => 'Tasks',
+            '%kernel.project_dir%/src/Training/templates' => 'Training',
         ],
     ],
     // Notes are Markdown, drawn by the `markdown_to_html` filter.

@@ -36,7 +36,10 @@ final readonly class Navigation
 
         return Vec\sort_by(
             Vec\filter(
-                Vec\map($this->providers, static fn(Provider $provider): Entry => $provider->entry()),
+                Vec\filter_nulls(Vec\map(
+                    $this->providers,
+                    static fn(Provider $provider): ?Entry => $provider->entry(),
+                )),
                 static fn(Entry $entry): bool => $signedIn || $entry->open,
             ),
             static fn(Entry $entry): int => $entry->position,
