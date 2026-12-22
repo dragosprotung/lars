@@ -59,6 +59,13 @@ final readonly class Written
             'tags' => $book->tags($definition->tags),
             'repeat' => $this->repeat($definition->repeat),
             'takesDays' => $definition->takesDays,
+            'reminders' => [
+                'on' => $task->reminders()->on,
+                'atDue' => $task->reminders()->atDue,
+                'daysBefore' => $task->reminders()->daysBefore,
+                'daysAfter' => $task->reminders()->daysAfter,
+                'atStart' => $task->reminders()->atStart,
+            ],
             'state' => $round->state()->value,
             'day' => $round->day()?->asString(),
             'time' => $round->time()?->asString(),

@@ -150,8 +150,8 @@ final class SendRemindersTest extends ScreenTestCase
     public function testATaskWithItsRemindersOffSaysNothingAndTheCommandSaysHowManyWent(): void
     {
         $this->taking('dragos', 'His phone');
-        $this->add('Clean the oven', '2026-12-21 18:00');
-        $this->reminding($this->add('Clean the hob', '2026-12-21 18:00'));
+        $this->reminding($this->add('Clean the oven', '2026-12-21 18:00'), new Reminders(on: false));
+        $this->add('Clean the hob', '2026-12-21 18:00');
         self::mockTime('2026-12-21 18:00:00 Europe/Berlin');
         $output = new BufferedOutput();
 

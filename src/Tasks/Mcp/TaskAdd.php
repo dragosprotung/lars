@@ -40,6 +40,7 @@ final readonly class TaskAdd
      * @param string $priority One of none, low, medium, high.
      * @param null|array<string, mixed> $repeat When it comes back.
      * @param null|int $takesDays For a task that takes long: how many days before its day it should be started.
+     * @param null|array<string, mixed> $reminders When it reminds.
      * @param list<array<string, mixed>> $steps Its parts, in their order.
      *
      * @return array<string, mixed>
@@ -56,6 +57,8 @@ final readonly class TaskAdd
         #[Schema(definition: Drafting::REPEAT)]
         ?array $repeat = null,
         ?int $takesDays = null,
+        #[Schema(definition: Drafting::REMINDERS)]
+        ?array $reminders = null,
         #[Schema(
             type: 'array',
             description: 'Its parts, in their order. A step may be one person\'s and may have a day of its own.',
@@ -77,6 +80,7 @@ final readonly class TaskAdd
             $priority,
             $repeat,
             $takesDays,
+            $reminders,
         ));
         // Every step is read and checked before anything is sent, so a slip in the last one leaves no half a task.
         $drafts = Vec\map($steps, fn(array $step): StepDraft => $this->changes->checked($this->drafting->step($step)));
@@ -84,6 +88,7 @@ final readonly class TaskAdd
         $id = Task\Id::generate();
         $this->changes->send(
             $draft->addTask($id, $me),
+            $draft->setReminders($id),
             ...Vec\map($drafts, static fn(StepDraft $step) => $step->addStep($id, Step\Id::generate())),
         );
 

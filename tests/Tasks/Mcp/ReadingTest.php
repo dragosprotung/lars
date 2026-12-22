@@ -256,6 +256,13 @@ final class ReadingTest extends McpTestCase
                     'inWords' => 'On the second Saturday of the month',
                 ],
                 'takesDays' => null,
+                'reminders' => [
+                    'on' => true,
+                    'atDue' => true,
+                    'daysBefore' => null,
+                    'daysAfter' => null,
+                    'atStart' => false,
+                ],
                 'state' => 'open',
                 'day' => '2026-12-22',
                 'time' => '10:00',

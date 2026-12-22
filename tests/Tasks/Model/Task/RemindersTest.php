@@ -22,9 +22,13 @@ use Psl\Vec;
 #[CoversClass(House::class)]
 final class RemindersTest extends RemindersTestCase
 {
-    public function testATaskWithItsRemindersOffSaysNothing(): void
+    public function testATaskRemindsWhenItIsDueUnlessThatIsSwitchedOff(): void
     {
         $task = $this->task('2026-12-19 18:00');
+
+        self::assertSame(['due 19.12.2026 18:00'], self::said($task, '2026-12-01', '2027-01-01'));
+
+        $task->remind(new Reminders(on: false, daysBefore: 3));
 
         self::assertSame([], self::said($task, '2026-12-01', '2027-01-01'));
     }

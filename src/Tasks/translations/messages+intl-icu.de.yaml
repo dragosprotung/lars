@@ -228,6 +228,13 @@ tasks:
         takes_days: Dauert Tage
         takes_days_help: Eine Aufgabe, die länger dauert, steht so viele Tage vor ihrem Datum unter „Heute“.
         notes_help: "Markdown: **fett**, Listen mit -, Links."
+        remind:
+            "on": Erinnert
+            at_due: Zur Fälligkeit
+            days_before: Tage vorher
+            days_after: Tage danach, solange offen
+            at_start: Am Tag, an dem es begonnen werden soll
+            needs_a_date: Ohne Datum gibt es nichts, woran zu erinnern wäre.
         repeat_incomplete:
             every: Sag, alle wie viele.
             weekdays: Wähle mindestens einen Wochentag.

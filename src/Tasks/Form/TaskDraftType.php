@@ -75,6 +75,7 @@ final class TaskDraftType extends AbstractType
                 'help' => 'tasks.form.takes_days_help',
                 'attr' => ['min' => 1, 'max' => 365, 'inputmode' => 'numeric'],
             ])
+            ->add('reminders', RemindersDraftType::class, ['label' => false])
             ->add('notes', TextareaType::class, [
                 'label' => 'tasks.task.notes',
                 'required' => false,

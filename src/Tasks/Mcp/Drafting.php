@@ -6,6 +6,7 @@ namespace Lares\Tasks\Mcp;
 
 use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Person;
+use Lares\Tasks\Form\RemindersDraft;
 use Lares\Tasks\Form\RepeatDraft;
 use Lares\Tasks\Form\RepeatKind;
 use Lares\Tasks\Form\StepDraft;
@@ -53,6 +54,19 @@ final readonly class Drafting
         'required' => ['kind'],
     ];
 
+    // When a task reminds.
+    public const array REMINDERS = [
+        'type' => ['object', 'null'],
+        'description' => 'When it reminds its people on their devices. Left out, it reminds at the time it is due, and a day without a time reminds at 09:00. "on" false switches every reminder of the task off. "atDue" is the one at the time it is due. "daysBefore" adds one that many days ahead, for a deadline that needs a run-up; "daysAfter" one that many days later, while it is still not done; 0 takes either away. "atStart" adds one on the day a task that takes long should be started.',
+        'properties' => [
+            'on' => ['type' => 'boolean'],
+            'atDue' => ['type' => 'boolean'],
+            'daysBefore' => ['type' => 'integer', 'minimum' => 0, 'maximum' => 365],
+            'daysAfter' => ['type' => 'integer', 'minimum' => 0, 'maximum' => 365],
+            'atStart' => ['type' => 'boolean'],
+        ],
+    ];
+
     // And a step.
     public const array STEP = [
         'type' => 'object',
@@ -92,6 +106,7 @@ final readonly class Drafting
      * @param null|list<string> $tags Names. An empty list leaves it without tags.
      * @param null|array<string, mixed> $repeat The rule, with its `kind`.
      * @param null|int $takesDays Nothing or less than 1 means it does not take long.
+     * @param null|array<string, mixed> $reminders When it reminds: only what is given of it changes.
      */
     public function fill(
         TaskDraft $draft,
@@ -106,6 +121,7 @@ final readonly class Drafting
         ?string $priority = null,
         ?array $repeat = null,
         ?int $takesDays = null,
+        ?array $reminders = null,
     ): TaskDraft {
         // A form takes the spaces around a text away before it is checked; so does this.
         $draft->title = $title === null ? $draft->title : Str\trim($title);
@@ -137,8 +153,33 @@ final readonly class Drafting
         if ($takesDays !== null) {
             $draft->takesDays = $takesDays >= 1 ? $takesDays : null;
         }
+        if ($reminders !== null) {
+            self::remind($draft->reminders, $reminders);
+        }
 
         return $draft;
+    }
+
+    /**
+     * @param array<string, mixed> $given
+     */
+    private static function remind(RemindersDraft $draft, array $given): void
+    {
+        foreach (['on', 'atDue', 'atStart'] as $switch) {
+            if (!Type\bool()->matches($given[$switch] ?? null)) {
+                continue;
+            }
+
+            $draft->{$switch} = $given[$switch];
+        }
+
+        foreach (['daysBefore', 'daysAfter'] as $days) {
+            if (!Type\int()->matches($given[$days] ?? null)) {
+                continue;
+            }
+
+            $draft->{$days} = $given[$days] >= 1 ? $given[$days] : null;
+        }
     }
 
     /**

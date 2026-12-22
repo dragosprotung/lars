@@ -84,6 +84,11 @@ core:
                 sent: Sent. It should arrive in a moment.
                 gone: The browser no longer takes them. Allow notifications again.
                 failed: That did not work. Try again in a moment.
+    notifications:
+        hint:
+            text: Lares can remind you on this device of what is due.
+            allow: Allow notifications
+            dismiss: Not now
     error:
         not_found: This page does not exist.
         not_allowed: This is not for you.

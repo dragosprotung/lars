@@ -113,6 +113,7 @@ final class Editor
 
         try {
             $this->commands->dispatch($command);
+            $this->commands->dispatch($this->draft()->setReminders($id));
             $said = $this->isNew() ? 'tasks.said.added' : 'tasks.said.saved';
         } catch (Refused) {
             $said = 'tasks.said.refused';

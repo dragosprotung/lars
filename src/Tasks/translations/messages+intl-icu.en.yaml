@@ -228,6 +228,13 @@ tasks:
         takes_days: Takes days
         takes_days_help: A task that takes long is listed under today that many days before its date.
         notes_help: "Markdown: **bold**, lists with -, links."
+        remind:
+            "on": Reminds
+            at_due: At the time it is due
+            days_before: Days before
+            days_after: Days after, while not done
+            at_start: On the day to start it
+            needs_a_date: Without a date there is nothing to remind of.
         repeat_incomplete:
             every: Say every how many.
             weekdays: Choose at least one weekday.

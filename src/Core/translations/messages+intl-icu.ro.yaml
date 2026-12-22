@@ -84,6 +84,11 @@ core:
                 sent: Trimis. Ar trebui să sosească imediat.
                 gone: Browserul nu le mai primește. Permite din nou notificările.
                 failed: Nu a mers. Încearcă din nou peste puțin timp.
+    notifications:
+        hint:
+            text: Lares îți poate aminti pe acest dispozitiv ce ai de făcut.
+            allow: Permite notificările
+            dismiss: Nu acum
     error:
         not_found: Această pagină nu există.
         not_allowed: Asta nu e pentru tine.

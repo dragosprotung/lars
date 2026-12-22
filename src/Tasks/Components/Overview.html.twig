@@ -6,6 +6,8 @@
 {% set kept = {q: q, tags: tags, states: states, within: within, from: from, until: until, whose: whose} %}
 
 <div {{ attributes.defaults({class: 'tasks-list', 'data-poll': 'delay(60000)|$render'}) }}{% if searching or narrowed %} data-searching{% endif %}>
+    <twig:Core:Components:NotificationsHint />
+
     <header class="tasks-toolbar">
         <div class="tasks-toolbar-top">
             <h1 class="tasks-title">{{ 'tasks.title'|trans }}</h1>

@@ -1,0 +1,11 @@
+{% if this.offered %}
+    {# Hidden until the page's script has looked whether it was put away on this device before. #}
+    <p {{ attributes.defaults({class: 'hint'}) }} data-controller="hint" data-hint-key-value="lares.hint.notifications" hidden>
+        <twig:ux:icon name="lucide:bell" />
+        <span>{{ 'core.notifications.hint.text'|trans }}</span>
+        <a href="{{ path('core_user_settings') }}">{{ 'core.notifications.hint.allow'|trans }}</a>
+        <button type="button" data-action="hint#dismiss" aria-label="{{ 'core.notifications.hint.dismiss'|trans }}">
+            <twig:ux:icon name="lucide:x" />
+        </button>
+    </p>
+{% endif %}

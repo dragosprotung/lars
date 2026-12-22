@@ -9,6 +9,7 @@ use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Person;
 use Lares\Tasks\Command\AddTask\AddTask;
 use Lares\Tasks\Command\EditTask\EditTask;
+use Lares\Tasks\Command\SetReminders\SetReminders;
 use Lares\Tasks\Model\Tag;
 use Lares\Tasks\Model\Task;
 use Lares\Tasks\Model\Task\Definition;
@@ -50,9 +51,13 @@ final class TaskDraft
     #[Constraint\Range(min: 1, max: 365)]
     public ?int $takesDays = null;
 
+    #[Constraint\Valid]
+    public RemindersDraft $reminders;
+
     public function __construct()
     {
         $this->repeat = new RepeatDraft();
+        $this->reminders = new RemindersDraft();
     }
 
     public static function from(Task $task, Day $today): self
@@ -71,6 +76,7 @@ final class TaskDraft
         $draft->tags = Vec\map($definition->tags, static fn(Tag\Id $tag): string => $tag->asString());
         $draft->priority = $definition->priority;
         $draft->takesDays = $definition->takesDays;
+        $draft->reminders = RemindersDraft::from($task->reminders());
 
         return $draft;
     }
@@ -130,6 +136,12 @@ final class TaskDraft
     public function addTask(Task\Id $task, Person\Id $by): AddTask
     {
         return new AddTask($task, $this->definition(), $this->day, $this->time, $by);
+    }
+
+    // When it reminds is the task's own setting, beside what it is: sent after the task is added or saved.
+    public function setReminders(Task\Id $task): SetReminders
+    {
+        return $this->reminders->setReminders($task);
     }
 
     public function editTask(Task\Id $task, Person\Id $by): EditTask

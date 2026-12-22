@@ -19,6 +19,7 @@ $instructions = <<<'TEXT'
     - A task that comes back counts from the day it was done when it is upkeep (descaling, filters, cleaning an appliance), and keeps to its schedule when it has a rhythm or a deadline.
     - Spread the first dates of rare tasks so that they do not fall on one day, and keep them off 24 to 26 December, 31 December and 1 January.
     - A job with several parts is one task with steps.
+    - A task reminds its people on their devices at the time it is due, unless that is switched off. A deadline gets one ahead too: 14 days to book a garage, 28 for the tax return, 3 for something that has to be bought first.
 
     How to work:
     - Every tool that changes something answers with the task as it is stored. After a change, report that and not what you sent: a short table with the title, the day and time (written 24.12.2026), whose it is and how it repeats.

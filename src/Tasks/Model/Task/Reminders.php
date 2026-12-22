@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Lares\Tasks\Model\Task;
 
 /**
- * When a task reminds its people. Only kept for now: nothing sends a reminder yet.
+ * When a task reminds its people. A task reminds at the time it is due unless it is told otherwise.
  * Days are counted from a round's date, so they hold for every round of a repeating task.
  */
 final readonly class Reminders
@@ -17,7 +17,7 @@ final readonly class Reminders
      * @param bool $atStart On the day a task that takes long should start.
      */
     public function __construct(
-        public bool $on = false,
+        public bool $on = true,
         public bool $atDue = true,
         public ?int $daysBefore = null,
         public ?int $daysAfter = null,

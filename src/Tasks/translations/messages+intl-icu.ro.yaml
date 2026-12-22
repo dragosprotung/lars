@@ -228,6 +228,13 @@ tasks:
         takes_days: Durează zile
         takes_days_help: O sarcină care durează apare la „azi” cu atâtea zile înainte de termen.
         notes_help: "Markdown: **aldin**, liste cu -, linkuri."
+        remind:
+            "on": Amintește
+            at_due: La ora scadenței
+            days_before: Zile înainte
+            days_after: Zile după, cât nu e făcut
+            at_start: În ziua în care trebuie început
+            needs_a_date: Fără o dată nu e nimic de amintit.
         repeat_incomplete:
             every: Spune la fiecare câte.
             weekdays: Alege cel puțin o zi a săptămânii.

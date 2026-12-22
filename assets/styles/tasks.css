@@ -373,7 +373,8 @@
   }
 
   /* The editor and the tags' screen, in the place a task opens in. */
-  .tasks-editor-repeat {
+  .tasks-editor-repeat,
+  .tasks-editor-remind {
     @apply flex flex-col gap-3;
   }
   .tasks-editor-pair {

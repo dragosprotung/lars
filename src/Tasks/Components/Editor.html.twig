@@ -81,6 +81,29 @@
 
                 {{ form_row(form.priority) }}
                 {{ form_row(form.takesDays, {attr: {class: 'w-24'}}) }}
+
+                <div class="tasks-editor-remind">
+                    {{ form_row(form.reminders.on) }}
+
+                    {% if form.reminders.on.vars.checked %}
+                        {% if not hasADate or form.day.vars.value is empty %}
+                            <p class="tasks-editor-next">{{ 'tasks.form.remind.needs_a_date'|trans }}</p>
+                        {% endif %}
+                        {{ form_row(form.reminders.atDue) }}
+                        <div class="tasks-editor-pair">
+                            {{ form_row(form.reminders.daysBefore, {attr: {class: 'w-24'}}) }}
+                            {{ form_row(form.reminders.daysAfter, {attr: {class: 'w-24'}}) }}
+                        </div>
+                        {% if form.takesDays.vars.value is not empty %}
+                            {{ form_row(form.reminders.atStart) }}
+                        {% endif %}
+                    {% endif %}
+
+                    {# What is not drawn keeps its value, as with the fields of the rule above. #}
+                    {% for field in form.reminders %}
+                        {% do field.setRendered() %}
+                    {% endfor %}
+                </div>
                 {{ form_row(form.notes) }}
             </twig:Core:Toolkit:Field:Group>
 

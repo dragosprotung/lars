@@ -38,6 +38,7 @@ final readonly class TaskEdit
      * @param null|string $priority One of none, low, medium, high.
      * @param null|array<string, mixed> $repeat The whole rule, as for task_add. The kind "none" ends the series.
      * @param null|int $takesDays How many days before its day it should be started. 0 when it does not take long.
+     * @param null|array<string, mixed> $reminders When it reminds: only what is given of it changes.
      *
      * @return array<string, mixed>
      */
@@ -54,6 +55,8 @@ final readonly class TaskEdit
         #[Schema(definition: Drafting::REPEAT)]
         ?array $repeat = null,
         ?int $takesDays = null,
+        #[Schema(definition: Drafting::REMINDERS)]
+        ?array $reminders = null,
     ): array {
         $task = $this->changes->task($id);
         if ($task->isEnded() && ($day !== null || $time !== null)) {
@@ -74,9 +77,13 @@ final readonly class TaskEdit
             $priority,
             $repeat,
             $takesDays,
+            $reminders,
         ));
 
-        $this->changes->send($draft->editTask($task->id(), $this->names->me()->id()));
+        $this->changes->send(
+            $draft->editTask($task->id(), $this->names->me()->id()),
+            $draft->setReminders($task->id()),
+        );
 
         return $this->changes->answer($task->id());
     }

@@ -285,3 +285,45 @@
     transition: none;
   }
 }
+
+/* A line of advice at the top of a screen, which can be put away. */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.625rem 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.hint[hidden] {
+  display: none;
+}
+.hint svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+.hint span {
+  flex: 1;
+  min-width: 0;
+}
+.hint a {
+  flex: none;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hint button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.hint button:hover {
+  background: var(--muted);
+}
