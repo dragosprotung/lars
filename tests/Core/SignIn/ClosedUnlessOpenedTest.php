@@ -52,7 +52,7 @@ final class ClosedUnlessOpenedTest extends SignInTestCase
         );
 
         self::assertResponseStatusCode($client->getResponse(), 200);
-        self::assertCount(12, $client->getCrawler()->filter('.home-tile'));
+        self::assertCount(11, $client->getCrawler()->filter('.home-tile'));
     }
 
     /**
