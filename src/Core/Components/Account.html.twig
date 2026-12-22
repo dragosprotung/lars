@@ -7,8 +7,11 @@
             <twig:Core:Components:Avatar :name="person.name" :colour="person.colour" class="size-8 text-xs" aria-hidden="true" />
             <span>{{ person.name }}</span>
         </a>
-        <form class="contents" method="post" action="{{ path('core_sign_out') }}" data-turbo="false">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+        {% set sign_out = logout_form('main') %}
+        <form class="contents" method="post" action="{{ sign_out.action }}" data-turbo="false">
+            {% for name, value in sign_out.fields %}
+                <input type="hidden" name="{{ name }}" value="{{ value }}">
+            {% endfor %}
             <button class="frame-item" type="submit">
                 <twig:ux:icon name="lucide:log-out" />
                 <span>{{ 'core.frame.sign_out'|trans }}</span>
