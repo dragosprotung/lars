@@ -129,7 +129,6 @@ backup) is kept in the infrastructure repository, not here.
 - Tokens count only where programs ask (the firewall `programs`, for `/mcp`), where there is no session and every request shows the token again. Without a good one the answer there is a bare 401, and a token opens no screen
 - A token is made on the server and shown once: `lares-console lares:token:make <account> <name>`. Only its hash is kept. `lares:token:list` lists them and `lares:token:end <id>` ends one
 - A token lasts until it is ended: by that command, by its person in their settings, or by itself when its person can no longer sign in. When it was last used is written down once in an hour, not with every request
-- `/sign-in/seen` exists in development only and shows what the provider sent, without the tokens. Only there can a sign-in ask for more (`scope`, `prompt`, `max_age`), to try what a provider does with them
 
 ## Tasks
 - A task (`Model\Task`) is what is to be done; a round (`Model\Round`) is one time it has to be done. One round is open at a time and none is made ahead: ending a round of a repeating task makes the next. A task knows its latest round, so nothing reads through its history to find it

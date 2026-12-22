@@ -33,8 +33,6 @@ return App::config([
         'core.push.public_key' => '%env(PUSH_PUBLIC_KEY)%',
         'core.push.private_key' => '%env(PUSH_PRIVATE_KEY)%',
         'core.push.contact' => '%env(PUSH_CONTACT)%',
-        // Where a person lands after signing in.
-        'core.sign_in.landing' => '/',
     ],
     'services' => [
         '_defaults' => [
@@ -49,12 +47,6 @@ return App::config([
                 '../src/*/Model/',
                 '../src/*/Projection/*/*',
             ],
-        ],
-    ],
-    'when@dev' => [
-        'parameters' => [
-            // In development: the page that shows what the provider sent.
-            'core.sign_in.landing' => '/sign-in/seen',
         ],
     ],
     'when@test' => [

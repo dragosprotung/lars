@@ -43,15 +43,6 @@ final class SignInTest extends SignInTestCase
         );
     }
 
-    public function testOutsideDevelopmentNothingCanBeAddedToWhatIsAsked(): void
-    {
-        $asked = $this->askedOfTheProvider($this->getClient(), '/sign-in?scope=profile+email&prompt=login&max_age=0');
-
-        self::assertSame('openid', $asked['scope']);
-        self::assertArrayNotHasKey('prompt', $asked);
-        self::assertArrayNotHasKey('max_age', $asked);
-    }
-
     public function testSigningOutEndsIt(): void
     {
         $client = $this->getClient();

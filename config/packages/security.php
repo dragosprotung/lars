@@ -34,8 +34,8 @@ return App::config([
                     'login_path' => '/sign-in',
                     'check_path' => '/sign-in/back',
                     'failure_path' => '/sign-in/failed',
-                    // Back to the screen that was asked for; without one, to the landing.
-                    'default_target_path' => '%core.sign_in.landing%',
+                    // Back to the screen that was asked for; without one, to Home.
+                    'default_target_path' => '/',
                     // The ID token always names the person; what the provider's user-info address adds is not relied on.
                     'user_identifier_from_idtoken' => true,
                 ],
