@@ -365,3 +365,21 @@ file = "src/Training/Mcp/Given.php"
 code = "too-many-methods"
 message = "Class has too many methods."
 count = 1
+
+[[issues]]
+file = "tests/Training/Mcp/GarminTest.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "tests/Training/Garmin/StandInGarmin.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
+file = "src/Training/Infrastructure/Garmin/Container.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1

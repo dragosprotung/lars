@@ -80,5 +80,21 @@ def test_it_offers_its_tools_without_a_session_and_none_that_takes_a_path(server
     ] == []
 
 
+def test_no_tool_deletes_what_a_person_did_or_weighed(server: str) -> None:
+    asked = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
+    answer = httpx.post(server + "/mcp", json=asked, headers=HEADERS, timeout=20)
+    names = set(re.findall(r'"name":"(\w+)"', answer.text))
+
+    # An update that brings another tool that deletes fails here, and it is looked at.
+    assert {name for name in names if name.startswith(("delete_", "remove_"))} == {
+        "delete_course",
+        "delete_custom_food",
+        "delete_food_log",
+        "delete_workout",
+        "delete_workouts",
+        "remove_gear_from_activity",
+    }
+
+
 def test_every_blocked_tool_is_one_there_is() -> None:
     assert set(BLOCKED) <= ALL_ANNOTATED_TOOLS

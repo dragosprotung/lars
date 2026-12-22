@@ -37,6 +37,11 @@ interface Service
      */
     public function ask(Person\Id $person, Login $login, string $tool, array $arguments = []): Answer;
 
+    /**
+     * @throws Trouble
+     */
+    public function pass(Person\Id $person, Login $login, Question $question): Passed;
+
     // Whatever runs for the person is ended.
     public function forget(Person\Id $person): void;
 }

@@ -7,6 +7,8 @@ namespace Lares\Tests\Training\Infrastructure\Garmin;
 use Lares\Core\Model\Person;
 use Lares\Training\Garmin\CodeAsked;
 use Lares\Training\Garmin\Login;
+use Lares\Training\Garmin\Passed;
+use Lares\Training\Garmin\Question;
 use Lares\Training\Garmin\Reason;
 use Lares\Training\Garmin\Trouble;
 use Lares\Training\Infrastructure\Garmin\Container;
@@ -58,6 +60,26 @@ final class ContainerTest extends TestCase
             '"params":{"name":"get_weigh_ins","arguments":{"start_date":"x"}}',
             Type\string()->coerce($response->getRequestOptions()['body'] ?? null),
         );
+    }
+
+    public function testAMessageOfAProgramIsPassedOnWithTheLogin(): void
+    {
+        $response = new MockResponse('data: {}', ['response_headers' => [
+            'Content-Type' => 'text/event-stream',
+            'X-Garmin-Login' => Base64\encode('renewed'),
+        ]]);
+        $body = '{"method":"tools/list","id":1,"params":{}}';
+        $question = Question::of($body, 'application/json, text/event-stream', '2025-06-18');
+
+        self::assertEquals(
+            new Passed(200, 'text/event-stream', 'data: {}', new Login('renewed')),
+            self::container($response)->pass(Person\Id::generate(), new Login('tokens'), $question),
+        );
+        self::assertSame($body, $response->getRequestOptions()['body'] ?? null);
+        $headers = Type\vec(Type\string())->coerce($response->getRequestOptions()['headers'] ?? null);
+        self::assertContains('X-Garmin-Login: ' . Base64\encode('tokens'), $headers);
+        self::assertContains('MCP-Protocol-Version: 2025-06-18', $headers);
+        self::assertContains('Accept: application/json, text/event-stream', $headers);
     }
 
     public function testAnAnswerWithoutArgumentsAndWithoutARenewedLogin(): void

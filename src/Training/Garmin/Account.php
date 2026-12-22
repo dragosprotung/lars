@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Lares\Training\Garmin;
 
+use Closure;
 use Lares\Core\Command\CommandBus;
 use Lares\Core\Model\Person;
 use Lares\Training\Command\ConnectGarmin\ConnectGarmin;
@@ -58,6 +59,50 @@ final readonly class Account
      */
     public function ask(Person\Id $person, string $tool, array $arguments = []): string
     {
+        $answer = $this->with($person, fn(Login $login): Answer => $this->garmin->ask(
+            $person,
+            $login,
+            $tool,
+            $arguments,
+        ));
+        $this->startAnewAfter($person, $answer->text);
+
+        return $answer->text;
+    }
+
+    /**
+     * What a program asks, passed on as it is.
+     *
+     * @throws Trouble
+     */
+    public function pass(Person\Id $person, Question $question): Passed
+    {
+        $passed = $this->with($person, fn(Login $login): Passed => $this->garmin->pass($person, $login, $question));
+
+        if ($question->callsATool()) {
+            $this->startAnewAfter($person, $passed->body);
+        }
+
+        return $passed;
+    }
+
+    public function disconnect(Person\Id $person): void
+    {
+        $this->commands->dispatch(new DisconnectGarmin($person));
+        $this->garmin->forget($person);
+    }
+
+    /**
+     * @template T of Answer|Passed
+     *
+     * @param Closure(Login): T $ask
+     *
+     * @return T
+     *
+     * @throws Trouble
+     */
+    private function with(Person\Id $person, Closure $ask): Answer|Passed
+    {
         $connection = $this->connections->of($person);
 
         if ($connection === null) {
@@ -73,7 +118,7 @@ final readonly class Account
         }
 
         try {
-            $answer = $this->garmin->ask($person, new Login($login), $tool, $arguments);
+            $answer = $ask(new Login($login));
         } catch (Trouble $trouble) {
             if ($trouble->reason === Reason::LoginEnded) {
                 $this->commands->dispatch(new EndGarminLogin($person, $login));
@@ -86,20 +131,21 @@ final readonly class Account
             $this->commands->dispatch(new RenewGarminLogin($person, $login, $answer->renewed->text));
         }
 
-        // Garmin took the login no more while the person's server was running, and that server would say so for good.
-        // Started anew it finds out whether the login has ended.
-        if (Str\contains($answer->text, needle: 'Garmin authentication failed')) {
+        return $answer;
+    }
+
+    /**
+     * Garmin took the login no more while the person's server was running, and that server would say so for good.
+     * Started anew it finds out whether the login has ended.
+     *
+     * @throws Trouble
+     */
+    private function startAnewAfter(Person\Id $person, string $said): void
+    {
+        if (Str\contains($said, needle: 'Garmin authentication failed')) {
             $this->garmin->forget($person);
 
             throw new Trouble(Reason::Unreachable);
         }
-
-        return $answer->text;
-    }
-
-    public function disconnect(Person\Id $person): void
-    {
-        $this->commands->dispatch(new DisconnectGarmin($person));
-        $this->garmin->forget($person);
     }
 }

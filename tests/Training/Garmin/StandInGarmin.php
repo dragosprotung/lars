@@ -8,6 +8,8 @@ use Lares\Core\Model\Person;
 use Lares\Training\Garmin\Answer;
 use Lares\Training\Garmin\CodeAsked;
 use Lares\Training\Garmin\Login;
+use Lares\Training\Garmin\Passed;
+use Lares\Training\Garmin\Question;
 use Lares\Training\Garmin\Reason;
 use Lares\Training\Garmin\Service;
 use Lares\Training\Garmin\Trouble;
@@ -119,6 +121,27 @@ final class StandInGarmin implements Service
             self::$answers[$tool . ' ' . Json\encode(Iter\first($arguments))]
             ?? self::$answers[$tool]
             ?? 'No data found.',
+            self::$renewed === null ? null : new Login(self::$renewed),
+        );
+    }
+
+    #[Override]
+    public function pass(Person\Id $person, Login $login, Question $question): Passed
+    {
+        self::$asked[] = [
+            $login->text,
+            $question->method,
+            ['body' => $question->body, 'version' => $question->version],
+        ];
+
+        if (self::$trouble !== null) {
+            throw new Trouble(self::$trouble);
+        }
+
+        return new Passed(
+            $question->id === null ? 202 : 200,
+            $question->id === null ? '' : 'text/event-stream',
+            self::$answers[$question->method] ?? '',
             self::$renewed === null ? null : new Login(self::$renewed),
         );
     }

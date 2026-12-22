@@ -241,12 +241,15 @@ backup) is kept in the infrastructure repository, not here.
 - A multisport activity comes without its legs: the server does not name them. Until it does, the sessions of a race are said to be done by hand
 - Without `GARMIN_URL`, as when the container is not there, nothing about Garmin is shown. The tests have a stand-in (`StandInGarmin`)
 - `login_ended` is said only when Garmin refuses to renew the login; Garmin being away is `unreachable`, and then the login may well be good
-- Tools that read or write a file by its path are blocked (`servers.BLOCKED`), since the path would be one in the container. A test reads the server's own list of tools and fails when an update brings another
+- Tools that read or write a file by its path are blocked (`servers.BLOCKED`), since the path would be one in the container, and so are those that delete an activity or a weigh-in, which can not be made again. Tests read the server's own list of tools and fail when an update brings another of either kind
+- A program reaches a person's Garmin at `/mcp/garmin` (`Controller\Garmin\ProgramController`), with that person's token, athlete or not. This is no server of the bundle's: what is asked and answered is passed on as it is, by `Garmin\Account::pass()`, so an update of the Garmin server needs nothing here. The server marks its own tools as reading or destroying
+- The one thing that is changed is the first answer, to which `Garmin\Greeting` adds how to work: read the planning rules first, ask before every write, delete only on a yes. The Garmin server says nothing of the kind
+- What goes wrong on the way is answered as an error of the protocol, in words for the program's person
 - The Garmin server is held at one commit in `garmin/requirements.in`; `just garmin-lock` locks what is asked for there. Its tests ask Garmin nothing
 
 ## What programs ask
 - A program reaches Lares over the Model Context Protocol, through `symfony/mcp-bundle` over `mcp/sdk`. Both are young: the bundle is taken at `dev-main` until it has a stable release, and the lock file holds the commit that was tried
-- A module with tools has a server of its own, at `/mcp/<module>`: Tasks is at `/mcp/tasks`. So a program that connects is told the rules of that module and offered its tools, and nothing of another's. `/mcp` itself is no address
+- A module with tools has a server of its own, at `/mcp/<module>`: Tasks is at `/mcp/tasks`. So a program that connects is told the rules of that module and offered its tools, and nothing of another's. `/mcp` itself is no address. `/mcp/garmin` is the one that is not a module's ("The way to Garmin")
 - `tests/Tasks/Mcp/ServerTest` says what the server is to a program that connects, and fails when an update of either changes it. `debug:mcp` lists what the server offers
 - Everything under `/mcp` is behind the `programs` firewall: every request carries a person's access token, and what a tool does, that person did. A token is a person's and not a module's: the one opens every server
 - Nothing is kept between two requests (`session.store: none`), so a deploy cuts no program off. What needs a session of the protocol (asking the program something, subscriptions) is not used

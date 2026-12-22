@@ -17,13 +17,16 @@ import httpx
 from garminconnect import Garmin, GarminConnectAuthenticationError
 
 # Tools that read or write a file by its path, which would be one in here, where the logins are.
-BLOCKED = (
+FILES = (
     "download_activity_file",
     "download_course_gpx",
     "download_workout",
     "set_fit_download_dir",
     "upload_course",
 )
+# What a person did and weighed is not deleted through here: it can not be made again.
+HISTORY = ("delete_activity", "delete_weigh_ins")
+BLOCKED = FILES + HISTORY
 
 
 class LoginEnded(Exception):

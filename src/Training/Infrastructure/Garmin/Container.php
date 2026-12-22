@@ -8,10 +8,13 @@ use Lares\Core\Model\Person;
 use Lares\Training\Garmin\Answer;
 use Lares\Training\Garmin\CodeAsked;
 use Lares\Training\Garmin\Login;
+use Lares\Training\Garmin\Passed;
+use Lares\Training\Garmin\Question;
 use Lares\Training\Garmin\Reason;
 use Lares\Training\Garmin\Service;
 use Lares\Training\Garmin\Trouble;
 use Override;
+use Psl\Dict;
 use Psl\Encoding\Base64;
 use Psl\Json;
 use Psl\Type;
@@ -83,11 +86,34 @@ final readonly class Container implements Service
         ]);
 
         try {
-            $renewed = $response->getHeaders()['x-garmin-login'][0] ?? null;
+            return new Answer(Message::text($response->getContent()), self::renewed($response));
+        } catch (Throwable $exception) {
+            throw $this->unreachable($exception);
+        }
+    }
 
-            return new Answer(
-                Message::text($response->getContent()),
-                $renewed === null ? null : self::given(Base64\decode($renewed)),
+    #[Override]
+    public function pass(Person\Id $person, Login $login, Question $question): Passed
+    {
+        $response = $this->request('POST', '/mcp/' . $person->asString(), [
+            'headers' => Dict\filter(
+                [
+                    'Accept' => $question->accept,
+                    'Content-Type' => 'application/json',
+                    'MCP-Protocol-Version' => $question->version,
+                    self::LOGIN => Base64\encode($login->text),
+                ],
+                static fn(string $value): bool => $value !== '',
+            ),
+            'body' => $question->body,
+        ]);
+
+        try {
+            return new Passed(
+                $response->getStatusCode(),
+                $response->getHeaders()['content-type'][0] ?? '',
+                $response->getContent(),
+                self::renewed($response),
             );
         } catch (Throwable $exception) {
             throw $this->unreachable($exception);
@@ -154,6 +180,13 @@ final readonly class Container implements Service
         } catch (ExceptionInterface|Json\Exception\DecodeException $exception) {
             throw $this->unreachable($exception);
         }
+    }
+
+    private static function renewed(ResponseInterface $response): ?Login
+    {
+        $renewed = $response->getHeaders()['x-garmin-login'][0] ?? null;
+
+        return $renewed === null ? null : self::given(Base64\decode($renewed));
     }
 
     private static function given(#[\SensitiveParameter] ?string $text): Login

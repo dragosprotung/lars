@@ -39,7 +39,8 @@ $training = <<<'TEXT'
     - A season has phases and a target for each week, which are its macro plan, and batches, the weeks whose sessions are planned in one go.
     - A session is done by a workout in Garmin or in Zwift, named on it. Without one it is a draft.
     - Whether a session was done is seen from Garmin's activities, matched by day and sport. Say it by hand only where Garmin does not know it or is wrong.
-    - Lares only copies from Garmin and never writes there. `garmin_sync` copies at once; do that before a review.
+    - These tools only copy from Garmin and never write there. `garmin_sync` copies at once; do that before a review.
+    - Garmin itself is the server at /mcp/garmin. A workout made there is named on its session with `sessions_save`, and copied with `garmin_sync`.
 
     How to work:
     - Never change the macro plan by yourself: propose, and wait for a yes. The same goes for the planning rules.
