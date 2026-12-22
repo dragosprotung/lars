@@ -118,7 +118,7 @@ final class AccountTest extends KernelTestCase
         $this->account->disconnect($this->person);
 
         self::assertNull($this->connection());
-        self::assertSame([$this->person->asString()], StandInGarmin::$forgotten);
+        self::assertSame([$this->person->asString()], StandInGarmin::forgotten());
         self::assertSame(Reason::NotConnected, $this->troubleOf('get_weigh_ins'));
     }
 

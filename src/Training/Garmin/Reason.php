@@ -19,4 +19,8 @@ enum Reason: string
     case LoginEnded = 'login_ended';
     // The person has not connected Garmin.
     case NotConnected = 'not_connected';
+    // Garmin answered with something Lares does not understand: an update there, most likely.
+    case NotUnderstood = 'not_understood';
+    // Sessions are still to be done by workouts that are not in Garmin.
+    case WorkoutsMissing = 'workouts_missing';
 }

@@ -21,6 +21,8 @@
             {% endif %}
         </header>
 
+        <twig:Training:Components:Sync />
+
         {% if garmin_ended %}
             <p class="training-alert" role="status">
                 {{ 'training.garmin.alert'|trans }}

@@ -193,6 +193,12 @@ message = "Class has too many methods."
 count = 1
 
 [[issues]]
+file = "src/Training/Infrastructure/Garmin/StepAnswer.php"
+code = "cyclomatic-complexity"
+message = "Class has high complexity."
+count = 1
+
+[[issues]]
 file = "src/Training/Model/Race.php"
 code = "too-many-methods"
 message = "Class has too many methods."

@@ -12,6 +12,7 @@ use Lares\Training\Command\EndGarminLogin\EndGarminLogin;
 use Lares\Training\Command\RenewGarminLogin\RenewGarminLogin;
 use Lares\Training\Projection\GarminConnections;
 use Psl\Json;
+use Psl\Str;
 use Psl\Type;
 
 /**
@@ -87,6 +88,14 @@ final readonly class Account
             $this->commands->dispatch(
                 new RenewGarminLogin($person, $sealed, $this->seal->close($answer->renewed, $person)),
             );
+        }
+
+        // Garmin took the login no more while the person's server was running, and that server would say so for good.
+        // Started anew it finds out whether the login has ended.
+        if (Str\contains($answer->text, needle: 'Garmin authentication failed')) {
+            $this->garmin->forget($person);
+
+            throw new Trouble(Reason::Unreachable);
         }
 
         return $answer->text;

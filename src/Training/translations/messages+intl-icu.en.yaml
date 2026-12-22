@@ -135,3 +135,21 @@ training:
             no_attempt: That code came too late. Start again.
             login_ended: Garmin asks you to log in again.
             not_connected: Garmin is not connected.
+    sync:
+        last: "Garmin: {when}"
+        never: Garmin was not copied yet
+        now: Sync Garmin
+        busy: Asking Garmin…
+        connect: Connect your Garmin
+        part:
+            wellness: Wellness
+            weight: Weight
+            workouts: Workouts
+            activities: Activities
+        trouble:
+            unreachable: Garmin could not be reached. It is tried again by itself.
+            busy: Garmin answers nothing for a while. It is tried again by itself.
+            login_ended: Garmin asks you to log in again.
+            not_connected: Garmin is not connected.
+            not_understood: Garmin answered with something Lares does not understand. The log says what.
+            workouts_missing: "planned sessions use workouts that are not in Garmin ({detail})."

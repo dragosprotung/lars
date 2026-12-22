@@ -15,6 +15,18 @@
   .training-when {
     @apply font-mono text-sm text-muted-foreground tabular-nums;
   }
+  .training-sync {
+    @apply flex flex-wrap items-center gap-3;
+  }
+  .training-sync-link {
+    @apply text-sm font-medium underline underline-offset-4;
+  }
+  .training-sync button svg {
+    @apply size-4;
+  }
+  .training-sync .is-busy svg {
+    @apply animate-spin;
+  }
   .training-alert {
     @apply flex flex-wrap items-baseline justify-between gap-x-4 rounded-lg border border-warn bg-warn/10 px-3 py-2 text-sm;
   }

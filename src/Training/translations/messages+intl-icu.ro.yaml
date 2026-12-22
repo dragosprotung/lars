@@ -135,3 +135,21 @@ training:
             no_attempt: Codul a venit prea târziu. Ia-o de la capăt.
             login_ended: Garmin cere să te conectezi din nou.
             not_connected: Garmin nu este conectat.
+    sync:
+        last: "Garmin: {when}"
+        never: Garmin nu a fost încă copiat
+        now: Sincronizează Garmin
+        busy: Întreb Garmin…
+        connect: Conectează Garmin
+        part:
+            wellness: Stare
+            weight: Greutate
+            workouts: Antrenamente
+            activities: Activități
+        trouble:
+            unreachable: Garmin nu a putut fi contactat. Se reîncearcă automat.
+            busy: Garmin nu răspunde o vreme. Se reîncearcă automat.
+            login_ended: Garmin cere să te conectezi din nou.
+            not_connected: Garmin nu este conectat.
+            not_understood: Garmin a răspuns ceva ce Lares nu înțelege. Detalii în jurnal.
+            workouts_missing: "sesiuni planificate folosesc antrenamente care nu sunt în Garmin ({detail})."

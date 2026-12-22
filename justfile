@@ -108,6 +108,11 @@ tasks-sample:
 remind:
     {{ php }} bin/console tasks:remind
 
+# Copy every connected athlete's Garmin now, once: what the worker does twice a day in production
+[group('dev')]
+garmin-sync:
+    {{ php }} bin/console training:sync
+
 # Lock what garmin/requirements.in asks for, after a change there or for the monthly upgrade, and build it
 [group('dev')]
 garmin-lock:

@@ -1,0 +1,33 @@
+{% set connection = this.connection %}
+{% if this.setUp %}
+    <div class="training-sync">
+        {% if connection is null %}
+            <a class="training-sync-link" href="{{ path('core_user_settings') }}#garmin">{{ 'training.sync.connect'|trans }}</a>
+        {% elseif not connection.ended %}
+            <span class="training-when">
+                {{- this.last ? 'training.sync.last'|trans({when: this.dates.moment(this.last)}) : 'training.sync.never'|trans -}}
+            </span>
+            <button
+                class="day-choice"
+                type="button"
+                data-controller="sync"
+                data-action="sync#run"
+                data-sync-url-value="{{ path('training_garmin_sync', {part: 'wellness'})|replace({wellness: 'PART'}) }}"
+                data-sync-parts-value="{{ this.parts|json_encode }}"
+                data-sync-token-value="{{ csrf_token('submit') }}"
+                data-sync-busy-value="{{ 'training.sync.busy'|trans }}"
+            >
+                <twig:ux:icon name="lucide:refresh-cw" />
+                <span data-sync-target="words">{{ 'training.sync.now'|trans }}</span>
+            </button>
+        {% endif %}
+    </div>
+    {% if connection and not connection.ended %}
+        {% for state in this.troubled %}
+            <p class="training-alert" role="status">
+                {{ ('training.sync.part.' ~ state.part.value)|trans }}:
+                {{ ('training.sync.trouble.' ~ state.trouble)|trans({detail: state.detail}) }}
+            </p>
+        {% endfor %}
+    {% endif %}
+{% endif %}

@@ -12,6 +12,9 @@ use Lares\Training\Garmin\Reason;
 use Lares\Training\Garmin\Service;
 use Lares\Training\Garmin\Trouble;
 use Override;
+use Psl\Iter;
+use Psl\Json;
+use Psl\Vec;
 
 /**
  * Stands in for the container that leads to Garmin. The password says what becomes of a login: `code` asks for one,
@@ -26,7 +29,7 @@ final class StandInGarmin implements Service
     /** @var null|non-empty-string */
     public static ?string $renewed = null;
 
-    /** @var array<string, string> By the tool. */
+    /** @var array<string, string> By the tool, or by the tool and its first argument: `get_workout_by_id 1`. */
     public static array $answers = [];
 
     /** @var list<array{string, string, array<string, mixed>}> The login, the tool and its arguments. */
@@ -43,6 +46,38 @@ final class StandInGarmin implements Service
         self::$answers = ['get_full_name' => '{"full_name": "Dragos P."}'];
         self::$asked = [];
         self::$forgotten = [];
+    }
+
+    /**
+     * @return list<string> The tools that were asked, in their order.
+     */
+    public static function tools(): array
+    {
+        return Vec\map(self::$asked, static fn(array $asked): string => $asked[1]);
+    }
+
+    /**
+     * @return array<string, mixed> What a tool was asked with the first time.
+     */
+    public static function firstArguments(string $tool): array
+    {
+        return Iter\first(Vec\filter(self::$asked, static fn(array $asked): bool => $asked[1] === $tool))[2] ?? [];
+    }
+
+    /**
+     * @return array<string, mixed> What a tool was asked with the last time.
+     */
+    public static function lastArguments(string $tool): array
+    {
+        return Iter\last(Vec\filter(self::$asked, static fn(array $asked): bool => $asked[1] === $tool))[2] ?? [];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function forgotten(): array
+    {
+        return self::$forgotten;
     }
 
     #[Override]
@@ -81,7 +116,9 @@ final class StandInGarmin implements Service
         }
 
         return new Answer(
-            self::$answers[$tool] ?? 'Nothing found.',
+            self::$answers[$tool . ' ' . Json\encode(Iter\first($arguments))]
+            ?? self::$answers[$tool]
+            ?? 'No data found.',
             self::$renewed === null ? null : new Login(self::$renewed),
         );
     }

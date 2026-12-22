@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Lares\Training\Infrastructure\Garmin;
+namespace Lares\Training\Infrastructure\Import;
 
 use Lares\Core\Model\Calendar\Day;
 use Lares\Core\Model\Person;

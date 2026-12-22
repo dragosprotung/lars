@@ -135,3 +135,21 @@ training:
             no_attempt: Der Code kam zu spät. Fang noch einmal an.
             login_ended: "Garmin möchte, dass du dich neu anmeldest."
             not_connected: Garmin ist nicht verbunden.
+    sync:
+        last: "Garmin: {when}"
+        never: Garmin wurde noch nicht kopiert
+        now: Garmin abgleichen
+        busy: Garmin wird gefragt…
+        connect: Garmin verbinden
+        part:
+            wellness: Gesundheitswerte
+            weight: Gewicht
+            workouts: Workouts
+            activities: Aktivitäten
+        trouble:
+            unreachable: Garmin war nicht erreichbar. Es wird von selbst noch einmal versucht.
+            busy: Garmin antwortet eine Weile nicht. Es wird von selbst noch einmal versucht.
+            login_ended: "Garmin möchte, dass du dich neu anmeldest."
+            not_connected: Garmin ist nicht verbunden.
+            not_understood: "Garmin hat etwas geantwortet, das Lares nicht versteht. Im Log steht, was."
+            workouts_missing: "geplante Einheiten nutzen Workouts, die nicht in Garmin sind ({detail})."
