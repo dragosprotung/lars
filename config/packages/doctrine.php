@@ -27,7 +27,6 @@ return App::config([
         ],
         'orm' => [
             'naming_strategy' => 'doctrine.orm.naming_strategy.underscore_number_aware',
-            'controller_resolver' => ['auto_mapping' => false],
             // One entry per module that has a model.
             // The mapping is XML, so a model carries nothing of Doctrine; its tables carry the module's name as a prefix.
             'mappings' => [

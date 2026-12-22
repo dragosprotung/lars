@@ -60,7 +60,11 @@ return App::config([
     ],
     'when@dev' => [
         'framework' => [
-            'profiler' => ['enabled' => true],
+            'profiler' => [
+                'enabled' => true,
+                // What is asked again and again by itself would push out the requests one is looking for.
+                'excluded_paths' => ['^/health$', '^/_components/Home:Components:Board(/|$)'],
+            ],
         ],
         'web_profiler' => [
             'toolbar' => true,
