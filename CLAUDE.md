@@ -199,7 +199,9 @@ backup) is kept in the infrastructure repository, not here.
 - `just tasks-sample` fills a development database that has no open task with tasks of every kind; the command behind it exists in development only
 
 ## Training
-- So far the module is its models and their tables: nothing shows them or fills them yet
+- So far the module is its models, their tables and the import that fills them: nothing shows them yet
+- Until the move from the old training platform is done, `training:import <account> <folder>` takes an athlete over from its files, all or nothing; with `--replace` it does so anew. It is `Infrastructure\Import\` and `Console\Import`, and is taken out afterwards
+- JSON from outside is read by `Infrastructure\Fields`, which takes an object's fields one by one and fails on one that is left: a shape of PSL drops what it does not know without a word. What the bridge to Garmin writes is read by the `*Entry` classes in `Infrastructure\Garmin\`
 - An athlete (`Model\Athlete`) is a person of the house and is known by that person's id, which is also how everything else names them. It holds every threshold that was measured, of which the latest per metric holds, and the zones
 - A season (`Model\Season`) is an athlete's plan: goals, constraints, phases, a target per week, batches, and its log. Each of these lists but the log is one JSON column and is replaced as a whole. Its sessions and races are aggregates of their own, which name it by its id
 - A model refuses only what can not be true (`Model\Impossible`): an end before its start, a week that does not start on a Monday, two phases or two batches on one day. Whether a plan is wise is not its business: the athlete overrules the rules of training at times

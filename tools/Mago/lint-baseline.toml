@@ -181,6 +181,18 @@ message = "Class has too many properties."
 count = 1
 
 [[issues]]
+file = "src/Training/Infrastructure/Console/Import.php"
+code = "no-boolean-flag-parameter"
+message = "Avoid boolean flag parameters."
+count = 1
+
+[[issues]]
+file = "src/Training/Infrastructure/Fields.php"
+code = "too-many-methods"
+message = "Class has too many methods."
+count = 1
+
+[[issues]]
 file = "src/Training/Model/Race.php"
 code = "too-many-methods"
 message = "Class has too many methods."

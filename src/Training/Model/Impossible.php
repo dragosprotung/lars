@@ -33,6 +33,11 @@ final class Impossible extends DomainException
         return new self('The week of ' . $start->asString() . ' would have two targets.');
     }
 
+    public static function doneAndSkipped(Day $day): self
+    {
+        return new self('A session on ' . $day->asString() . ' would be done and skipped at once.');
+    }
+
     public static function lessThanNothing(): self
     {
         return new self('A time or a distance can not be less than nothing.');
