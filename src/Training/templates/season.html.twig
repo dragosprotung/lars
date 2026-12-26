@@ -5,15 +5,6 @@
 {% block content %}
     <div class="training" data-controller="training" data-action="calendar:open->training#open" data-training-open-value="{{ shown is null ? 'false' : 'true' }}">
         <twig:Training:Components:Head :overview="overview" :query="query" :seasons="seasons" />
-        <twig:Training:Components:Sync />
-
-        {% if garmin_ended %}
-            <p class="training-alert" role="status">
-                {{ 'training.garmin.alert'|trans }}
-                <a href="{{ path('core_user_settings') }}#garmin">{{ 'training.garmin.alert_link'|trans }}</a>
-            </p>
-        {% endif %}
-
         <twig:Training:Components:SignUps :overview="overview" />
         <twig:Training:Components:Figures :overview="overview" />
         <twig:Training:Components:Wellness :overview="overview" />

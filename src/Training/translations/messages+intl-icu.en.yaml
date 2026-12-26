@@ -136,7 +136,7 @@ training:
             login_ended: Garmin asks you to log in again.
             not_connected: Garmin is not connected.
     sync:
-        last: "Garmin: {when}"
+        last: "Last sync: {when}"
         never: Garmin was not copied yet
         now: Sync Garmin
         busy: Asking Garmin…
@@ -174,7 +174,7 @@ training:
     wellness:
         title: Garmin
         as_of: "{day}, read on {when}"
-        none: "No values yet: sync Garmin at the top."
+        none: "No values yet: sync Garmin."
         from: "Not there yet for the latest day: from {day}"
         status: Training status
         readiness: Training readiness

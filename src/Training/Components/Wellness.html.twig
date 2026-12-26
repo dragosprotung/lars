@@ -3,11 +3,12 @@
 {% set dates = this.dates %}
 {% set weight = this.weight %}
 <twig:Core:Toolkit:Card>
-    <twig:Core:Toolkit:Card:Header>
+    <twig:Core:Toolkit:Card:Header class="max-sm:flex max-sm:flex-col">
         <twig:Core:Toolkit:Card:Title>{{ 'training.wellness.title'|trans }}</twig:Core:Toolkit:Card:Title>
         <twig:Core:Toolkit:Card:Description>
             {{- latest ? 'training.wellness.as_of'|trans({day: dates.long(latest.day), when: dates.moment(latest.readAt)}) : 'training.wellness.none'|trans -}}
         </twig:Core:Toolkit:Card:Description>
+        <twig:Training:Components:Sync />
     </twig:Core:Toolkit:Card:Header>
     <twig:Core:Toolkit:Card:Content>
         <div class="training-tiles training-tiles-small">

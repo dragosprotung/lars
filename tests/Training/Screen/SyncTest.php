@@ -51,7 +51,7 @@ final class SyncTest extends ScreenTestCase
         self::assertSame(204, $client->getResponse()->getStatusCode());
 
         $page = $client->request('GET', '/training');
-        self::assertSame('Garmin: 22.12.2026 12:00', $page->filter('.training-sync .training-when')->text());
+        self::assertSame('Last sync: 22.12.2026 12:00', $page->filter('.training-sync .training-when')->text());
         self::assertCount(0, $page->filter('.training-alert'));
     }
 

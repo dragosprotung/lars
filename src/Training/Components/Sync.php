@@ -18,7 +18,7 @@ use Psl\Vec;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 
-// On the page of a season: when Garmin was last copied, what went wrong, and the button to copy it now.
+// In the head of the Garmin card on a season's page: when Garmin was last copied, what went wrong, and the button to copy it now.
 #[AsTwigComponent]
 final readonly class Sync
 {

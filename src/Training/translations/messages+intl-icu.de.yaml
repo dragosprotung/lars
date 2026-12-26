@@ -136,7 +136,7 @@ training:
             login_ended: "Garmin möchte, dass du dich neu anmeldest."
             not_connected: Garmin ist nicht verbunden.
     sync:
-        last: "Garmin: {when}"
+        last: "Letzter Abgleich: {when}"
         never: Garmin wurde noch nicht kopiert
         now: Garmin abgleichen
         busy: Garmin wird gefragt…
@@ -174,7 +174,7 @@ training:
     wellness:
         title: Garmin
         as_of: "{day}, gelesen am {when}"
-        none: "Noch keine Werte: oben Garmin abgleichen."
+        none: "Noch keine Werte: Garmin abgleichen."
         from: "Für den letzten Tag noch nicht da: vom {day}"
         status: Trainingszustand
         readiness: Trainingsbereitschaft

@@ -136,7 +136,7 @@ training:
             login_ended: Garmin cere să te conectezi din nou.
             not_connected: Garmin nu este conectat.
     sync:
-        last: "Garmin: {when}"
+        last: "Ultima sincronizare: {when}"
         never: Garmin nu a fost încă copiat
         now: Sincronizează Garmin
         busy: Întreb Garmin…
@@ -174,7 +174,7 @@ training:
     wellness:
         title: Garmin
         as_of: "{day}, citit la {when}"
-        none: "Încă nicio valoare: sincronizează Garmin sus."
+        none: "Încă nicio valoare: sincronizează Garmin."
         from: "Încă lipsește pentru ultima zi: din {day}"
         status: Starea antrenamentului
         readiness: Pregătire pentru antrenament
